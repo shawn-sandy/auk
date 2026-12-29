@@ -236,18 +236,18 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
     border-block-end: var(--auk-disclosure-divider-width, 1px) solid var(--auk-disclosure-divider-color, #e5e7eb);
   }
 
-  .auk-disclosure [data-part="summary"] {
+  .auk-disclosure > [data-part="summary"] {
     padding-block: var(--auk-disclosure-padding, 1rem);
     font-weight: var(--auk-disclosure-summary-font-weight, 600);
     cursor: pointer;
   }
 
-  .auk-disclosure [data-part="summary"]:focus-visible {
+  .auk-disclosure > [data-part="summary"]:focus-visible {
     outline: var(--auk-disclosure-focus-width, 3px) solid var(--auk-disclosure-focus-color, #111827);
     outline-offset: var(--auk-disclosure-focus-offset, 2px);
   }
 
-  .auk-disclosure [data-part="body"] {
+  .auk-disclosure > [data-part="body"] {
     padding-block-end: var(--auk-disclosure-padding, 1rem);
   }
 }

@@ -52,8 +52,11 @@ one above it.
 Qualifiers: parts `summary`, `body`; variants none; states `focus`.
 
 The summary keeps its default `display`, because that is what draws the marker that
-shows whether it is open. The component sets no text colour and no font, so
-both come from the page around it.
+shows whether it is open. The component sets no text colour and no font family,
+so both come from the page around it. It does set the weight of the summary.
+
+The part selectors match direct children only, so a component placed inside an answer
+keeps its own spacing.
 
 The block declares the `auk` cascade layer, so a rule written outside any layer wins
 over it whatever its order or specificity. A project's own reset and base rules must
@@ -68,18 +71,18 @@ instance, on an ancestor for one region, or on the element itself for one instan
     border-block-end: var(--auk-disclosure-divider-width, 1px) solid var(--auk-disclosure-divider-color, #e5e7eb);
   }
 
-  .auk-disclosure [data-part="summary"] {
+  .auk-disclosure > [data-part="summary"] {
     padding-block: var(--auk-disclosure-padding, 1rem);
     font-weight: var(--auk-disclosure-summary-font-weight, 600);
     cursor: pointer;
   }
 
-  .auk-disclosure [data-part="summary"]:focus-visible {
+  .auk-disclosure > [data-part="summary"]:focus-visible {
     outline: var(--auk-disclosure-focus-width, 3px) solid var(--auk-disclosure-focus-color, #111827);
     outline-offset: var(--auk-disclosure-focus-offset, 2px);
   }
 
-  .auk-disclosure [data-part="body"] {
+  .auk-disclosure > [data-part="body"] {
     padding-block-end: var(--auk-disclosure-padding, 1rem);
   }
 }
@@ -98,7 +101,7 @@ changes listens for the native `toggle` event on the `<details>` element.
 
 | Key | Result |
 | --- | --- |
-| `Tab` | Moves to the next summary, then into an open answer's links and controls. |
+| `Tab` | Moves through the summaries in page order, entering an open answer's links and controls on the way. |
 | `Enter` / `Space` on a summary | Opens or closes it. Focus stays on the summary. |
 
 **ARIA**

@@ -63,3 +63,11 @@ test.describe('axe', () => {
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   });
 });
+
+test('the disclosure spacing does not reach parts of a component inside an answer', async ({ page }) => {
+  // Popover and dialog also name a part "body"; a descendant selector would repad it.
+  await page.locator('#delivery [data-part="body"]').evaluate((body) => {
+    body.insertAdjacentHTML('beforeend', '<div id="nested" data-part="body">nested</div>');
+  });
+  await expect(page.locator('#nested')).toHaveCSS('padding-bottom', '0px');
+});

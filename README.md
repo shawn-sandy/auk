@@ -19,17 +19,18 @@ demo is reference material, not production code.
 
 ## Status
 
-Version 0.1.0. Nine skills ship: six components - **box**, **button**, **alert**,
-**dialog**, **tabs** and **popover** - and three workflows: **theme**, which binds a
+Version 0.1.0. Ten skills ship: seven components - **box**, **button**, **alert**,
+**dialog**, **tabs**, **popover** and **disclosure** - and three workflows: **theme**, which binds a
 project's existing colours, radius and type to the components' custom properties;
 **compose**, which shapes how a component is emitted into a project built from
 components; and **video feed**, which builds a latest-videos section from a video
 platform into the project's own stack, with YouTube as its first platform reference. The components were chosen to stress different parts of the format
 rather than to be a useful catalog - a purely presentational primitive, no
 JavaScript, a live region, heavy focus management, keyboard navigation, and a
-non-modal layer in the browser's top layer. Their skill names are prefixed for
+non-modal layer in the browser's top layer, and a show and hide that is all native
+HTML. Their skill names are prefixed for
 discovery: `ui-box`, `ui-button`, `ui-alert`, `ui-dialog`, `ui-tabs`, `ui-popover`,
-`ui-theme`, `ui-compose` and `ui-video-feed`.
+`ui-disclosure`, `ui-theme`, `ui-compose` and `ui-video-feed`.
 
 `ui-compose` is the skill that shapes output for a component-based project: props
 typed from the contract table, a split only where a prop changes which parts render,
@@ -81,7 +82,7 @@ The repository is both a plugin and its own marketplace. Once installed, see
 npx skills add shawn-sandy/auk
 ```
 
-One command installs the nine skills into Claude Code, Codex, Cursor, Copilot and the
+One command installs the ten skills into Claude Code, Codex, Cursor, Copilot and the
 other agents the CLI supports.
 
 **Claude Code**

@@ -12,12 +12,13 @@ import { discoverSkills, loadScenarios } from '../../scripts/run-evals.mjs';
 const ROOT = resolve(import.meta.dirname, '../..');
 const EVALS = resolve(ROOT, 'evals');
 
-const NINE = [
+const SKILLS = [
   'ui-alert',
   'ui-box',
   'ui-button',
   'ui-compose',
   'ui-dialog',
+  'ui-disclosure',
   'ui-popover',
   'ui-tabs',
   'ui-theme',
@@ -25,19 +26,19 @@ const NINE = [
 ];
 
 describe('discovery covers every committed evals file', () => {
-  it('finds all nine skills, workflow skills included', () => {
-    expect(discoverSkills(EVALS)).toEqual(NINE);
+  it('finds every skill, workflow skills included', () => {
+    expect(discoverSkills(EVALS)).toEqual(SKILLS);
   });
 
   it('loads scenarios for every skill, each tagged with its skill', () => {
     const scenarios = loadScenarios(EVALS);
-    expect([...new Set(scenarios.map((s) => s.skill))].sort()).toEqual(NINE);
+    expect([...new Set(scenarios.map((s) => s.skill))].sort()).toEqual(SKILLS);
     for (const s of scenarios) expect(s.id.startsWith(s.skill + '-')).toBe(true);
   });
 
   it('gives each skill an obvious, an oblique and an adjacent scenario', () => {
     const scenarios = loadScenarios(EVALS);
-    for (const skill of NINE) {
+    for (const skill of SKILLS) {
       const kinds = new Set(scenarios.filter((s) => s.skill === skill).map((s) => s.kind));
       expect([...kinds].sort(), skill).toEqual(expect.arrayContaining(['adjacent', 'obvious', 'oblique']));
     }
@@ -62,7 +63,7 @@ describe('a new evals file joins the sweep without an edit', () => {
   afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
   it('lists the new skill', () => {
-    expect(discoverSkills(dir)).toEqual([...NINE, 'ui-new-thing'].sort());
+    expect(discoverSkills(dir)).toEqual([...SKILLS, 'ui-new-thing'].sort());
   });
 
   it('runs its scenarios in a full sweep', () => {

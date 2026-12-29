@@ -41,9 +41,17 @@
       "h": 720
     },
     {
+      "file": "Disclosure.dc.html",
+      "title": "ui-disclosure",
+      "x": 960,
+      "y": 1720,
+      "w": 880,
+      "h": 720
+    },
+    {
       "file": "Popover.dc.html",
       "title": "ui-popover",
-      "x": 960,
+      "x": 1920,
       "y": 1720,
       "w": 880,
       "h": 720
@@ -51,8 +59,8 @@
     {
       "file": "Tabs.dc.html",
       "title": "ui-tabs",
-      "x": 1920,
-      "y": 1720,
+      "x": 0,
+      "y": 2560,
       "w": 880,
       "h": 720
     }

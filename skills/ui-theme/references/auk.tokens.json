@@ -1623,6 +1623,115 @@
         }
       }
     },
+    "disclosure": {
+      "divider-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-disclosure-divider-width",
+            "component": "disclosure",
+            "kind": "measured",
+            "fallback": "1px",
+            "floor": "none"
+          }
+        }
+      },
+      "divider-color": {
+        "$type": "color",
+        "$value": "{auk.role.divider}",
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-disclosure-divider-color",
+            "component": "disclosure",
+            "kind": "brand",
+            "fallback": "#e5e7eb",
+            "role": "divider"
+          }
+        }
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-disclosure-padding",
+            "component": "disclosure",
+            "kind": "measured",
+            "fallback": "1rem",
+            "floor": "none"
+          }
+        }
+      },
+      "summary-font-weight": {
+        "$type": "fontWeight",
+        "$value": 600,
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-disclosure-summary-font-weight",
+            "component": "disclosure",
+            "kind": "measured",
+            "fallback": "600",
+            "floor": "none"
+          }
+        }
+      },
+      "focus-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-disclosure-focus-width",
+            "component": "disclosure",
+            "kind": "measured",
+            "fallback": "3px",
+            "floor": {
+              "criterion": "2.4.7",
+              "bound": "above 0",
+              "spec": "tests/e2e/ui-disclosure.spec.ts"
+            }
+          }
+        }
+      },
+      "focus-color": {
+        "$type": "color",
+        "$value": "{auk.role.focus}",
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-disclosure-focus-color",
+            "component": "disclosure",
+            "kind": "brand",
+            "fallback": "#111827",
+            "role": "focus"
+          }
+        }
+      },
+      "focus-offset": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-disclosure-focus-offset",
+            "component": "disclosure",
+            "kind": "measured",
+            "fallback": "2px",
+            "floor": "none"
+          }
+        }
+      }
+    },
     "popover": {
       "inline-size": {
         "$type": "dimension",

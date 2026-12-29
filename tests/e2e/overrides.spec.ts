@@ -15,6 +15,7 @@ const COMPONENTS: [skill: string, property: 'background-color' | 'color'][] = [
   ['ui-box', 'background-color'],
   ['ui-button', 'background-color'],
   ['ui-dialog', 'background-color'],
+  ['ui-disclosure', 'color'],
   ['ui-popover', 'background-color'],
   ['ui-tabs', 'color'],
 ];

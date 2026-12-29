@@ -450,8 +450,8 @@ workflow skill, and `tests/e2e/ui-theme.spec.ts` is its measurement.
 
 From 1.0.0, auk follows semantic versioning, and the public surface below is frozen.
 Releases before 1.0.0 (0.x) make no such promise: any of it may still change in a minor
-release, and the changelog says when it does. All nine skills ship as stable in 1.0;
-none is marked experimental.
+release, and the changelog says when it does. Every skill in the 1.0.0 release ships as
+stable; none is marked experimental.
 
 ### What 1.0 freezes
 

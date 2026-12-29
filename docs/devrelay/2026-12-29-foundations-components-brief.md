@@ -8,7 +8,7 @@ difficulty: Medium
 branch: feat/ui-disclosure
 issue: https://github.com/shawn-sandy/auk/issues/81
 artifact: 26260db4-e268-4ede-a844-a9afd3ea8a7a
-published: d39b1ba64dbd
+published: 8b0f21e5033a
 ---
 
 # Implementation brief: Components Foundations had to build by hand

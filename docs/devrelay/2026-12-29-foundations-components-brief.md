@@ -1,10 +1,12 @@
 ---
-status: approved
+status: in-progress
 created: 2026-12-29
 updated: 2026-12-29
 repo: shawn-sandy/auk
 priority: Medium
 difficulty: Medium
+branch: feat/ui-disclosure
+issue: https://github.com/shawn-sandy/auk/issues/81
 artifact: 26260db4-e268-4ede-a844-a9afd3ea8a7a
 published: d431fe48d073
 ---
@@ -12,6 +14,8 @@ published: d431fe48d073
 # Implementation brief: Components Foundations had to build by hand
 
 **View:** [published page](https://claude.ai/artifact/5iDzKgSSf3zjXaE3UQjxXK)
+
+**Issue:** [#81](https://github.com/shawn-sandy/auk/issues/81)
 
 **Goal:** Add the parts the Foundations website template built by hand, so agents get them accessible from Auk and Foundations can later drop its own copies.
 

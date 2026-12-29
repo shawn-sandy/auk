@@ -10,11 +10,12 @@ import { demoUrl } from './support';
 const OVERRIDE = 'rgb(1, 2, 3)';
 
 /** Root class and the property its base rule declares. Tabs' root declares no background. */
-const COMPONENTS: [skill: string, property: 'background-color' | 'color'][] = [
+const COMPONENTS: [skill: string, property: 'background-color' | 'border-bottom-color' | 'color'][] = [
   ['ui-alert', 'background-color'],
   ['ui-box', 'background-color'],
   ['ui-button', 'background-color'],
   ['ui-dialog', 'background-color'],
+  ['ui-disclosure', 'border-bottom-color'],
   ['ui-popover', 'background-color'],
   ['ui-tabs', 'color'],
 ];

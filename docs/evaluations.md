@@ -6,7 +6,7 @@ with Claude Code 2.1.353 (`claude --version`), on Haiku, Sonnet and Opus. Every
 number below comes from the three result files that sweep wrote; nothing is carried
 over from earlier runs.
 
-Scenarios live in `evals/*.json`: 32 scenarios over nine skills (`ui-alert`,
+Scenarios live in `evals/*.json`. That sweep ran 32 scenarios over nine skills (`ui-alert`,
 `ui-box`, `ui-button`, `ui-compose`, `ui-dialog`, `ui-popover`, `ui-tabs`,
 `ui-theme`, `ui-video-feed`). Every skill has at least an `obvious`, an `oblique`
 and an `adjacent` scenario; `ui-theme` has seven and `ui-video-feed` four. Runs are

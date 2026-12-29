@@ -17,14 +17,14 @@ falls all the way back to the literal by design.
 
 ## Scope
 
-The mapping covers the 61 brand-bearing properties: 51 colours, 5 corner radii and 5
-font families. The other 64 properties - every width, size, gap, padding, offset,
+The mapping covers the 63 brand-bearing properties: 53 colours, 5 corner radii and 5
+font families. The other 69 properties - every width, size, gap, padding, offset,
 duration, weight, line height, font size, brightness and placement - keep their
 shipped literals. They are what `tests/e2e/` measures: minimum target sizes, focus
 offsets and reduced-motion timing. A theme that moved them would move the
 measurements too, so the emitted block never names one.
 
-The 61 properties are grouped into the 23 roles of the mapping table below, and the
+The 63 properties are grouped into the 23 roles of the mapping table below, and the
 skill binds roles, never properties. `auk-roles.css` is generated from the same
 table and the component references by the repository's `scripts/build-tokens.mjs`,
 beside `auk.tokens.json`, a Design Tokens Community Group (DTCG) file in which each
@@ -43,7 +43,8 @@ font-family property in any component fails that test until the table names it.
 Before anything else, search the project's stylesheet sources for a selector that
 contains `auk-`. If none exists, no auk component has been built into the project
 yet. Say so, point at the component skills - `ui-alert`, `ui-box`, `ui-button`,
-`ui-dialog`, `ui-popover`, `ui-tabs` - and emit nothing. A theme block with nothing
+`ui-dialog`, `ui-disclosure`, `ui-popover`,
+`ui-tabs` - and emit nothing. A theme block with nothing
 to theme is dead code the project would carry forever.
 
 ## Discovery
@@ -118,7 +119,7 @@ Source 3, the stylesheet sources:
 
 ## Mapping table
 
-Twenty-three roles onto 61 properties. The fallback column is the literal each
+Twenty-three roles onto 63 properties. The fallback column is the literal each
 component reference ships, so a role the project never binds looks exactly as it did
 before the theme.
 
@@ -129,8 +130,8 @@ before the theme.
 | text | Body text | `--auk-box-color`, `--auk-button-secondary-color`, `--auk-dialog-color`, `--auk-dialog-body-color`, `--auk-popover-color`, `--auk-popover-body-color`, `--auk-tabs-color`, `--auk-tabs-tab-color` | `#111827` (dialog, popover, tabs); `#1f2937` (box, secondary button); `#374151` (dialog and popover body, unselected tab) |
 | surface | Card and page background | `--auk-box-bg`, `--auk-button-secondary-bg`, `--auk-dialog-bg`, `--auk-popover-bg`, `--auk-tabs-tab-bg` | `#ffffff`; tab `transparent` |
 | border | Default border | `--auk-box-border-color`, `--auk-button-secondary-border-color`, `--auk-dialog-border-color`, `--auk-popover-border-color`, `--auk-tabs-border-color` | `#d1d5db` (dialog, popover, tabs); `#6b7280` (secondary button); `transparent` (box) |
-| divider | Hairline inside a surface | `--auk-dialog-divider-color`, `--auk-popover-divider-color` | `#e5e7eb` |
-| focus | Focus ring | `--auk-button-focus-color`, `--auk-dialog-focus-color`, `--auk-popover-focus-color`, `--auk-tabs-focus-color` | `#111827` |
+| divider | Hairline inside a surface | `--auk-dialog-divider-color`, `--auk-disclosure-divider-color`, `--auk-popover-divider-color` | `#e5e7eb` |
+| focus | Focus ring | `--auk-button-focus-color`, `--auk-dialog-focus-color`, `--auk-disclosure-focus-color`, `--auk-popover-focus-color`, `--auk-tabs-focus-color` | `#111827` |
 | info | Default alert text and border | `--auk-alert-color`, `--auk-alert-border-color` | `#1e3a8a` |
 | info-surface | Default alert background | `--auk-alert-bg` | `#dbeafe` |
 | danger | Error text and border, destructive action | `--auk-alert-error-color`, `--auk-alert-error-border-color`, `--auk-button-destructive-bg` | `#b91c1c` |
@@ -327,7 +328,7 @@ brand; with them it themes that subtree and nothing above it.
 One trade, stated so the project can decline it. Figma's own guidance is that a
 semantic variable aliases a primitive, never another semantic. A role is a semantic
 and a project's token usually is too, so the chain bends that rule to make a brand
-23 bindings instead of 61. A project that wants to keep the rule binds the component
+23 bindings instead of 63. A project that wants to keep the rule binds the component
 properties directly instead, one line per property from the repository's
 `docs/properties.md`, and does not copy the roles file.
 
@@ -360,7 +361,7 @@ stylesheet that declares the tokens:
 }
 ```
 
-Eight lines, where the same project once needed 61. Nothing in the block names an
+Eight lines, where the same project once needed 63. Nothing in the block names an
 alert colour, the muted control, the inverse box or the focus ring: the project has
 no token for them, so they keep their shipped literals through the chain. `on-primary`
 is not bound either, so the shipped white stays over the project's primary and the

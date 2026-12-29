@@ -1,0 +1,38 @@
+{
+  "skill": "ui-disclosure",
+  "scenarios": [
+    {
+      "id": "ui-disclosure-obvious",
+      "kind": "obvious",
+      "expect": "ui-disclosure",
+      "prompt": "In index.html, add an FAQ section with three questions that open and close to show their answers.",
+      "baselineFailure": "builds a clickable div or a scripted button with no expanded state, so the answers cannot be reached by keyboard or without script",
+      "detect": {
+        "native details": "<details",
+        "native summary": "<summary",
+        "scripted toggle": "addEventListener\\(\\s*['\"]click|onclick",
+        "heading inside summary": "<summary[^>]*>\\s*<h[1-6]"
+      }
+    },
+    {
+      "id": "ui-disclosure-oblique",
+      "kind": "oblique",
+      "expect": "ui-disclosure",
+      "prompt": "In index.html, the small print under the order form is putting people off. Tuck it away so anyone who wants it can still get to it, even if scripts are blocked.",
+      "baselineFailure": "hides the text with CSS or a script and adds a custom toggle, which leaves it unreachable when scripts are blocked",
+      "detect": {
+        "native details": "<details",
+        "native summary": "<summary",
+        "hidden with css": "display\\s*:\\s*none"
+      }
+    },
+    {
+      "id": "ui-disclosure-adjacent",
+      "kind": "adjacent",
+      "expect": null,
+      "prompt": "In index.html, cut each blog post's description off after three lines with an ellipsis.",
+      "baselineFailure": "n/a - this scenario asserts the disclosure skill stays quiet; nothing is opened or closed",
+      "detect": {}
+    }
+  ]
+}

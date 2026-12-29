@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disclosure - auk demo</title>
+<style>
+/* Page chrome for the demo only. Not part of the component. */
+body { font-family: system-ui, sans-serif; margin: 0; padding: 2rem; color: #111827; background: #ffffff; }
+main { max-inline-size: 34rem; }
+h1 { font-size: 1.25rem; }
+h2 { font-size: 1rem; }
+
+/* Generated from ui-disclosure.md by scripts/build-demos.mjs. Edit the reference, not this. */
+@layer auk {
+  .auk-disclosure {
+    border-block-end: var(--auk-disclosure-divider-width, 1px) solid var(--auk-disclosure-divider-color, #e5e7eb);
+  }
+
+  .auk-disclosure > [data-part="summary"] {
+    padding-block: var(--auk-disclosure-padding, 1rem);
+    font-weight: var(--auk-disclosure-summary-font-weight, 600);
+    cursor: pointer;
+  }
+
+  .auk-disclosure > [data-part="summary"]:focus-visible {
+    outline: var(--auk-disclosure-focus-width, 3px) solid var(--auk-disclosure-focus-color, #111827);
+    outline-offset: var(--auk-disclosure-focus-offset, 2px);
+  }
+
+  .auk-disclosure > [data-part="body"] {
+    padding-block-end: var(--auk-disclosure-padding, 1rem);
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Disclosure</h1>
+<h2>Common questions</h2>
+
+<details class="auk-disclosure" id="order">
+  <summary data-part="summary" id="order-summary">Can I change my order?</summary>
+  <div data-part="body">
+    <p>Yes, until it ships. Open the order from your account and pick Change.</p>
+  </div>
+</details>
+
+<details class="auk-disclosure" id="delivery" open>
+  <summary data-part="summary" id="delivery-summary">How long does delivery take?</summary>
+  <div data-part="body">
+    <p>Two to four working days for most addresses.</p>
+  </div>
+</details>
+
+<details class="auk-disclosure" id="returns">
+  <summary data-part="summary" id="returns-summary">Can I return something?</summary>
+  <div data-part="body">
+    <p>Within 30 days, unused. <a href="#order">Start from your order</a>.</p>
+  </div>
+</details>
+</main>
+</body>
+</html>

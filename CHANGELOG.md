@@ -8,6 +8,11 @@ minor release may still change the public surface.
 
 ## Unreleased
 
+### Added
+
+- `ui-disclosure`, a component skill for questions and answers that open and close, on
+  native `<details>` and `<summary>` with no script.
+
 ### Changed
 
 - Components build with the auk components the project already has. A skill that

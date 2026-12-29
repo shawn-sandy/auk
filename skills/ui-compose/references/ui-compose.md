@@ -15,8 +15,8 @@ emits no `--auk-*` binding - that is `ui-theme`.
 
 ## Scope
 
-The mapping table below covers the 31 Props entries across the 6 shipped contract
-tables: 11 choices, 1 fixed value, 7 booleans, 4 strings and 8 id references. Every
+The mapping table below covers the 32 Props entries across the 7 shipped contract
+tables: 11 choices, 1 fixed value, 8 booleans, 4 strings and 8 id references. Every
 entry matches exactly one of the five Props rules, decided by the entry's type,
 name and default and nothing else, so two authors map the same entry the same way.
 
@@ -24,7 +24,7 @@ name and default and nothing else, so two authors map the same entry the same wa
 every row it maps must be one of the seven contract rows or the qualifier line, each
 mapped row appears exactly once, every Props entry in every shipped contract must
 fall under exactly one rule, and the counts in the paragraph above are measured from
-the contracts rather than typed on trust. A seventh component, or a new Props entry
+the contracts rather than typed on trust. An eighth component, or a new Props entry
 in an existing one, fails that test until the table covers it.
 
 ## Guard

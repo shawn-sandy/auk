@@ -1,7 +1,7 @@
 # Custom properties
 
-Every `--auk-*` property the component references read - 125 across
-6 components - with the literal fallback the browser uses when nobody sets it.
+Every `--auk-*` property the component references read - 132 across
+7 components - with the literal fallback the browser uses when nobody sets it.
 Kind is `brand` for a colour, corner radius or type family, which `ui-theme` maps through
 the auk role layer, and `measured` for a size, spacing, duration or placement that
 `tests/e2e/` measures and a theme leaves alone. Where to set one is in
@@ -160,6 +160,27 @@ Reads roles: `var(--auk-role-text)`, `var(--auk-role-surface)`, `var(--auk-role-
 | `--auk-dialog-focus-width` | `3px` | measured |
 | `--auk-dialog-focus-color` | `#111827` | brand |
 | `--auk-dialog-focus-offset` | `2px` | measured |
+
+## ui-disclosure
+
+| Kind | Name | In code | Figma name |
+| --- | --- | --- | --- |
+| part | summary | `data-part="summary"` | `Summary` |
+| part | body | `data-part="body"` | `Body` |
+| state | default | no attribute | `State=Default` |
+| state | focus | `:focus-visible` | `State=Focus` |
+
+Reads roles: `var(--auk-role-divider)`, `var(--auk-role-focus)`.
+
+| Property | Fallback | Kind |
+| --- | --- | --- |
+| `--auk-disclosure-divider-width` | `1px` | measured |
+| `--auk-disclosure-divider-color` | `#e5e7eb` | brand |
+| `--auk-disclosure-padding` | `1rem` | measured |
+| `--auk-disclosure-summary-font-weight` | `600` | measured |
+| `--auk-disclosure-focus-width` | `3px` | measured |
+| `--auk-disclosure-focus-color` | `#111827` | brand |
+| `--auk-disclosure-focus-offset` | `2px` | measured |
 
 ## ui-popover
 

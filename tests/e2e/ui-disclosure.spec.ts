@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { activeId, demoUrl, focusOutlineWidth, tabTo } from './support.js';
+import { activeId, demoUrl, tabTo } from './support.js';
 
 // The component claims to need no script, so every check runs with it switched off.
 test.use({ javaScriptEnabled: false });
@@ -37,7 +37,9 @@ test('2.1.1 Keyboard: Enter and Space open and close a question with no script',
 
 test('2.4.7 Focus Visible: a focused summary draws an outline', async ({ page }) => {
   expect(await tabTo(page, 'order-summary')).toBeGreaterThan(0);
-  expect(await focusOutlineWidth(page)).toBeGreaterThan(0);
+  // The component's own ring, not the browser's default one, which would also pass a width check.
+  await expect(page.locator('#order-summary')).toHaveCSS('outline-style', 'solid');
+  await expect(page.locator('#order-summary')).toHaveCSS('outline-width', '3px');
 });
 
 test('4.1.2 Name, Role, Value: the question names the control and its state is exposed', async ({ page }) => {

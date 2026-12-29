@@ -1,6 +1,6 @@
 # Cross-framework sandbox
 
-The sandbox checks that the six component skills (`ui-box`, `ui-button`, `ui-alert`,
+The sandbox checks that six of the component skills (`ui-box`, `ui-button`, `ui-alert`,
 `ui-dialog`, `ui-tabs`, `ui-popover`) are framework-agnostic. An agent with only the auk
 skills builds one page per skill in each target stack. It starts from the same plain
 prompt every time: the skill's `obvious` eval scenario. One Playwright suite then runs

@@ -52,8 +52,7 @@ one above it.
 Qualifiers: parts `summary`, `body`; variants none; states `focus`.
 
 The summary keeps its default `display`, because that is what draws the marker that
-shows whether it is open. The marker takes the text colour, so it stays visible when
-a reader forces their own palette. The component sets no text colour and no font, so
+shows whether it is open. The component sets no text colour and no font, so
 both come from the page around it.
 
 The block declares the `auk` cascade layer, so a rule written outside any layer wins
@@ -117,7 +116,7 @@ The component never moves focus. Opening and closing leave it on the summary.
 - **2.1.1 Keyboard** — the summary is in the tab order and `Enter` and `Space` both
   open and close it, asserted with JavaScript switched off.
 - **2.4.7 Focus Visible** — the summary draws an outline on keyboard focus, asserted
-  by tabbing to it and reading the computed outline width.
+  by tabbing to it and reading the computed outline style and width.
 - **4.1.2 Name, Role, Value** — the question is the summary's accessible name and the
   browser exposes whether it is expanded, asserted against the accessibility tree.
 

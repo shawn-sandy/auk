@@ -16,6 +16,12 @@ Raw results land in `evals/results/` and are not committed; this file is the
 reviewable record. Skill ids use the `ui-` prefix, while the DOM contract still uses
 `auk-button` and its siblings.
 
+## Skipped
+
+| Skill | Skipped | What it leaves |
+| --- | --- | --- |
+| `ui-disclosure` | 2026-12-29, by Shawn | No run and no recorded baseline. Its three scenarios are in `evals/ui-disclosure.json`. |
+
 ## What each run measures
 
 | Run | Question | How |

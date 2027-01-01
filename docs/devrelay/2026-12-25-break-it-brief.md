@@ -1,17 +1,20 @@
 ---
-status: draft
+status: approved
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2027-01-01
 repo: shawn-sandy/auk
+issue: https://github.com/shawn-sandy/auk/issues/84
 priority: Medium
 difficulty: Medium
 artifact: 3e7722ac-388a-4ef6-ac13-b27f66f36049
-published: 22ee6ac7e0b6
+published: 540a0e4d6cf5
 ---
 
 # Implementation brief: Break It, see an accessibility problem in your own component
 
 **View:** [artifact page](https://claude.ai/artifact/8iPBZqLnmy8a1GLsZzhWQp)
+
+**Issue:** [#84](https://github.com/shawn-sandy/auk/issues/84)
 
 **Goal:** When someone builds a component from Auk and it ends up with an accessibility problem, let them feel the problem in that component, understand who it affects, and see it fixed. A report tells them something failed; this shows them why it matters.
 
@@ -54,4 +57,4 @@ Before merging:
 
 **Delivery:** One pull request with test results and screenshots. Merging and releasing each need your OK.
 
-**Approval:** Not approved. This is a draft. Do not build it: summarize it and ask for approval first.
+**Approval:** Approved by Shawn on 2027-01-01. Do not start building until Auk 1.0 has shipped, and the build needs its own go-ahead.

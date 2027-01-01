@@ -7,7 +7,7 @@ issue: https://github.com/shawn-sandy/auk/issues/84
 priority: Medium
 difficulty: Medium
 artifact: 3e7722ac-388a-4ef6-ac13-b27f66f36049
-published: 22ee6ac7e0b6
+published: 540a0e4d6cf5
 ---
 
 # Implementation brief: Break It, see an accessibility problem in your own component

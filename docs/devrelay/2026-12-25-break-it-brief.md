@@ -1,7 +1,7 @@
 ---
-status: draft
+status: approved
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2027-01-01
 repo: shawn-sandy/auk
 priority: Medium
 difficulty: Medium
@@ -54,4 +54,4 @@ Before merging:
 
 **Delivery:** One pull request with test results and screenshots. Merging and releasing each need your OK.
 
-**Approval:** Not approved. This is a draft. Do not build it: summarize it and ask for approval first.
+**Approval:** Approved by Shawn on 2027-01-01. Do not start building until Auk 1.0 has shipped, and the build needs its own go-ahead.

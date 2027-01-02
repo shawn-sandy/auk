@@ -1,12 +1,13 @@
 ---
-status: draft
+status: approved
 created: 2027-01-01
 updated: 2027-01-02
 repo: shawn-sandy/auk
+due: 2027-01-29
 priority: Medium
 difficulty: High
 artifact: 9fc99790-1a33-454e-a457-62474948a091
-published: 19dc76f8b787
+published: 8f765a5df3d7
 ---
 
 # Implementation brief: Form components, built one by one
@@ -15,7 +16,7 @@ published: 19dc76f8b787
 
 **Goal:** Give Auk accessible form parts that agents build once and reuse, each tested alone. Auk has no form skill today, so projects write these by hand, as the [Foundations contact form](https://github.com/shnfoundation/foundations/blob/main/src/features/contact/ContactForm.astro) does.
 
-**In short:** Auk gets seven form components: input, textarea, checkbox, radio, select, a field that wraps any of them, and a fieldset that groups fields. A whole form is a worked example, not an eighth component. All of it is plain HTML and CSS with no script. They reach people in two sets that are each complete, after 1.0 ships. The proposed due date is January 29, 2027. **Shawn decides: the three open questions below, then approve this brief or say what to change.**
+**In short:** Auk gets seven form components: input, textarea, checkbox, radio, select, a field that wraps any of them, and a fieldset that groups fields. A whole form is a worked example, not an eighth component. All of it is plain HTML and CSS with no script. They reach people in two sets that are each complete, after 1.0 ships. It is due January 29, 2027. **Shawn approved this brief on January 2, 2027, with all three recommendations below.**
 
 **Scope:**
 
@@ -24,17 +25,17 @@ published: 19dc76f8b787
 - **`ui-fieldset`:** a set of fields under one name, with its own hint and error.
 - **A form example with an error summary**, shipped inside `ui-field`.
 
-**Constraints:** What the build must follow: the open questions, the decisions, how each part works, the order, the rules for every pull request and the risks.
+**Constraints:** What the build must follow: Shawn's answers, the decisions, how each part works, the order, the rules for every pull request and the risks.
 
-**Open questions for Shawn**
+**Answered by Shawn on January 2, 2027**
 
-1. **Should 1.0 include any form parts?** Recommended: no. Gather the work on a side branch, and merge nothing to `main` until 1.0.0 is released. Anything on `main` when 1.0 is cut is frozen with it, and the field would not yet have tested the names. It also matches the table brief, which merges nothing before 1.0.0. The cost: people wait a few weeks longer.
-2. **May an agent build missing form controls first when someone asks for a whole form?** Recommended: yes, within the limits under The one exception. This bends the rule you approved on December 19, 2026, that a missing component is not built first. If no, a new project gets a styled field around plain browser controls, and the agent says so.
-3. **Will you pay for evaluation runs as a gate on each set?** Recommended: yes. One sweep of today's skills before the first set, as the baseline, then one before each set merges. Today's 45 scenarios on three models are 135 runs, and each set adds more. If no, the sets can still merge, but nobody will know whether seven more skills made [#70](https://github.com/shawn-sandy/auk/issues/70) and [#72](https://github.com/shawn-sandy/auk/issues/72) worse.
+1. **Should 1.0 include any form parts?** No. Gather the work on a side branch, and merge nothing to `main` until 1.0.0 is released. Anything on `main` when 1.0 is cut is frozen with it, and the field would not yet have tested the names. It also matches the table brief, which merges nothing before 1.0.0. The cost: people wait a few weeks longer.
+2. **May an agent build missing form controls first when someone asks for a whole form?** Yes, within the limits under The one exception. This bends the rule Shawn approved on December 19, 2026, that a missing component is not built first. Without it, a new project would get a styled field around plain browser controls.
+3. **Are paid evaluation runs a gate on each set?** Yes. One sweep of today's skills before the first set, as the baseline, then one before each set merges. Today's 45 scenarios on three models are 135 runs, and each set adds more. They show whether seven more skills make [#70](https://github.com/shawn-sandy/auk/issues/70) and [#72](https://github.com/shawn-sandy/auk/issues/72) worse.
 
 **Decisions**
 
-Shawn settled the first three on January 1, 2027. The rest are recommendations, and approving the brief accepts them.
+Shawn settled the first three on January 1, 2027. The rest were recommendations, accepted when Shawn approved the brief.
 
 - **Separate components?** Settled: yes, for input, textarea, checkbox, radio and field. Reuse is the focus.
 - **One input or many?** Settled: one, changed by its native `type`. The types share one look and one set of states.
@@ -45,7 +46,7 @@ Shawn settled the first three on January 1, 2027. The rest are recommendations, 
 - **Error summary?** Part of that example. It is a heading and links, and only makes sense on a whole form.
 - **Where does the example live?** `skills/ui-field/references/form-example.md`, linked from the introduction of `docs/recipes.md`. `npx skills add` installs skills, not `docs/`, so an agent could not follow a pointer there.
 
-**The one exception** (question 2)
+**The one exception** (answer 2)
 
 - **When:** the request is for a form with two or more fields, and the project has no form controls of its own, from Auk or anyone else. A project with its own inputs keeps them, and the field wraps those.
 - **What it builds:** only the controls that form needs, then the field, and the fieldset if there is a radio or checkbox set. Nothing else: a missing `ui-button` or `ui-box` stays plain HTML, as today.
@@ -216,7 +217,7 @@ One pull request each, into the set's own branch. Each set then merges to `main`
 - **Start:** pull requests 86 to 89 and 92 are merged, so work can start from `main` once this brief is approved and Shawn gives the build its own go-ahead.
 - **Releases:** each set gets its version number and changelog entry when it merges, so the version and the contents match.
 - **Order with other work:** the theme switcher ([#77](https://github.com/shawn-sandy/auk/issues/77)) goes first when both need the same time. Forms and tables are never built at the same time, as the table brief says. It waits for forms, unless no forms pull request is open one week after 1.0.0.
-- **Proposed due date:** Friday, January 29, 2027, for all eight pull requests open and green. Merging to `main` waits for 1.0.0, planned for January 25, and for Shawn's yes. If 1.0.0 slips, only the merges move.
+- **Due:** Friday, January 29, 2027, for all eight pull requests open and green. Merging to `main` waits for 1.0.0, planned for January 25, and for Shawn's yes. If 1.0.0 slips, only the merges move.
 
 **Triggering**
 
@@ -236,7 +237,7 @@ An evaluation shows which skill fired, not what was built: it stops after eight 
 
 **Rules for every pull request**
 
-- `docs/component-spec.md` wins, and `/new-component` is the running order. If question 2 is a yes, the `ui-field` pull request writes the exception into the spec, `ui-compose` and `CLAUDE.md`, which all state the old rule.
+- `docs/component-spec.md` wins, and `/new-component` is the running order. The `ui-field` pull request writes the exception into the spec, `ui-compose` and `CLAUDE.md`, which all state the old rule.
 - **Easy to miss in each pull request:** `tests/e2e/overrides.spec.ts`, `tests/e2e/focus-rings.spec.ts` and `tests/unit/eval-discovery.spec.ts` hold hand-written lists, and the first two skip a missing component silently. Also update the `ui-compose` and `ui-theme` mapping tables, README, usage guide and changelog. The fieldset's pull request points `ui-box` at it.
 - **Demos:** the dialog's demo carries a hand-copied button style, so a change to the button never reaches it. The field and fieldset demos must take the controls' styles from their references, or the reuse check proves nothing. The demo build cannot do that today, since it fills in only a component's own styles. Extending it is part of the `ui-field` pull request, with a failure proof like the other gates.
 - **Form example:** its tests read the samples from `form-example.md` itself, as the recipes test does, so the shipped text is what gets tested.
@@ -245,8 +246,8 @@ An evaluation shows which skill fired, not what was built: it stops after eight 
 
 **Risks**
 
-- **Seven more skills crowd out the right one:** Separate jobs, quiet scenarios, and the sweeps in question 3. If a sweep shows a skill losing an obvious request that it won in the baseline, the set does not merge until that is fixed. One run per scenario is an observation, not a rate, so a loss is run again before anyone acts on it.
-- **Without sweeps, nobody would see it:** Five of today's skills have at least one scenario with no recorded result. A no to question 3 accepts this risk.
+- **Seven more skills crowd out the right one:** Separate jobs, quiet scenarios, and the sweeps in answer 3. If a sweep shows a skill losing an obvious request that it won in the baseline, the set does not merge until that is fixed. One run per scenario is an observation, not a rate, so a loss is run again before anyone acts on it.
+- **Some skills have no result to compare with:** Five of today's skills have at least one scenario with no recorded result, so the baseline sweep runs before the first set merges.
 - **The exception builds more than someone wanted:** Its limits above, and the list shown before it starts.
 - **A project binds a faint color to the border role, and controls lose their edge:** The new `ui-theme` rule. Auk cannot test a project's own colors.
 - **A project built a control earlier, and a new one no longer matches:** Updating a skill does not change code already written. The equal-look test covers Auk only, so a changed default is listed in the changelog.
@@ -264,7 +265,7 @@ An evaluation shows which skill fired, not what was built: it stops after eight 
 
 Before starting:
 
-- [ ] Answer the three open questions, and confirm the due date.
+- [x] Answer the three open questions, and confirm the due date.
 
 Before merging:
 
@@ -299,6 +300,6 @@ After merge:
 
 **Verification:** Once per set, in an empty folder with that set's branch installed, ask an agent for a contact form (set 1: name, email, message; set 2 adds topic, reply choice and consent). Check that it listed and built the controls first, and put each in a field. Serve the page on a light and a dark page and, by keyboard only, submit it empty, then with `name@example`, then correctly. On the returned page, follow each summary link. Change one input style and see every input change. Then repeat in a project that has its own inputs, and check that it kept them.
 
-**Delivery:** Eight pull requests into two set branches, then one per set into `main`, each merged only on Shawn's yes. Evaluation sweeps run only if Shawn says yes to question 3. This brief's own pull request builds nothing.
+**Delivery:** Eight pull requests into two set branches, then one per set into `main`, each merged only on Shawn's yes. The evaluation sweeps in answer 3 are approved. This brief's own pull request builds nothing.
 
-**Approval:** Awaiting approval. Approving accepts the recommendations under Open questions and Decisions, unless Shawn answers one differently, and the due date. It also opens one public GitHub issue for this brief, at Medium priority. It merges nothing and does not start the build.
+**Approval:** Approved by Shawn on 2027-01-02, with all three recommendations and the January 29, 2027 due date. The build needs its own go-ahead, and each merge its own yes.

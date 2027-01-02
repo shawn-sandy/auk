@@ -6,7 +6,7 @@ repo: shawn-sandy/auk
 priority: Medium
 difficulty: High
 artifact: 9fc99790-1a33-454e-a457-62474948a091
-published: 95f5e1d48a2b
+published: 19dc76f8b787
 ---
 
 # Implementation brief: Form components, built one by one
@@ -24,7 +24,7 @@ published: 95f5e1d48a2b
 - **`ui-fieldset`:** a set of fields under one name, with its own hint and error.
 - **A form example with an error summary**, shipped inside `ui-field`.
 
-**Constraints:**
+**Constraints:** What the build must follow: the open questions, the decisions, how each part works, the order, the rules for every pull request and the risks.
 
 **Open questions for Shawn**
 
@@ -112,7 +112,7 @@ Every native input type:
 - **`text` (in):** Ordinary keyboard. Codes and card numbers add `inputmode="numeric"`. Autocomplete: by purpose: `name`, `one-time-code`. Browser's check: length, `pattern`.
 - **`email` (in):** Email keyboard. Autocomplete: `email`. Browser's check: email format.
 - **`tel` (in):** Phone keypad. Autocomplete: `tel`. Browser's check: none, as formats differ by country. Use `pattern`.
-- **`url` (in):** URL keyboard. Autocomplete: `url`. Browser's check: a full address, with `https://`.
+- **`url` (in):** URL keyboard. Autocomplete: `url`. Browser's check: a full address with its scheme, such as `https://` or `http://`.
 - **`search` (in):** Search key, and a clear button in some browsers. Autocomplete: usually none. Browser's check: length, `pattern`.
 - **`password` (in):** Hidden text. Paste and password managers always work. Autocomplete: `current-password`, `new-password`. Browser's check: length, `pattern`.
 - **`number` (in):** Number keypad, arrow keys, step buttons. Amounts only, never codes. Autocomplete: rarely. Browser's check: `min`, `max`, `step`.
@@ -277,7 +277,7 @@ After merge:
 
 **Acceptance criteria:** Each component's check is a browser test on its demo with JavaScript off. It also finds zero axe violations and no sideways scroll at 320 pixels.
 
-- [ ] **Focus rings:** every control has a row in `focus-rings.spec.ts`, so its ring is measured at 3:1 or more and at least 3 pixels thick on a light page, a dark page and in forced colors.
+- [ ] **Focus rings:** every control has a row in `focus-rings.spec.ts`, and its ring is set to 4 pixels. On a light page, a dark page and in forced colors, at least 3 of those pixels measure 3:1 or more on every side, which is the test's allowance for blurred edges.
 - [ ] **Light and dark:** on both pages, text in the field and fieldset measures at least 4.5:1, and the borders of textarea, input and select at least 3:1 in every state but disabled.
 - [ ] **`ui-textarea`:** Enter adds a line, and it resizes downward only.
 - [ ] **`ui-input`, types:** every type marked In keeps its `type` and matches the others in height, border and font, and a paste into the password type works.

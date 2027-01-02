@@ -135,6 +135,22 @@ test.describe('with JavaScript off', () => {
     await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
   });
 
+  test('a menu left open while the window widens lands where the wide menu sits', async ({ page }) => {
+    const wide = { width: 1000, height: 640 };
+    const menu = page.locator('#site-menu');
+    await page.setViewportSize(wide);
+    await open(page, 'Site header with a menu');
+    const expected = await menu.boundingBox();
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.getByRole('button', { name: 'Menu' }).click();
+    await expect(menu).toBeVisible();
+    await page.setViewportSize(wide);
+    await expect(page.getByRole('button', { name: 'Menu' })).toBeHidden();
+    expect(await menu.boundingBox()).toEqual(expected);
+    const heading = await page.locator('h1').boundingBox();
+    expect(expected!.y + expected!.height).toBeLessThanOrEqual(heading!.y);
+  });
+
   test('the video is a link to YouTube', async ({ page }) => {
     await open(page, 'Click-to-load video');
     await page.getByRole('link', { name: 'Play the video from YouTube' }).click();

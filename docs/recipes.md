@@ -189,10 +189,12 @@ The skip link needs the page's main content to have `id="main"`. A theme button 
     display: none;
   }
 
-  /* The popover becomes an ordinary part of the header. */
+  /* The popover becomes an ordinary part of the header. `inset` counts only when the
+     menu was left open as the window widened, and keeps it at the header's end. */
   .site-menu {
     display: block;
     position: static;
+    inset: 1rem 1rem auto auto;
     padding: 0;
     border: 0;
     color: inherit;

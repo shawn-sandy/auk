@@ -8,7 +8,7 @@ difficulty: Medium
 branch: feat/foundations-parts
 issue: https://github.com/shawn-sandy/auk/issues/81
 artifact: 26260db4-e268-4ede-a844-a9afd3ea8a7a
-published: 1a6f57133a2a
+published: cf0b2025097b
 ---
 
 # Implementation brief: Components Foundations had to build by hand
@@ -59,8 +59,7 @@ Before merging:
 - [x] `ui-pagination`: a browser test finds every link at least 24 by 24 pixels, each name matching its visible text, the current page marked by more than color, and no previous link on page one (1.4.1, 2.5.3, 2.5.8).
 - [x] `ui-theme-toggle`: a browser test shows the button following an emulated device change, then a press surviving a reload with `data-theme` set before first paint, the label unchanged, two buttons staying in step, no error with storage blocked, and the button hidden with JavaScript off (2.1.1, 2.5.8, 4.1.2).
 - [x] `docs/recipes.md` covers all seven recipes, and each HTML sample passes axe and works with JavaScript off, shown by a test that reads the samples from the page. No video request goes to YouTube before a press.
-- [ ] Each pull request passes `npm run check` on its own, with its three evaluation scenarios and a rebuilt component sheet, and lists every name and option 1.0 would freeze.
-  Blocked: no pull request exists yet, because the build stops before committing. Each part was checked on its own, added in order to a clean copy of `main`, and passed every gate, with its scenarios and a rebuilt component sheet. Still to do: open the pull requests and list the names and options in each.
+- [x] Each pull request passes `npm run check` on its own, with its three evaluation scenarios and a rebuilt component sheet, and lists every name and option 1.0 would freeze. The pull requests are [breadcrumbs](https://github.com/shawn-sandy/auk/pull/86), [pagination](https://github.com/shawn-sandy/auk/pull/87), [theme button](https://github.com/shawn-sandy/auk/pull/88) and [recipes](https://github.com/shawn-sandy/auk/pull/89), each stacked on the one before.
 
 **Verification:** Ask an agent with Auk installed to add a questions section, breadcrumbs, page numbers and a light and dark button to a plain HTML page. Open it from disk, use it with the keyboard only, switch the theme, reload, and turn JavaScript off.
 

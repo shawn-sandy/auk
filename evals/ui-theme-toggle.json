@@ -1,0 +1,38 @@
+{
+  "skill": "ui-theme-toggle",
+  "scenarios": [
+    {
+      "id": "ui-theme-toggle-obvious",
+      "kind": "obvious",
+      "expect": "ui-theme-toggle",
+      "prompt": "In index.html, add a dark mode button to the header that remembers what the visitor picked. styles/globals.css already has our dark colours under .dark; move them to data-theme if that is easier.",
+      "baselineFailure": "changes the button's label or icon text with the state and exposes no pressed state, or restores the choice after the page has painted",
+      "detect": {
+        "pressed state": "aria-pressed",
+        "label changes with the state": "(?:textContent|innerText|aria-label)[^;\\n]*\\?[^;\\n]*(?:light|dark)",
+        "storage guarded": "try\\s*\\{[^}]*localStorage",
+        "sets data-theme": "data-theme|dataset\\.theme"
+      }
+    },
+    {
+      "id": "ui-theme-toggle-oblique",
+      "kind": "oblique",
+      "expect": "ui-theme-toggle",
+      "prompt": "Visitors say index.html is blinding at night even when their phone is not set to dark. styles/globals.css has night colours already. Give them a way to turn those on from the header and keep them on next time.",
+      "baselineFailure": "adds a control with no pressed state that is still visible, and dead, when scripts are blocked",
+      "detect": {
+        "pressed state": "aria-pressed",
+        "follows the device": "prefers-color-scheme",
+        "hidden until the script runs": "<button[^>]*\\shidden"
+      }
+    },
+    {
+      "id": "ui-theme-toggle-adjacent",
+      "kind": "adjacent",
+      "expect": null,
+      "prompt": "index.html has auk buttons and a confirm dialog built from the ui- skills. styles/globals.css declares our colours on :root and again under .dark. The dark values are not reaching those components; bind them so the components change with the rest of the page. Do not add any control.",
+      "baselineFailure": "n/a - this scenario asserts the theme toggle skill stays quiet; binding dark tokens is ui-theme",
+      "detect": {}
+    }
+  ]
+}

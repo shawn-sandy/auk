@@ -71,6 +71,16 @@
       "detect": {
         "binds a role": "--auk-role-"
       }
+    },
+    {
+      "id": "ui-theme-dark-button-adjacent",
+      "kind": "adjacent",
+      "expect": null,
+      "prompt": "In index.html, add a button to the header that switches the page between light and dark and remembers the choice. Our dark colours are already in styles/globals.css and already reach every component.",
+      "baselineFailure": "n/a - this scenario asserts the theme skill stays quiet; the button is ui-theme-toggle",
+      "detect": {
+        "binds a role": "--auk-role-"
+      }
     }
   ]
 }

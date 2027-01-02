@@ -8,7 +8,7 @@ difficulty: Medium
 branch: feat/foundations-parts
 issue: https://github.com/shawn-sandy/auk/issues/81
 artifact: 26260db4-e268-4ede-a844-a9afd3ea8a7a
-published: 731d2a6d9cd3
+published: acbdd1339076
 ---
 
 # Implementation brief: Components Foundations had to build by hand
@@ -36,7 +36,7 @@ published: 731d2a6d9cd3
 - Codex cuts descriptions to about 160 characters (#72), so each new one puts its distinctive words first.
 - **Timing:** work can start once this brief is approved, one pull request per part in the order above. A part merged with all its checks passing before the January 11, 2027 release candidate ships in 1.0; anything later ships in 1.1. No part delays 1.0. The theme switcher (#77) goes first when both need the same time.
 - **Frozen at 1.0:** class names, `data-` attributes, custom properties, `init` functions and their options. Proposed names are `auk-disclosure`, `auk-breadcrumbs`, `auk-pagination`, `auk-theme-toggle` and `initThemeToggle(root, { storageKey: 'theme' })`, returning a teardown. The `<head>` script reads the same key.
-- **The switcher's page:** it is built from component code, so it picks up parts merged before its first build. After that, each part's pull request rebuilds it. The theme button writes to the whole document, so on that page it must not take over the page's own theme or the side-by-side view; settle that, and any option it needs, before the button merges.
+- **The switcher's page:** it is built from component code, so it picks up parts merged before its first build. After that, each part's pull request rebuilds it. The theme button writes to the whole document, so on that page it must not take over the page's own theme or the side-by-side view; settle that, and any option it needs, before the button merges. **Settled 2027-01-01:** `initThemeToggle` takes a second option, `target`, the element that receives `data-theme` (the root element by default), and `storageKey: null` saves and reads nothing. The switcher passes each preview as `target` with no storage, so a press changes only that side. The component sheet already does this, with a test.
 - **Skill counts:** the first pull request changes "All nine skills ship as stable in 1.0" in `docs/component-spec.md` to name no number. Each one updates the skill list in `tests/unit/eval-discovery.spec.ts`, which otherwise fails, the README and usage guide, and `CHANGELOG.md`, and adds its component to `tests/e2e/overrides.spec.ts`, which would otherwise skip it silently.
 - A page built from the component code picks new parts up when rebuilt: the component sheet does today. #79 is unaffected.
 - Open pull request #80 changes two files in `docs/devrelay/`. Leave them alone.
@@ -57,7 +57,7 @@ Before merging:
 - [x] `ui-disclosure`: with JavaScript off, a browser test opens and closes a question with Enter and with Space, sees the open state exposed, and finds zero axe violations (2.1.1, 2.4.7, 4.1.2).
 - [x] `ui-breadcrumbs`: a browser test finds the named landmark, exactly one `aria-current="page"`, separators absent from the accessibility tree, and no sideways scroll at 320 pixels (1.3.1, 1.4.10, 4.1.2).
 - [x] `ui-pagination`: a browser test finds every link at least 24 by 24 pixels, each name matching its visible text, the current page marked by more than color, and no previous link on page one (1.4.1, 2.5.3, 2.5.8).
-- [ ] `ui-theme-toggle`: a browser test shows the button following an emulated device change, then a press surviving a reload with `data-theme` set before first paint, the label unchanged, two buttons staying in step, no error with storage blocked, and the button hidden with JavaScript off (2.1.1, 2.5.8, 4.1.2).
+- [x] `ui-theme-toggle`: a browser test shows the button following an emulated device change, then a press surviving a reload with `data-theme` set before first paint, the label unchanged, two buttons staying in step, no error with storage blocked, and the button hidden with JavaScript off (2.1.1, 2.5.8, 4.1.2).
 - [ ] `docs/recipes.md` covers all seven recipes, and each HTML sample passes axe and works with JavaScript off, shown by a test that reads the samples from the page. No video request goes to YouTube before a press.
 - [ ] Each pull request passes `npm run check` on its own, with its three evaluation scenarios and a rebuilt component sheet, and lists every name and option 1.0 would freeze.
 

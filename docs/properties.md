@@ -1,7 +1,7 @@
 # Custom properties
 
-Every `--auk-*` property the component references read - 157 across
-9 components - with the literal fallback the browser uses when nobody sets it.
+Every `--auk-*` property the component references read - 169 across
+10 components - with the literal fallback the browser uses when nobody sets it.
 Kind is `brand` for a colour, corner radius or type family, which `ui-theme` maps through
 the auk role layer, and `measured` for a size, spacing, duration or placement that
 `tests/e2e/` measures and a theme leaves alone. Where to set one is in
@@ -319,3 +319,31 @@ Reads roles: `var(--auk-role-primary)`, `var(--auk-role-text)`, `var(--auk-role-
 | `--auk-tabs-panel-padding-block` | `1rem` | measured |
 | `--auk-tabs-panel-padding-inline` | `0.25rem` | measured |
 | `--auk-tabs-panel-line-height` | `1.5` | measured |
+
+## ui-theme-toggle
+
+| Kind | Name | In code | Figma name |
+| --- | --- | --- | --- |
+| part | sun | `data-part="sun"` | `Sun` |
+| part | moon | `data-part="moon"` | `Moon` |
+| part | icon | see Structure | `Icon` |
+| state | default | no attribute | `State=Default` |
+| state | pressed | `aria-pressed="true"` | `State=Pressed` |
+| state | focus | `:focus-visible` | `State=Focus` |
+
+Reads roles: `var(--auk-role-text)`, `var(--auk-role-surface)`, `var(--auk-role-border)`, `var(--auk-role-focus)`, `var(--auk-role-radius)`.
+
+| Property | Fallback | Kind |
+| --- | --- | --- |
+| `--auk-theme-toggle-gap` | `0.5rem` | measured |
+| `--auk-theme-toggle-min-size` | `max(44px, 2.75rem)` | measured |
+| `--auk-theme-toggle-padding-inline` | `0.625rem` | measured |
+| `--auk-theme-toggle-border-width` | `1px` | measured |
+| `--auk-theme-toggle-border-color` | `currentColor` | brand |
+| `--auk-theme-toggle-radius` | `0.375rem` | brand |
+| `--auk-theme-toggle-color` | `inherit` | brand |
+| `--auk-theme-toggle-bg` | `transparent` | brand |
+| `--auk-theme-toggle-focus-width` | `3px` | measured |
+| `--auk-theme-toggle-focus-color` | `currentColor` | brand |
+| `--auk-theme-toggle-focus-offset` | `2px` | measured |
+| `--auk-theme-toggle-icon-size` | `1.375rem` | measured |

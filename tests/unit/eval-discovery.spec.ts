@@ -24,6 +24,7 @@ const SKILLS = [
   'ui-popover',
   'ui-tabs',
   'ui-theme',
+  'ui-theme-toggle',
   'ui-video-feed',
 ];
 

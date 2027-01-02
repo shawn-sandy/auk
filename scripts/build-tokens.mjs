@@ -44,6 +44,8 @@ const FLOORS = {
   '--auk-pagination-focus-width': { criterion: '2.4.7', bound: 'above 0', spec: 'tests/e2e/ui-pagination.spec.ts' },
   '--auk-popover-focus-width': { criterion: '2.4.7', bound: 'above 0', spec: 'tests/e2e/ui-popover.spec.ts' },
   '--auk-tabs-focus-width': { criterion: '2.4.7', bound: 'above 0', spec: 'tests/e2e/ui-tabs.spec.ts' },
+  '--auk-theme-toggle-min-size': { criterion: '2.5.8', bound: '24px by 24px', spec: 'tests/e2e/ui-theme-toggle.spec.ts' },
+  '--auk-theme-toggle-focus-width': { criterion: '2.4.7', bound: 'above 0', spec: 'tests/e2e/ui-theme-toggle.spec.ts' },
   '--auk-button-transition-duration': { criterion: '2.3.3', bound: '0s under prefers-reduced-motion: reduce', spec: 'tests/e2e/ui-button.spec.ts' },
 };
 

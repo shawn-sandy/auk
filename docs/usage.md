@@ -51,6 +51,7 @@ To call a skill directly in Claude Code, use its name: `/auk:ui-dialog`.
 | `ui-disclosure` | questions and answers, or a section, that opens and closes with no script | "Add an FAQ to help.html with answers that open and close." |
 | `ui-breadcrumbs` | a trail of links that shows where a page sits in the site | "Add breadcrumbs to guide.html: Home, Guides, then this page." |
 | `ui-pagination` | page numbers with previous and next, for a list split over several pages | "Add page numbers under the results in search.html. This is page 6 of 20." |
+| `ui-theme-toggle` | a light and dark button that remembers the choice, for a site that already has dark colours | "Add a dark mode button to the header in index.html." |
 | `ui-box` | a padded, bordered container with paired text and background: a card, panel or tile | "Put each plan on pricing.html in its own card." |
 | `ui-theme` | binding your design system's colours, radius and type to every auk component at once | "Make the auk components use our brand tokens in tokens.css." |
 | `ui-compose` | shaping auk components for a component framework: typed props, composed siblings | used automatically alongside a component skill when your project is built from components |
@@ -64,8 +65,8 @@ and build to your project rather than shipping one fixed component.
 ### A plain HTML site
 
 Ask for the component and name the page. The agent writes the markup, the component's
-CSS inside the `auk` cascade layer, and, for the dialog, popover and tabs, a small
-`init*` script that you call once on page load.
+CSS inside the `auk` cascade layer, and, for the dialog, popover, tabs and theme
+toggle, a small `init*` script that you call once on page load.
 
 ### A component framework (React, Astro, Vue and others)
 

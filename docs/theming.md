@@ -5,7 +5,7 @@ system to every component at once. Four facts make it a short job. Every visual 
 in a component is written as `var(--auk-<component>-<property>, <literal>)`, so a
 custom property set anywhere above the element changes it. Every component's shipped
 CSS sits inside one cascade layer named `auk`, so a plain rule written outside any
-layer beats it. Every brand-bearing property - the 72 colours, corner radii and font
+layer beats it. Every brand-bearing property - the 77 colours, corner radii and font
 families - chains through the generated `skills/ui-theme/references/auk-roles.css` to
 one of 23 semantic roles, so a brand is at most 23 lines. And the same roles ship as
 `skills/ui-theme/references/auk.tokens.json`, a DTCG 2025.10 token file, so a token
@@ -61,7 +61,7 @@ the shipped block:
 The same rule is why a component property beats a role: with the roles file loaded and
 `--auk-role-primary` bound, an unlayered `:root { --auk-button-bg: rebeccapurple }`
 still computes `rgb(102, 51, 153)` on the button. `tests/e2e/ui-theme.spec.ts`
-measures it. Nine components and the roles file share the one layer name, so all auk
+measures it. Ten components and the roles file share the one layer name, so all auk
 CSS is one bucket.
 
 ## The one condition: keep your reset in a layer declared before `auk`
@@ -154,8 +154,9 @@ leaving the measured properties alone.
 | What | Floor | Asserted by |
 | --- | --- | --- |
 | Button target size | 24 by 24 CSS pixels (2.5.8) | `tests/e2e/ui-button.spec.ts` |
-| Focus outline width | above 0 (2.4.7) | the breadcrumbs, button, dialog, disclosure, pagination, popover and tabs specs, and `tests/e2e/ui-theme.spec.ts` under a bound palette |
+| Focus outline width | above 0 (2.4.7) | the breadcrumbs, button, dialog, disclosure, pagination, popover, tabs and theme toggle specs, and `tests/e2e/ui-theme.spec.ts` under a bound palette |
 | Pagination link size | 24 by 24 CSS pixels (2.5.8) | `tests/e2e/ui-pagination.spec.ts` |
+| Theme toggle size | 24 by 24 CSS pixels (2.5.8) | `tests/e2e/ui-theme-toggle.spec.ts` |
 | Focus ring contrast | 3:1 against the surface it is drawn over (1.4.11) | `tests/e2e/ui-theme.spec.ts` |
 | Button transition | `0s` under `prefers-reduced-motion: reduce` (2.3.3); it runs only inside the `no-preference` guard, recorded as `guard` on the token | `tests/e2e/ui-button.spec.ts` |
 
@@ -240,7 +241,7 @@ team on Penpot imports the same token file. Seven steps:
 6. One trade, so you can decline it: Figma's guidance is that a semantic variable
    aliases a primitive, never another semantic, and step 3 has a semantic role alias
    a semantic of yours. The alternative is to bind the component variables directly
-   to your primitives, 72 aliases instead of 23, and not to use the roles file.
+   to your primitives, 77 aliases instead of 23, and not to use the roles file.
 7. On an Organization or Enterprise plan with a published library, add a Code Connect
    template so Dev Mode shows the markup for a variant. The shape below was checked
    against https://developers.figma.com/docs/code-connect/html on 2026-09-04 and is

@@ -79,6 +79,14 @@
       "y": 2560,
       "w": 880,
       "h": 720
+    },
+    {
+      "file": "ThemeToggle.dc.html",
+      "title": "ui-theme-toggle",
+      "x": 0,
+      "y": 3400,
+      "w": 880,
+      "h": 720
     }
   ],
   "launch": {

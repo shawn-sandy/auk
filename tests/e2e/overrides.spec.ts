@@ -20,6 +20,7 @@ const COMPONENTS: [skill: string, property: 'background-color' | 'border-bottom-
   ['ui-pagination', 'color'],
   ['ui-popover', 'background-color'],
   ['ui-tabs', 'color'],
+  ['ui-theme-toggle', 'color'],
 ];
 
 for (const [skill, property] of COMPONENTS) {

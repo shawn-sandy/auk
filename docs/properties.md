@@ -1,7 +1,7 @@
 # Custom properties
 
-Every `--auk-*` property the component references read - 144 across
-8 components - with the literal fallback the browser uses when nobody sets it.
+Every `--auk-*` property the component references read - 157 across
+9 components - with the literal fallback the browser uses when nobody sets it.
 Kind is `brand` for a colour, corner radius or type family, which `ui-theme` maps through
 the auk role layer, and `measured` for a size, spacing, duration or placement that
 `tests/e2e/` measures and a theme leaves alone. Where to set one is in
@@ -210,6 +210,37 @@ Reads roles: `var(--auk-role-divider)`, `var(--auk-role-focus)`.
 | `--auk-disclosure-focus-width` | `3px` | measured |
 | `--auk-disclosure-focus-color` | `#111827` | brand |
 | `--auk-disclosure-focus-offset` | `2px` | measured |
+
+## ui-pagination
+
+| Kind | Name | In code | Figma name |
+| --- | --- | --- | --- |
+| part | previous | `data-part="previous"` | `Previous` |
+| part | list | `data-part="list"` | `List` |
+| part | link | `data-part="link"` | `Link` |
+| part | gap | `data-part="gap"` | `Gap` |
+| part | next | `data-part="next"` | `Next` |
+| state | default | no attribute | `State=Default` |
+| state | current | `data-state="current"` | `State=Current` |
+| state | focus | `:focus-visible` | `State=Focus` |
+
+Reads roles: `var(--auk-role-primary)`, `var(--auk-role-text)`, `var(--auk-role-focus)`, `var(--auk-role-radius)`.
+
+| Property | Fallback | Kind |
+| --- | --- | --- |
+| `--auk-pagination-gap` | `0.25rem` | measured |
+| `--auk-pagination-color` | `inherit` | brand |
+| `--auk-pagination-min-size` | `max(44px, 2.75rem)` | measured |
+| `--auk-pagination-padding-inline` | `0.5rem` | measured |
+| `--auk-pagination-radius` | `0.375rem` | brand |
+| `--auk-pagination-link-color` | `inherit` | brand |
+| `--auk-pagination-current-border-width` | `2px` | measured |
+| `--auk-pagination-current-border-color` | `currentColor` | brand |
+| `--auk-pagination-current-font-weight` | `700` | measured |
+| `--auk-pagination-focus-width` | `3px` | measured |
+| `--auk-pagination-focus-color` | `currentColor` | brand |
+| `--auk-pagination-focus-offset` | `2px` | measured |
+| `--auk-pagination-gap-padding-inline` | `0.25rem` | measured |
 
 ## ui-popover
 

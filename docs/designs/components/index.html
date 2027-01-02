@@ -297,6 +297,53 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
   }
 }
 @layer auk {
+  .auk-pagination,
+  .auk-pagination > [data-part="list"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--auk-pagination-gap, 0.25rem);
+  }
+
+  .auk-pagination {
+    color: var(--auk-pagination-color, inherit);
+  }
+
+  .auk-pagination > [data-part="list"] {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .auk-pagination a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: var(--auk-pagination-min-size, max(44px, 2.75rem));
+    min-block-size: var(--auk-pagination-min-size, max(44px, 2.75rem));
+    padding-inline: var(--auk-pagination-padding-inline, 0.5rem);
+    border-radius: var(--auk-pagination-radius, 0.375rem);
+    color: var(--auk-pagination-link-color, inherit);
+    text-decoration-line: underline;
+  }
+
+  .auk-pagination a[aria-current="page"] {
+    border: var(--auk-pagination-current-border-width, 2px) solid var(--auk-pagination-current-border-color, currentColor);
+    font-weight: var(--auk-pagination-current-font-weight, 700);
+    text-decoration-line: none;
+  }
+
+  .auk-pagination a:focus-visible {
+    outline: var(--auk-pagination-focus-width, 3px) solid var(--auk-pagination-focus-color, currentColor);
+    outline-offset: var(--auk-pagination-focus-offset, 2px);
+  }
+
+  .auk-pagination [data-part="gap"] {
+    padding-inline: var(--auk-pagination-gap-padding-inline, 0.25rem);
+  }
+}
+@layer auk {
   .auk-popover {
     inline-size: var(--auk-popover-inline-size, min(22rem, calc(100vw - 2rem)));
     max-block-size: var(--auk-popover-max-block-size, calc(100vh - 4rem));
@@ -454,6 +501,7 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
     --auk-button-border-color: var(--auk-role-primary);
     --auk-tabs-selected-tab-color: var(--auk-role-primary);
     --auk-tabs-selected-tab-border-block-end-color: var(--auk-role-primary);
+    --auk-pagination-current-border-color: var(--auk-role-primary);
     --auk-button-color: var(--auk-role-on-primary);
     --auk-button-destructive-color: var(--auk-role-on-primary);
     --auk-box-color: var(--auk-role-text);
@@ -462,6 +510,8 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
     --auk-button-secondary-color: var(--auk-role-text);
     --auk-dialog-color: var(--auk-role-text);
     --auk-dialog-body-color: var(--auk-role-text);
+    --auk-pagination-color: var(--auk-role-text);
+    --auk-pagination-link-color: var(--auk-role-text);
     --auk-popover-color: var(--auk-role-text);
     --auk-popover-body-color: var(--auk-role-text);
     --auk-tabs-color: var(--auk-role-text);
@@ -484,6 +534,7 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
     --auk-breadcrumbs-focus-color: var(--auk-role-focus);
     --auk-dialog-focus-color: var(--auk-role-focus);
     --auk-disclosure-focus-color: var(--auk-role-focus);
+    --auk-pagination-focus-color: var(--auk-role-focus);
     --auk-popover-focus-color: var(--auk-role-focus);
     --auk-tabs-focus-color: var(--auk-role-focus);
     --auk-alert-color: var(--auk-role-info);
@@ -511,6 +562,7 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
     --auk-box-radius: var(--auk-role-radius);
     --auk-button-radius: var(--auk-role-radius);
     --auk-dialog-radius: var(--auk-role-radius);
+    --auk-pagination-radius: var(--auk-role-radius);
     --auk-popover-radius: var(--auk-role-radius);
     --auk-alert-font-family: var(--auk-role-font);
     --auk-button-font-family: var(--auk-role-font);
@@ -879,6 +931,64 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
 <tr><td><code>--auk-disclosure-focus-width</code></td><td>measured</td><td></td><td><code>3px</code></td></tr>
 <tr><td><code>--auk-disclosure-focus-color</code></td><td>brand</td><td><code>--auk-role-focus</code></td><td><code>#111827</code></td></tr>
 <tr><td><code>--auk-disclosure-focus-offset</code></td><td>measured</td><td></td><td><code>2px</code></td></tr></tbody>
+</table></div>
+</section>
+<section class="component" id="pagination" aria-labelledby="pagination-heading">
+<h2 id="pagination-heading">ui-pagination</h2>
+<div class="specimen">
+<!-- In the middle of a long range. -->
+<nav class="auk-pagination" aria-label="Result pages">
+  <a data-part="previous" href="?page=5" rel="prev">Previous</a>
+  <ol data-part="list">
+    <li><a data-part="link" href="?page=1">1</a></li>
+    <li data-part="gap">&#8230;</li>
+    <li><a data-part="link" href="?page=5">5</a></li>
+    <li><a data-part="link" href="?page=6" aria-current="page">6</a></li>
+    <li><a data-part="link" href="?page=7">7</a></li>
+    <li data-part="gap">&#8230;</li>
+    <li><a data-part="link" href="?page=20">20</a></li>
+  </ol>
+  <a data-part="next" href="?page=7" rel="next">Next</a>
+</nav>
+
+<!-- On the first page there is no previous link. -->
+<nav class="auk-pagination" aria-label="Article pages">
+  <ol data-part="list">
+    <li><a data-part="link" href="?page=1" aria-current="page">1</a></li>
+    <li><a data-part="link" href="?page=2">2</a></li>
+    <li><a data-part="link" href="?page=3">3</a></li>
+  </ol>
+  <a data-part="next" href="?page=2" rel="next">Next</a>
+</nav>
+</div>
+<h3>Anatomy</h3>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Kind</th><th scope="col">Name</th><th scope="col">In code</th><th scope="col">Figma name</th></tr></thead>
+<tbody><tr><td>part</td><td>previous</td><td><code>data-part=&quot;previous&quot;</code></td><td><code>Previous</code></td></tr>
+<tr><td>part</td><td>list</td><td><code>data-part=&quot;list&quot;</code></td><td><code>List</code></td></tr>
+<tr><td>part</td><td>link</td><td><code>data-part=&quot;link&quot;</code></td><td><code>Link</code></td></tr>
+<tr><td>part</td><td>gap</td><td><code>data-part=&quot;gap&quot;</code></td><td><code>Gap</code></td></tr>
+<tr><td>part</td><td>next</td><td><code>data-part=&quot;next&quot;</code></td><td><code>Next</code></td></tr>
+<tr><td>state</td><td>default</td><td>no attribute</td><td><code>State=Default</code></td></tr>
+<tr><td>state</td><td>current</td><td><code>data-state=&quot;current&quot;</code></td><td><code>State=Current</code></td></tr>
+<tr><td>state</td><td>focus</td><td><code>:focus-visible</code></td><td><code>State=Focus</code></td></tr></tbody>
+</table></div>
+<h3>Tokens</h3>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Property</th><th scope="col">Kind</th><th scope="col">Role</th><th scope="col">Fallback</th></tr></thead>
+<tbody><tr><td><code>--auk-pagination-gap</code></td><td>measured</td><td></td><td><code>0.25rem</code></td></tr>
+<tr><td><code>--auk-pagination-color</code></td><td>brand</td><td><code>--auk-role-text</code></td><td><code>inherit</code></td></tr>
+<tr><td><code>--auk-pagination-min-size</code></td><td>measured</td><td></td><td><code>max(44px, 2.75rem)</code></td></tr>
+<tr><td><code>--auk-pagination-padding-inline</code></td><td>measured</td><td></td><td><code>0.5rem</code></td></tr>
+<tr><td><code>--auk-pagination-radius</code></td><td>brand</td><td><code>--auk-role-radius</code></td><td><code>0.375rem</code></td></tr>
+<tr><td><code>--auk-pagination-link-color</code></td><td>brand</td><td><code>--auk-role-text</code></td><td><code>inherit</code></td></tr>
+<tr><td><code>--auk-pagination-current-border-width</code></td><td>measured</td><td></td><td><code>2px</code></td></tr>
+<tr><td><code>--auk-pagination-current-border-color</code></td><td>brand</td><td><code>--auk-role-primary</code></td><td><code>currentColor</code></td></tr>
+<tr><td><code>--auk-pagination-current-font-weight</code></td><td>measured</td><td></td><td><code>700</code></td></tr>
+<tr><td><code>--auk-pagination-focus-width</code></td><td>measured</td><td></td><td><code>3px</code></td></tr>
+<tr><td><code>--auk-pagination-focus-color</code></td><td>brand</td><td><code>--auk-role-focus</code></td><td><code>currentColor</code></td></tr>
+<tr><td><code>--auk-pagination-focus-offset</code></td><td>measured</td><td></td><td><code>2px</code></td></tr>
+<tr><td><code>--auk-pagination-gap-padding-inline</code></td><td>measured</td><td></td><td><code>0.25rem</code></td></tr></tbody>
 </table></div>
 </section>
 <section class="component" id="popover" aria-labelledby="popover-heading">

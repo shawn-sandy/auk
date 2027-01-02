@@ -40,6 +40,8 @@ const FLOORS = {
   '--auk-breadcrumbs-focus-width': { criterion: '2.4.7', bound: 'above 0', spec: 'tests/e2e/ui-breadcrumbs.spec.ts' },
   '--auk-dialog-focus-width': { criterion: '2.4.7', bound: 'above 0', spec: 'tests/e2e/ui-dialog.spec.ts' },
   '--auk-disclosure-focus-width': { criterion: '2.4.7', bound: 'above 0', spec: 'tests/e2e/ui-disclosure.spec.ts' },
+  '--auk-pagination-min-size': { criterion: '2.5.8', bound: '24px by 24px', spec: 'tests/e2e/ui-pagination.spec.ts' },
+  '--auk-pagination-focus-width': { criterion: '2.4.7', bound: 'above 0', spec: 'tests/e2e/ui-pagination.spec.ts' },
   '--auk-popover-focus-width': { criterion: '2.4.7', bound: 'above 0', spec: 'tests/e2e/ui-popover.spec.ts' },
   '--auk-tabs-focus-width': { criterion: '2.4.7', bound: 'above 0', spec: 'tests/e2e/ui-tabs.spec.ts' },
   '--auk-button-transition-duration': { criterion: '2.3.3', bound: '0s under prefers-reduced-motion: reduce', spec: 'tests/e2e/ui-button.spec.ts' },

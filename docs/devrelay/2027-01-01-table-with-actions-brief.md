@@ -8,7 +8,7 @@ issue: https://github.com/shawn-sandy/auk/issues/93
 priority: Medium
 difficulty: Medium
 artifact: bd780a6b-7569-4c42-8cae-557dcf0aabdb
-published: 86c7fb0c11ed
+published: 32cd6460e31c
 ---
 
 # Implementation brief: Table with row actions
@@ -111,9 +111,11 @@ Two hand-built tables in Foundations, a public project, show the need: people wi
 **Focus ring:** the same one `ui-button` has on `main`, a dark 4px ring inside a white 4px one. One of the two always shows, whatever the page color.
 
 - **Wrapper:** draws both rings itself. One ring in the text color is not enough: the table can have its own background, so a white table with black text on a black page would get a black ring on black.
-- **Row actions:** the rings come from `ui-button`, and `ui-table` adds no ring rule for them. A plain link draws both rings too.
+- **Buttons in a row:** the rings come from `ui-button`, and `ui-table` adds no ring rule for them.
+- **Links in a row:** `ui-button` does not style links, so `ui-table` draws the same two rings on a link in the actions cell.
+- **Inside "More" and the dialog:** `ui-popover` and `ui-dialog` already draw the 4px ring on their own background.
 - **Room:** the wrapper scrolls, so it cuts off anything past its edge. Leave at least 8px around each button for both rings.
-- **Test:** add the wrapper, a row button, "More", an action inside "More" and the dialog's buttons to `tests/e2e/focus-rings.spec.ts`. It measures 3:1 on every side on a light page, on a dark page and in forced colors. Add one case: a white table on a dark page.
+- **Test:** add the wrapper, a row button, a row link, "More", an action inside "More" and the dialog's buttons to `tests/e2e/focus-rings.spec.ts`. It measures 3:1 on every side on a light page, on a dark page and in forced colors. Add one case: a white table on a dark page.
 
 **Empty, loading and failed states**
 

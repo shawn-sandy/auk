@@ -4,15 +4,18 @@ created: 2027-01-01
 updated: 2027-01-02
 repo: shawn-sandy/auk
 due: 2027-01-29
+issue: https://github.com/shawn-sandy/auk/issues/94
 priority: Medium
 difficulty: High
 artifact: 9fc99790-1a33-454e-a457-62474948a091
-published: 8f765a5df3d7
+published: 6b8dc9fde379
 ---
 
 # Implementation brief: Form components, built one by one
 
 **View:** [published page](https://claude.ai/artifact/LjQtHTXP4kjdBdYyqjTZSx)
+
+**Issue:** [#94](https://github.com/shawn-sandy/auk/issues/94)
 
 **Goal:** Give Auk accessible form parts that agents build once and reuse, each tested alone. Auk has no form skill today, so projects write these by hand, as the [Foundations contact form](https://github.com/shnfoundation/foundations/blob/main/src/features/contact/ContactForm.astro) does.
 

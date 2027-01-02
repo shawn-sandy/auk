@@ -76,6 +76,13 @@ keeps the behaviour in the shared `init*` module. The cross-framework sandbox
 ([sandbox.md](sandbox.md)) checks that the same skills pass the same accessibility and
 behaviour checks in plain HTML, React and Astro.
 
+### A whole page
+
+[recipes.md](recipes.md) has the parts around the components: a site header with a
+menu, a footer, a hero, a post list, tags, "On this page" and a click-to-load video. No
+skill triggers for these, so name the page in your request: "Add the site footer from
+auk's docs/recipes.md to index.html."
+
 ### Matching your brand
 
 Build at least one auk component first, then run `ui-theme`: with no auk component in

@@ -18,6 +18,9 @@ minor release may still change the public surface.
   links with no script.
 - `ui-theme-toggle`, a component skill for a light and dark button that follows the
   device until pressed, then remembers the choice.
+- `docs/recipes.md`, seven website parts built from auk components and plain HTML: "On
+  this page", tags, a site header with a menu, a footer, a hero, a post list and a
+  click-to-load video.
 
 ### Changed
 

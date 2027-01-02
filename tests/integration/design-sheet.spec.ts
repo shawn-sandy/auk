@@ -41,6 +41,14 @@ describe('docs/designs/components/index.html is the generator output', () => {
     for (const c of components) expect(html, `${c} missing`).toContain(`class="auk-${c.replace(/^ui-/, '')}`);
   });
 
+  it('a canvas link rule never outranks a component: it sits in a layer before auk', async () => {
+    const { renderCanvas } = await import('../../scripts/build-design.mjs');
+    const board = renderCanvas()['Breadcrumbs.dc.html'];
+    expect(board).not.toMatch(/^a \{/m);
+    expect(board.indexOf('@layer canvas')).toBeGreaterThan(-1);
+    expect(board.indexOf('@layer canvas')).toBeLessThan(board.indexOf('@layer auk'));
+  });
+
   it('pins the canvas projection when it exists', async () => {
     if (!existsSync(CANVAS)) return;
     const { renderCanvas } = await import('../../scripts/build-design.mjs');

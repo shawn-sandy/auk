@@ -140,8 +140,9 @@ The component never moves focus.
   at 320 CSS pixels, asserted by measuring the page.
 - **2.4.7 Focus Visible** — a link draws an outline on keyboard focus, asserted by
   tabbing to it and reading the computed outline.
-- **4.1.2 Name, Role, Value** — the landmark has a name and exactly one item is exposed
-  as the current page, asserted against the accessibility tree.
+- **4.1.2 Name, Role, Value** — the landmark has a name, asserted by finding it through its
+  role, and exactly one item, the last, carries `aria-current="page"`, asserted in the
+  markup.
 
 ## Demo
 

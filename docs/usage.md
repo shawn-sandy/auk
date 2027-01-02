@@ -49,6 +49,9 @@ To call a skill directly in Claude Code, use its name: `/auk:ui-dialog`.
 | `ui-popover` | a non-modal layer: a filter panel, settings flyout or dropdown that closes on Escape or an outside click | "Add a Filters popover to the toolbar in results.html." |
 | `ui-tabs` | a row of tabs that shows one panel at a time, driven by the arrow keys | "Split the settings page into Profile, Billing and Notifications tabs." |
 | `ui-disclosure` | questions and answers, or a section, that opens and closes with no script | "Add an FAQ to help.html with answers that open and close." |
+| `ui-breadcrumbs` | a trail of links that shows where a page sits in the site | "Add breadcrumbs to guide.html: Home, Guides, then this page." |
+| `ui-pagination` | page numbers with previous and next, for a list split over several pages | "Add page numbers under the results in search.html. This is page 6 of 20." |
+| `ui-theme-toggle` | a light and dark button that remembers the choice, for a site that already has dark colours | "Add a dark mode button to the header in index.html." |
 | `ui-box` | a padded, bordered container with paired text and background: a card, panel or tile | "Put each plan on pricing.html in its own card." |
 | `ui-theme` | binding your design system's colours, radius and type to every auk component at once | "Make the auk components use our brand tokens in tokens.css." |
 | `ui-compose` | shaping auk components for a component framework: typed props, composed siblings | used automatically alongside a component skill when your project is built from components |
@@ -62,8 +65,8 @@ and build to your project rather than shipping one fixed component.
 ### A plain HTML site
 
 Ask for the component and name the page. The agent writes the markup, the component's
-CSS inside the `auk` cascade layer, and, for the dialog, popover and tabs, a small
-`init*` script that you call once on page load.
+CSS inside the `auk` cascade layer, and, for the dialog, popover, tabs and theme
+toggle, a small `init*` script that you call once on page load.
 
 ### A component framework (React, Astro, Vue and others)
 
@@ -72,6 +75,13 @@ reuses your other auk components (a dialog's buttons are your button component),
 keeps the behaviour in the shared `init*` module. The cross-framework sandbox
 ([sandbox.md](sandbox.md)) checks that the same skills pass the same accessibility and
 behaviour checks in plain HTML, React and Astro.
+
+### A whole page
+
+[recipes.md](recipes.md) has the parts around the components: a site header with a
+menu, a footer, a hero, a post list, tags, "On this page" and a click-to-load video. No
+skill triggers for these, so name the page in your request: "Add the site footer from
+auk's docs/recipes.md to index.html."
 
 ### Matching your brand
 

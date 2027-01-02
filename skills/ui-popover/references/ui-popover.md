@@ -210,7 +210,12 @@ on an ancestor for one region, or on the element itself for one instance.
 
   .auk-popover [data-part="close"]:focus-visible,
   .auk-popover [data-part="body"] :focus-visible {
-    outline: var(--auk-popover-focus-width, 3px) solid var(--auk-popover-focus-color, #111827);
+    outline: var(--auk-popover-focus-width, 4px) solid var(--auk-popover-focus-color, #111827);
+  }
+
+  /* An auk button keeps its own offset, which its second ring is sized from. */
+  .auk-popover [data-part="close"]:not(.auk-button):focus-visible,
+  .auk-popover [data-part="body"] :not(.auk-button):focus-visible {
     outline-offset: var(--auk-popover-focus-offset, 2px);
   }
 }

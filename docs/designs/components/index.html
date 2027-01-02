@@ -101,6 +101,51 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
   }
 }
 @layer auk {
+  .auk-breadcrumbs {
+    font-size: var(--auk-breadcrumbs-font-size, 0.9375rem);
+    color: var(--auk-breadcrumbs-color, inherit);
+  }
+
+  .auk-breadcrumbs > [data-part="list"] {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .auk-breadcrumbs [data-part="item"] {
+    display: flex;
+    align-items: center;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .auk-breadcrumbs [data-part="item"] + [data-part="item"]::before {
+    content: "";
+    flex: none;
+    block-size: var(--auk-breadcrumbs-separator-block-size, 0.75rem);
+    margin-inline: var(--auk-breadcrumbs-separator-margin-inline, 0.625rem);
+    border-inline-end: var(--auk-breadcrumbs-separator-width, 2px) solid var(--auk-breadcrumbs-separator-color, #6b7280);
+    transform: rotate(15deg);
+  }
+
+  .auk-breadcrumbs [data-part="link"] {
+    padding-block: var(--auk-breadcrumbs-link-padding-block, 0.25rem);
+    color: var(--auk-breadcrumbs-link-color, inherit);
+    text-decoration-line: underline;
+  }
+
+  .auk-breadcrumbs [data-part="link"]:focus-visible {
+    outline: var(--auk-breadcrumbs-focus-width, 4px) solid var(--auk-breadcrumbs-focus-color, currentColor);
+    outline-offset: var(--auk-breadcrumbs-focus-offset, 2px);
+  }
+
+  .auk-breadcrumbs [data-part="current"] {
+    font-weight: var(--auk-breadcrumbs-current-font-weight, 600);
+  }
+}
+@layer auk {
   .auk-button {
     display: inline-flex;
     align-items: center;
@@ -143,8 +188,10 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
   }
 
   .auk-button:focus-visible {
-    outline: var(--auk-button-focus-width, 3px) solid var(--auk-button-focus-color, #111827);
-    outline-offset: var(--auk-button-focus-offset, 2px);
+    outline: var(--auk-button-focus-width, 4px) solid var(--auk-button-focus-color, #111827);
+    outline-offset: var(--auk-button-focus-offset, 0px);
+    box-shadow: 0 0 0 calc(var(--auk-button-focus-offset, 0px) + 2 * var(--auk-button-focus-width, 4px))
+      var(--auk-button-focus-shadow-color, #ffffff);
   }
 
   .auk-button[aria-disabled="true"] {
@@ -227,7 +274,11 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
 
   .auk-dialog [data-part="close"]:focus-visible,
   .auk-dialog [data-part="footer"] .auk-button:focus-visible {
-    outline: var(--auk-dialog-focus-width, 3px) solid var(--auk-dialog-focus-color, #111827);
+    outline: var(--auk-dialog-focus-width, 4px) solid var(--auk-dialog-focus-color, #111827);
+  }
+
+  /* An auk button keeps its own offset, which its second ring is sized from. */
+  .auk-dialog [data-part="close"]:not(.auk-button):focus-visible {
     outline-offset: var(--auk-dialog-focus-offset, 2px);
   }
 }
@@ -243,12 +294,59 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
   }
 
   .auk-disclosure > [data-part="summary"]:focus-visible {
-    outline: var(--auk-disclosure-focus-width, 3px) solid var(--auk-disclosure-focus-color, #111827);
+    outline: var(--auk-disclosure-focus-width, 4px) solid var(--auk-disclosure-focus-color, currentColor);
     outline-offset: var(--auk-disclosure-focus-offset, 2px);
   }
 
   .auk-disclosure > [data-part="body"] {
     padding-block-end: var(--auk-disclosure-padding, 1rem);
+  }
+}
+@layer auk {
+  .auk-pagination,
+  .auk-pagination > [data-part="list"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--auk-pagination-gap, 0.25rem);
+  }
+
+  .auk-pagination {
+    color: var(--auk-pagination-color, inherit);
+  }
+
+  .auk-pagination > [data-part="list"] {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .auk-pagination a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: var(--auk-pagination-min-size, max(44px, 2.75rem));
+    min-block-size: var(--auk-pagination-min-size, max(44px, 2.75rem));
+    padding-inline: var(--auk-pagination-padding-inline, 0.5rem);
+    border-radius: var(--auk-pagination-radius, 0.375rem);
+    color: var(--auk-pagination-link-color, inherit);
+    text-decoration-line: underline;
+  }
+
+  .auk-pagination a[aria-current="page"] {
+    border: var(--auk-pagination-current-border-width, 2px) solid var(--auk-pagination-current-border-color, currentColor);
+    font-weight: var(--auk-pagination-current-font-weight, 700);
+    text-decoration-line: none;
+  }
+
+  .auk-pagination a:focus-visible {
+    outline: var(--auk-pagination-focus-width, 4px) solid var(--auk-pagination-focus-color, currentColor);
+    outline-offset: var(--auk-pagination-focus-offset, -2px);
+  }
+
+  .auk-pagination [data-part="gap"] {
+    padding-inline: var(--auk-pagination-gap-padding-inline, 0.25rem);
   }
 }
 @layer auk {
@@ -345,7 +443,12 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
 
   .auk-popover [data-part="close"]:focus-visible,
   .auk-popover [data-part="body"] :focus-visible {
-    outline: var(--auk-popover-focus-width, 3px) solid var(--auk-popover-focus-color, #111827);
+    outline: var(--auk-popover-focus-width, 4px) solid var(--auk-popover-focus-color, #111827);
+  }
+
+  /* An auk button keeps its own offset, which its second ring is sized from. */
+  .auk-popover [data-part="close"]:not(.auk-button):focus-visible,
+  .auk-popover [data-part="body"] :not(.auk-button):focus-visible {
     outline-offset: var(--auk-popover-focus-offset, 2px);
   }
 }
@@ -382,7 +485,7 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
   }
 
   .auk-tab:focus-visible {
-    outline: var(--auk-tabs-focus-width, 3px) solid var(--auk-tabs-focus-color, #111827);
+    outline: var(--auk-tabs-focus-width, 4px) solid var(--auk-tabs-focus-color, currentColor);
     outline-offset: var(--auk-tabs-focus-offset, -3px);
   }
 
@@ -393,11 +496,49 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
   }
 
   .auk-tabpanel:focus-visible {
-    outline: var(--auk-tabs-focus-width, 3px) solid var(--auk-tabs-focus-color, #111827);
+    outline: var(--auk-tabs-focus-width, 4px) solid var(--auk-tabs-focus-color, currentColor);
     outline-offset: var(--auk-tabs-focus-offset, -3px);
   }
 
   .auk-tabpanel[hidden] {
+    display: none;
+  }
+}
+@layer auk {
+  .auk-theme-toggle[hidden] {
+    display: none !important;
+  }
+
+  .auk-theme-toggle:not(.auk-button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--auk-theme-toggle-gap, 0.5rem);
+    min-inline-size: var(--auk-theme-toggle-min-size, max(44px, 2.75rem));
+    min-block-size: var(--auk-theme-toggle-min-size, max(44px, 2.75rem));
+    padding-inline: var(--auk-theme-toggle-padding-inline, 0.625rem);
+    border: var(--auk-theme-toggle-border-width, 1px) solid var(--auk-theme-toggle-border-color, currentColor);
+    border-radius: var(--auk-theme-toggle-radius, 0.375rem);
+    font: inherit;
+    color: var(--auk-theme-toggle-color, inherit);
+    background-color: var(--auk-theme-toggle-bg, transparent);
+    cursor: pointer;
+  }
+
+  .auk-theme-toggle:not(.auk-button):focus-visible {
+    outline: var(--auk-theme-toggle-focus-width, 4px) solid var(--auk-theme-toggle-focus-color, currentColor);
+    outline-offset: var(--auk-theme-toggle-focus-offset, 2px);
+  }
+
+  .auk-theme-toggle > [data-part="sun"],
+  .auk-theme-toggle > [data-part="moon"] {
+    flex: none;
+    inline-size: var(--auk-theme-toggle-icon-size, 1.375rem);
+    block-size: var(--auk-theme-toggle-icon-size, 1.375rem);
+  }
+
+  .auk-theme-toggle[aria-pressed="true"] > [data-part="sun"],
+  .auk-theme-toggle:not([aria-pressed="true"]) > [data-part="moon"] {
     display: none;
   }
 }
@@ -409,34 +550,47 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
     --auk-button-border-color: var(--auk-role-primary);
     --auk-tabs-selected-tab-color: var(--auk-role-primary);
     --auk-tabs-selected-tab-border-block-end-color: var(--auk-role-primary);
+    --auk-pagination-current-border-color: var(--auk-role-primary);
     --auk-button-color: var(--auk-role-on-primary);
     --auk-button-destructive-color: var(--auk-role-on-primary);
+    --auk-button-focus-shadow-color: var(--auk-role-on-primary);
     --auk-box-color: var(--auk-role-text);
+    --auk-breadcrumbs-color: var(--auk-role-text);
+    --auk-breadcrumbs-link-color: var(--auk-role-text);
     --auk-button-secondary-color: var(--auk-role-text);
     --auk-dialog-color: var(--auk-role-text);
     --auk-dialog-body-color: var(--auk-role-text);
+    --auk-pagination-color: var(--auk-role-text);
+    --auk-pagination-link-color: var(--auk-role-text);
     --auk-popover-color: var(--auk-role-text);
     --auk-popover-body-color: var(--auk-role-text);
     --auk-tabs-color: var(--auk-role-text);
     --auk-tabs-tab-color: var(--auk-role-text);
+    --auk-theme-toggle-color: var(--auk-role-text);
     --auk-box-bg: var(--auk-role-surface);
     --auk-button-secondary-bg: var(--auk-role-surface);
     --auk-dialog-bg: var(--auk-role-surface);
     --auk-popover-bg: var(--auk-role-surface);
     --auk-tabs-tab-bg: var(--auk-role-surface);
+    --auk-theme-toggle-bg: var(--auk-role-surface);
     --auk-box-border-color: var(--auk-role-border);
+    --auk-breadcrumbs-separator-color: var(--auk-role-border);
     --auk-button-secondary-border-color: var(--auk-role-border);
     --auk-dialog-border-color: var(--auk-role-border);
     --auk-popover-border-color: var(--auk-role-border);
     --auk-tabs-border-color: var(--auk-role-border);
+    --auk-theme-toggle-border-color: var(--auk-role-border);
     --auk-dialog-divider-color: var(--auk-role-divider);
     --auk-disclosure-divider-color: var(--auk-role-divider);
     --auk-popover-divider-color: var(--auk-role-divider);
     --auk-button-focus-color: var(--auk-role-focus);
+    --auk-breadcrumbs-focus-color: var(--auk-role-focus);
     --auk-dialog-focus-color: var(--auk-role-focus);
     --auk-disclosure-focus-color: var(--auk-role-focus);
+    --auk-pagination-focus-color: var(--auk-role-focus);
     --auk-popover-focus-color: var(--auk-role-focus);
     --auk-tabs-focus-color: var(--auk-role-focus);
+    --auk-theme-toggle-focus-color: var(--auk-role-focus);
     --auk-alert-color: var(--auk-role-info);
     --auk-alert-border-color: var(--auk-role-info);
     --auk-alert-bg: var(--auk-role-info-surface);
@@ -462,7 +616,9 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
     --auk-box-radius: var(--auk-role-radius);
     --auk-button-radius: var(--auk-role-radius);
     --auk-dialog-radius: var(--auk-role-radius);
+    --auk-pagination-radius: var(--auk-role-radius);
     --auk-popover-radius: var(--auk-role-radius);
+    --auk-theme-toggle-radius: var(--auk-role-radius);
     --auk-alert-font-family: var(--auk-role-font);
     --auk-button-font-family: var(--auk-role-font);
     --auk-dialog-font-family: var(--auk-role-font);
@@ -483,7 +639,7 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
 <p>The 23 roles, each with its shipped value. Bind a role and every property chained to it follows.</p>
 <ul class="chips">
 <li data-role-chip="primary"><span class="swatch" style="background: #1a56db" aria-hidden="true"></span><div><code>--auk-role-primary</code><span class="meaning">Brand action colour</span><span class="value"><code>#1a56db</code></span></div></li>
-<li data-role-chip="on-primary"><span class="swatch" style="background: #ffffff" aria-hidden="true"></span><div><code>--auk-role-on-primary</code><span class="meaning">Text on primary</span><span class="value"><code>#ffffff</code></span></div></li>
+<li data-role-chip="on-primary"><span class="swatch" style="background: #ffffff" aria-hidden="true"></span><div><code>--auk-role-on-primary</code><span class="meaning">Text on primary, and the button's second focus ring</span><span class="value"><code>#ffffff</code></span></div></li>
 <li data-role-chip="text"><span class="swatch" style="background: #1f2937" aria-hidden="true"></span><div><code>--auk-role-text</code><span class="meaning">Body text</span><span class="value"><code>#1f2937</code></span></div></li>
 <li data-role-chip="surface"><span class="swatch" style="background: #ffffff" aria-hidden="true"></span><div><code>--auk-role-surface</code><span class="meaning">Card and page background</span><span class="value"><code>#ffffff</code></span></div></li>
 <li data-role-chip="border"><span class="swatch" style="background: transparent" aria-hidden="true"></span><div><code>--auk-role-border</code><span class="meaning">Default border</span><span class="value"><code>transparent</code></span></div></li>
@@ -620,6 +776,45 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
 <tr><td><code>--auk-box-invert-border-color</code></td><td>brand</td><td><code>--auk-role-inverse</code></td><td><code>transparent</code></td></tr></tbody>
 </table></div>
 </section>
+<section class="component" id="breadcrumbs" aria-labelledby="breadcrumbs-heading">
+<h2 id="breadcrumbs-heading">ui-breadcrumbs</h2>
+<div class="specimen">
+<nav class="auk-breadcrumbs" aria-label="Breadcrumb">
+  <ol data-part="list">
+    <li data-part="item"><a data-part="link" href="#home">Home</a></li>
+    <li data-part="item"><a data-part="link" href="#guides">Guides</a></li>
+    <li data-part="item"><span data-part="current" aria-current="page">Planting a hedge</span></li>
+  </ol>
+</nav>
+</div>
+<h3>Anatomy</h3>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Kind</th><th scope="col">Name</th><th scope="col">In code</th><th scope="col">Figma name</th></tr></thead>
+<tbody><tr><td>part</td><td>list</td><td><code>data-part=&quot;list&quot;</code></td><td><code>List</code></td></tr>
+<tr><td>part</td><td>item</td><td><code>data-part=&quot;item&quot;</code></td><td><code>Item</code></td></tr>
+<tr><td>part</td><td>link</td><td><code>data-part=&quot;link&quot;</code></td><td><code>Link</code></td></tr>
+<tr><td>part</td><td>current</td><td><code>data-part=&quot;current&quot;</code></td><td><code>Current</code></td></tr>
+<tr><td>part</td><td>separator</td><td>see Structure</td><td><code>Separator</code></td></tr>
+<tr><td>state</td><td>default</td><td>no attribute</td><td><code>State=Default</code></td></tr>
+<tr><td>state</td><td>focus</td><td><code>:focus-visible</code></td><td><code>State=Focus</code></td></tr></tbody>
+</table></div>
+<h3>Tokens</h3>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Property</th><th scope="col">Kind</th><th scope="col">Role</th><th scope="col">Fallback</th></tr></thead>
+<tbody><tr><td><code>--auk-breadcrumbs-font-size</code></td><td>measured</td><td></td><td><code>0.9375rem</code></td></tr>
+<tr><td><code>--auk-breadcrumbs-color</code></td><td>brand</td><td><code>--auk-role-text</code></td><td><code>inherit</code></td></tr>
+<tr><td><code>--auk-breadcrumbs-separator-block-size</code></td><td>measured</td><td></td><td><code>0.75rem</code></td></tr>
+<tr><td><code>--auk-breadcrumbs-separator-margin-inline</code></td><td>measured</td><td></td><td><code>0.625rem</code></td></tr>
+<tr><td><code>--auk-breadcrumbs-separator-width</code></td><td>measured</td><td></td><td><code>2px</code></td></tr>
+<tr><td><code>--auk-breadcrumbs-separator-color</code></td><td>brand</td><td><code>--auk-role-border</code></td><td><code>#6b7280</code></td></tr>
+<tr><td><code>--auk-breadcrumbs-link-padding-block</code></td><td>measured</td><td></td><td><code>0.25rem</code></td></tr>
+<tr><td><code>--auk-breadcrumbs-link-color</code></td><td>brand</td><td><code>--auk-role-text</code></td><td><code>inherit</code></td></tr>
+<tr><td><code>--auk-breadcrumbs-focus-width</code></td><td>measured</td><td></td><td><code>4px</code></td></tr>
+<tr><td><code>--auk-breadcrumbs-focus-color</code></td><td>brand</td><td><code>--auk-role-focus</code></td><td><code>currentColor</code></td></tr>
+<tr><td><code>--auk-breadcrumbs-focus-offset</code></td><td>measured</td><td></td><td><code>2px</code></td></tr>
+<tr><td><code>--auk-breadcrumbs-current-font-weight</code></td><td>measured</td><td></td><td><code>600</code></td></tr></tbody>
+</table></div>
+</section>
 <section class="component" id="button" aria-labelledby="button-heading">
 <h2 id="button-heading">ui-button</h2>
 <div class="specimen">
@@ -674,9 +869,10 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
 <tr><td><code>--auk-button-destructive-bg</code></td><td>brand</td><td><code>--auk-role-danger</code></td><td><code>#b91c1c</code></td></tr>
 <tr><td><code>--auk-button-icon-padding-inline</code></td><td>measured</td><td></td><td><code>0.625rem</code></td></tr>
 <tr><td><code>--auk-button-hover-brightness</code></td><td>measured</td><td></td><td><code>0.92</code></td></tr>
-<tr><td><code>--auk-button-focus-width</code></td><td>measured</td><td></td><td><code>3px</code></td></tr>
+<tr><td><code>--auk-button-focus-width</code></td><td>measured</td><td></td><td><code>4px</code></td></tr>
 <tr><td><code>--auk-button-focus-color</code></td><td>brand</td><td><code>--auk-role-focus</code></td><td><code>#111827</code></td></tr>
-<tr><td><code>--auk-button-focus-offset</code></td><td>measured</td><td></td><td><code>2px</code></td></tr>
+<tr><td><code>--auk-button-focus-offset</code></td><td>measured</td><td></td><td><code>0px</code></td></tr>
+<tr><td><code>--auk-button-focus-shadow-color</code></td><td>brand</td><td><code>--auk-role-on-primary</code></td><td><code>#ffffff</code></td></tr>
 <tr><td><code>--auk-button-disabled-color</code></td><td>brand</td><td><code>--auk-role-on-muted</code></td><td><code>#ffffff</code></td></tr>
 <tr><td><code>--auk-button-disabled-bg</code></td><td>brand</td><td><code>--auk-role-muted</code></td><td><code>#6b7280</code></td></tr>
 <tr><td><code>--auk-button-disabled-border-color</code></td><td>brand</td><td><code>--auk-role-muted</code></td><td><code>transparent</code></td></tr>
@@ -747,7 +943,7 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
 <tr><td><code>--auk-dialog-body-color</code></td><td>brand</td><td><code>--auk-role-text</code></td><td><code>#374151</code></td></tr>
 <tr><td><code>--auk-dialog-line-height</code></td><td>measured</td><td></td><td><code>1.5</code></td></tr>
 <tr><td><code>--auk-dialog-close-size</code></td><td>measured</td><td></td><td><code>max(44px, 2.75rem)</code></td></tr>
-<tr><td><code>--auk-dialog-focus-width</code></td><td>measured</td><td></td><td><code>3px</code></td></tr>
+<tr><td><code>--auk-dialog-focus-width</code></td><td>measured</td><td></td><td><code>4px</code></td></tr>
 <tr><td><code>--auk-dialog-focus-color</code></td><td>brand</td><td><code>--auk-role-focus</code></td><td><code>#111827</code></td></tr>
 <tr><td><code>--auk-dialog-focus-offset</code></td><td>measured</td><td></td><td><code>2px</code></td></tr></tbody>
 </table></div>
@@ -788,9 +984,67 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
 <tr><td><code>--auk-disclosure-divider-color</code></td><td>brand</td><td><code>--auk-role-divider</code></td><td><code>#e5e7eb</code></td></tr>
 <tr><td><code>--auk-disclosure-padding</code></td><td>measured</td><td></td><td><code>1rem</code></td></tr>
 <tr><td><code>--auk-disclosure-summary-font-weight</code></td><td>measured</td><td></td><td><code>600</code></td></tr>
-<tr><td><code>--auk-disclosure-focus-width</code></td><td>measured</td><td></td><td><code>3px</code></td></tr>
-<tr><td><code>--auk-disclosure-focus-color</code></td><td>brand</td><td><code>--auk-role-focus</code></td><td><code>#111827</code></td></tr>
+<tr><td><code>--auk-disclosure-focus-width</code></td><td>measured</td><td></td><td><code>4px</code></td></tr>
+<tr><td><code>--auk-disclosure-focus-color</code></td><td>brand</td><td><code>--auk-role-focus</code></td><td><code>currentColor</code></td></tr>
 <tr><td><code>--auk-disclosure-focus-offset</code></td><td>measured</td><td></td><td><code>2px</code></td></tr></tbody>
+</table></div>
+</section>
+<section class="component" id="pagination" aria-labelledby="pagination-heading">
+<h2 id="pagination-heading">ui-pagination</h2>
+<div class="specimen">
+<!-- In the middle of a long range. -->
+<nav class="auk-pagination" aria-label="Result pages">
+  <a data-part="previous" href="?page=5" rel="prev">Previous</a>
+  <ol data-part="list">
+    <li><a data-part="link" href="?page=1">1</a></li>
+    <li data-part="gap">&#8230;</li>
+    <li><a data-part="link" href="?page=5">5</a></li>
+    <li><a data-part="link" href="?page=6" aria-current="page">6</a></li>
+    <li><a data-part="link" href="?page=7">7</a></li>
+    <li data-part="gap">&#8230;</li>
+    <li><a data-part="link" href="?page=20">20</a></li>
+  </ol>
+  <a data-part="next" href="?page=7" rel="next">Next</a>
+</nav>
+
+<!-- On the first page there is no previous link. -->
+<nav class="auk-pagination" aria-label="Article pages">
+  <ol data-part="list">
+    <li><a data-part="link" href="?page=1" aria-current="page">1</a></li>
+    <li><a data-part="link" href="?page=2">2</a></li>
+    <li><a data-part="link" href="?page=3">3</a></li>
+  </ol>
+  <a data-part="next" href="?page=2" rel="next">Next</a>
+</nav>
+</div>
+<h3>Anatomy</h3>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Kind</th><th scope="col">Name</th><th scope="col">In code</th><th scope="col">Figma name</th></tr></thead>
+<tbody><tr><td>part</td><td>previous</td><td><code>data-part=&quot;previous&quot;</code></td><td><code>Previous</code></td></tr>
+<tr><td>part</td><td>list</td><td><code>data-part=&quot;list&quot;</code></td><td><code>List</code></td></tr>
+<tr><td>part</td><td>link</td><td><code>data-part=&quot;link&quot;</code></td><td><code>Link</code></td></tr>
+<tr><td>part</td><td>gap</td><td><code>data-part=&quot;gap&quot;</code></td><td><code>Gap</code></td></tr>
+<tr><td>part</td><td>next</td><td><code>data-part=&quot;next&quot;</code></td><td><code>Next</code></td></tr>
+<tr><td>state</td><td>default</td><td>no attribute</td><td><code>State=Default</code></td></tr>
+<tr><td>state</td><td>current</td><td><code>aria-current=&quot;page&quot;</code></td><td><code>State=Current</code></td></tr>
+<tr><td>state</td><td>focus</td><td><code>:focus-visible</code></td><td><code>State=Focus</code></td></tr></tbody>
+</table></div>
+<h3>Tokens</h3>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Property</th><th scope="col">Kind</th><th scope="col">Role</th><th scope="col">Fallback</th></tr></thead>
+<tbody><tr><td><code>--auk-pagination-gap</code></td><td>measured</td><td></td><td><code>0.25rem</code></td></tr>
+<tr><td><code>--auk-pagination-color</code></td><td>brand</td><td><code>--auk-role-text</code></td><td><code>inherit</code></td></tr>
+<tr><td><code>--auk-pagination-min-size</code></td><td>measured</td><td></td><td><code>max(44px, 2.75rem)</code></td></tr>
+<tr><td><code>--auk-pagination-padding-inline</code></td><td>measured</td><td></td><td><code>0.5rem</code></td></tr>
+<tr><td><code>--auk-pagination-radius</code></td><td>brand</td><td><code>--auk-role-radius</code></td><td><code>0.375rem</code></td></tr>
+<tr><td><code>--auk-pagination-link-color</code></td><td>brand</td><td><code>--auk-role-text</code></td><td><code>inherit</code></td></tr>
+<tr><td><code>--auk-pagination-current-border-width</code></td><td>measured</td><td></td><td><code>2px</code></td></tr>
+<tr><td><code>--auk-pagination-current-border-color</code></td><td>brand</td><td><code>--auk-role-primary</code></td><td><code>currentColor</code></td></tr>
+<tr><td><code>--auk-pagination-current-font-weight</code></td><td>measured</td><td></td><td><code>700</code></td></tr>
+<tr><td><code>--auk-pagination-focus-width</code></td><td>measured</td><td></td><td><code>4px</code></td></tr>
+<tr><td><code>--auk-pagination-focus-color</code></td><td>brand</td><td><code>--auk-role-focus</code></td><td><code>currentColor</code></td></tr>
+<tr><td><code>--auk-pagination-focus-offset</code></td><td>measured</td><td></td><td><code>-2px</code></td></tr>
+<tr><td><code>--auk-pagination-gap-padding-inline</code></td><td>measured</td><td></td><td><code>0.25rem</code></td></tr></tbody>
 </table></div>
 </section>
 <section class="component" id="popover" aria-labelledby="popover-heading">
@@ -868,7 +1122,7 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
 <tr><td><code>--auk-popover-body-color</code></td><td>brand</td><td><code>--auk-role-text</code></td><td><code>#374151</code></td></tr>
 <tr><td><code>--auk-popover-line-height</code></td><td>measured</td><td></td><td><code>1.5</code></td></tr>
 <tr><td><code>--auk-popover-close-size</code></td><td>measured</td><td></td><td><code>max(44px, 2.75rem)</code></td></tr>
-<tr><td><code>--auk-popover-focus-width</code></td><td>measured</td><td></td><td><code>3px</code></td></tr>
+<tr><td><code>--auk-popover-focus-width</code></td><td>measured</td><td></td><td><code>4px</code></td></tr>
 <tr><td><code>--auk-popover-focus-color</code></td><td>brand</td><td><code>--auk-role-focus</code></td><td><code>#111827</code></td></tr>
 <tr><td><code>--auk-popover-focus-offset</code></td><td>measured</td><td></td><td><code>2px</code></td></tr></tbody>
 </table></div>
@@ -926,12 +1180,66 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
 <tr><td><code>--auk-tabs-tab-bg</code></td><td>brand</td><td><code>--auk-role-surface</code></td><td><code>transparent</code></td></tr>
 <tr><td><code>--auk-tabs-selected-tab-color</code></td><td>brand</td><td><code>--auk-role-primary</code></td><td><code>#1a56db</code></td></tr>
 <tr><td><code>--auk-tabs-selected-tab-border-block-end-color</code></td><td>brand</td><td><code>--auk-role-primary</code></td><td><code>#1a56db</code></td></tr>
-<tr><td><code>--auk-tabs-focus-width</code></td><td>measured</td><td></td><td><code>3px</code></td></tr>
-<tr><td><code>--auk-tabs-focus-color</code></td><td>brand</td><td><code>--auk-role-focus</code></td><td><code>#111827</code></td></tr>
+<tr><td><code>--auk-tabs-focus-width</code></td><td>measured</td><td></td><td><code>4px</code></td></tr>
+<tr><td><code>--auk-tabs-focus-color</code></td><td>brand</td><td><code>--auk-role-focus</code></td><td><code>currentColor</code></td></tr>
 <tr><td><code>--auk-tabs-focus-offset</code></td><td>measured</td><td></td><td><code>-3px</code></td></tr>
 <tr><td><code>--auk-tabs-panel-padding-block</code></td><td>measured</td><td></td><td><code>1rem</code></td></tr>
 <tr><td><code>--auk-tabs-panel-padding-inline</code></td><td>measured</td><td></td><td><code>0.25rem</code></td></tr>
 <tr><td><code>--auk-tabs-panel-line-height</code></td><td>measured</td><td></td><td><code>1.5</code></td></tr></tbody>
+</table></div>
+</section>
+<section class="component" id="theme-toggle" aria-labelledby="theme-toggle-heading">
+<h2 id="theme-toggle-heading">ui-theme-toggle</h2>
+<div class="specimen">
+<!-- Icon only: the label is an attribute. -->
+<button class="auk-theme-toggle auk-button" type="button" data-variant="secondary" data-icon-only
+        aria-label="Dark theme" aria-pressed="false">
+  <svg data-part="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+  </svg>
+  <svg data-part="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
+  </svg>
+</button>
+
+<!-- In a project without the auk button, with a visible label. -->
+<button class="auk-theme-toggle" type="button" aria-pressed="false">
+  <svg data-part="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+  </svg>
+  <svg data-part="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
+  </svg>
+  Dark theme
+</button>
+</div>
+<h3>Anatomy</h3>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Kind</th><th scope="col">Name</th><th scope="col">In code</th><th scope="col">Figma name</th></tr></thead>
+<tbody><tr><td>part</td><td>sun</td><td><code>data-part=&quot;sun&quot;</code></td><td><code>Sun</code></td></tr>
+<tr><td>part</td><td>moon</td><td><code>data-part=&quot;moon&quot;</code></td><td><code>Moon</code></td></tr>
+<tr><td>part</td><td>icon</td><td>see Structure</td><td><code>Icon</code></td></tr>
+<tr><td>state</td><td>default</td><td>no attribute</td><td><code>State=Default</code></td></tr>
+<tr><td>state</td><td>pressed</td><td><code>aria-pressed=&quot;true&quot;</code></td><td><code>State=Pressed</code></td></tr>
+<tr><td>state</td><td>focus</td><td><code>:focus-visible</code></td><td><code>State=Focus</code></td></tr></tbody>
+</table></div>
+<h3>Tokens</h3>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Property</th><th scope="col">Kind</th><th scope="col">Role</th><th scope="col">Fallback</th></tr></thead>
+<tbody><tr><td><code>--auk-theme-toggle-gap</code></td><td>measured</td><td></td><td><code>0.5rem</code></td></tr>
+<tr><td><code>--auk-theme-toggle-min-size</code></td><td>measured</td><td></td><td><code>max(44px, 2.75rem)</code></td></tr>
+<tr><td><code>--auk-theme-toggle-padding-inline</code></td><td>measured</td><td></td><td><code>0.625rem</code></td></tr>
+<tr><td><code>--auk-theme-toggle-border-width</code></td><td>measured</td><td></td><td><code>1px</code></td></tr>
+<tr><td><code>--auk-theme-toggle-border-color</code></td><td>brand</td><td><code>--auk-role-border</code></td><td><code>currentColor</code></td></tr>
+<tr><td><code>--auk-theme-toggle-radius</code></td><td>brand</td><td><code>--auk-role-radius</code></td><td><code>0.375rem</code></td></tr>
+<tr><td><code>--auk-theme-toggle-color</code></td><td>brand</td><td><code>--auk-role-text</code></td><td><code>inherit</code></td></tr>
+<tr><td><code>--auk-theme-toggle-bg</code></td><td>brand</td><td><code>--auk-role-surface</code></td><td><code>transparent</code></td></tr>
+<tr><td><code>--auk-theme-toggle-focus-width</code></td><td>measured</td><td></td><td><code>4px</code></td></tr>
+<tr><td><code>--auk-theme-toggle-focus-color</code></td><td>brand</td><td><code>--auk-role-focus</code></td><td><code>currentColor</code></td></tr>
+<tr><td><code>--auk-theme-toggle-focus-offset</code></td><td>measured</td><td></td><td><code>2px</code></td></tr>
+<tr><td><code>--auk-theme-toggle-icon-size</code></td><td>measured</td><td></td><td><code>1.375rem</code></td></tr></tbody>
 </table></div>
 </section>
 </main>
@@ -1162,6 +1470,71 @@ function initTabs(root) {
     });
   };
 }
+/**
+ * Wire a light and dark button.
+ *
+ * @param {HTMLButtonElement} root - the button
+ * @param {object} [options]
+ * @param {string | null} [options.storageKey] - where the choice is saved; the script in
+ *   the page head reads the same key. `null` saves and reads nothing. Default `theme`.
+ * @param {HTMLElement} [options.target] - the element that receives `data-theme`.
+ *   Default the document's root element.
+ * @returns {() => void} teardown that removes every listener this added
+ */
+function initThemeToggle(root, { storageKey = 'theme', target = document.documentElement } = {}) {
+  if (!root) throw new Error('initThemeToggle needs a button');
+
+  const device = window.matchMedia('(prefers-color-scheme: dark)');
+  const valid = (theme) => theme === 'light' || theme === 'dark';
+
+  function isDark() {
+    const theme = target.getAttribute('data-theme');
+    return valid(theme) ? theme === 'dark' : device.matches;
+  }
+
+  function sync() {
+    root.setAttribute('aria-pressed', String(isDark()));
+  }
+
+  function onClick() {
+    const theme = isDark() ? 'light' : 'dark';
+    target.setAttribute('data-theme', theme);
+    sync();
+    if (storageKey === null) return;
+    try {
+      window.localStorage.setItem(storageKey, theme);
+    } catch {
+      // Storage is blocked or full, so the choice lasts for this page only.
+    }
+  }
+
+  // The script in the page head has normally done this already. Repeating it keeps the
+  // choice, one flash late, on a page that left the script out.
+  if (storageKey !== null && !valid(target.getAttribute('data-theme'))) {
+    try {
+      const saved = window.localStorage.getItem(storageKey);
+      if (valid(saved)) target.setAttribute('data-theme', saved);
+    } catch {
+      // Storage is blocked, so there is no saved choice to restore.
+    }
+  }
+
+  // One watcher per button, on the attribute rather than on the other buttons: whoever
+  // changes the theme, every button hears about it.
+  const observer = new MutationObserver(sync);
+  observer.observe(target, { attributes: true, attributeFilter: ['data-theme'] });
+  device.addEventListener('change', sync);
+  root.addEventListener('click', onClick);
+  sync();
+  root.hidden = false;
+
+  return function teardown() {
+    observer.disconnect();
+    device.removeEventListener('change', sync);
+    root.removeEventListener('click', onClick);
+    root.hidden = true;
+  };
+}
 
 // Wiring: every root is initialised, the dialog is already open, and the first popover
 // is shown with its trigger as the source, so the reference css anchors it under the
@@ -1169,6 +1542,7 @@ function initTabs(root) {
 document.querySelectorAll('.auk-dialog').forEach((el) => initDialog(el));
 document.querySelectorAll('.auk-popover').forEach((el) => initPopover(el));
 document.querySelectorAll('.auk-tabs').forEach((el) => initTabs(el));
+document.querySelectorAll('.auk-theme-toggle').forEach((el) => initThemeToggle(el, { target: el.closest('.specimen'), storageKey: null }));
 document.getElementById('filters-popover').showPopover({ source: document.getElementById('filters-trigger') });
 </script>
 </body>

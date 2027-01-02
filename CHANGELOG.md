@@ -12,9 +12,32 @@ minor release may still change the public surface.
 
 - `ui-disclosure`, a component skill for questions and answers that open and close, on
   native `<details>` and `<summary>` with no script.
+- `ui-breadcrumbs`, a component skill for a trail of links down to the current page, in
+  a named landmark, with separators that are never read aloud and no script.
+- `ui-pagination`, a component skill for page numbers with previous and next, as plain
+  links with no script.
+- `ui-theme-toggle`, a component skill for a light and dark button that follows the
+  device until pressed, then remembers the choice.
+- `docs/recipes.md`, seven website parts built from auk components and plain HTML: "On
+  this page", tags, a site header with a menu, a footer, a hero, a post list and a
+  click-to-load video.
 
 ### Changed
 
+- Focus rings are easier to see, above all on dark pages, where the button, disclosure
+  and tabs rings all but vanished. These shipped defaults changed:
+  - Every ring is 4px wide instead of 3px (`--auk-<component>-focus-width`).
+  - `--auk-disclosure-focus-color` and `--auk-tabs-focus-color` are `currentColor`
+    instead of `#111827`, so the ring follows the text.
+  - `--auk-dialog-focus-offset` and `--auk-popover-focus-offset` no longer move the ring
+    of an auk button, which keeps its own offset.
+  - `--auk-pagination-focus-offset` is `-2px` instead of `2px`, so the wider ring stays
+    off the next page number.
+  - `--auk-button-focus-offset` is `0px` instead of `2px`, which leaves room for a
+    second ring without reaching a neighbouring button.
+- The button has a second, white focus ring around its dark one, so one of the two
+  stands out on any page. Its colour is the new property
+  `--auk-button-focus-shadow-color`, bound to `--auk-role-on-primary`.
 - Components build with the auk components the project already has. A skill that
   contains another auk component names it and reuses it; without it, the build writes
   plain HTML and says so, and it flags any existing component it left out. This

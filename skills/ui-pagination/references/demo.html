@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagination - auk demo</title>
+<style>
+/* Page chrome for the demo only. Not part of the component. */
+body { font-family: system-ui, sans-serif; margin: 0; padding: 1rem; color: #111827; background: #ffffff; }
+h1 { font-size: 1.25rem; }
+h2 { font-size: 1rem; margin-block-start: 2rem; }
+
+/* Generated from ui-pagination.md by scripts/build-demos.mjs. Edit the reference, not this. */
+@layer auk {
+  .auk-pagination,
+  .auk-pagination > [data-part="list"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--auk-pagination-gap, 0.25rem);
+  }
+
+  .auk-pagination {
+    color: var(--auk-pagination-color, inherit);
+  }
+
+  .auk-pagination > [data-part="list"] {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .auk-pagination a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: var(--auk-pagination-min-size, max(44px, 2.75rem));
+    min-block-size: var(--auk-pagination-min-size, max(44px, 2.75rem));
+    padding-inline: var(--auk-pagination-padding-inline, 0.5rem);
+    border-radius: var(--auk-pagination-radius, 0.375rem);
+    color: var(--auk-pagination-link-color, inherit);
+    text-decoration-line: underline;
+  }
+
+  .auk-pagination a[aria-current="page"] {
+    border: var(--auk-pagination-current-border-width, 2px) solid var(--auk-pagination-current-border-color, currentColor);
+    font-weight: var(--auk-pagination-current-font-weight, 700);
+    text-decoration-line: none;
+  }
+
+  .auk-pagination a:focus-visible {
+    outline: var(--auk-pagination-focus-width, 4px) solid var(--auk-pagination-focus-color, currentColor);
+    outline-offset: var(--auk-pagination-focus-offset, -2px);
+  }
+
+  .auk-pagination [data-part="gap"] {
+    padding-inline: var(--auk-pagination-gap-padding-inline, 0.25rem);
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Pagination</h1>
+
+<h2>The first page</h2>
+<nav class="auk-pagination" id="first" aria-label="Article pages">
+  <ol data-part="list">
+    <li><a data-part="link" href="#1" aria-current="page">1</a></li>
+    <li><a data-part="link" id="first-two" href="#2">2</a></li>
+    <li><a data-part="link" href="#3">3</a></li>
+  </ol>
+  <a data-part="next" href="#2" rel="next">Next</a>
+</nav>
+
+<h2>In the middle of a long range</h2>
+<nav class="auk-pagination" id="middle" aria-label="Result pages">
+  <a data-part="previous" href="#5" rel="prev">Previous</a>
+  <ol data-part="list">
+    <li><a data-part="link" href="#1">1</a></li>
+    <li data-part="gap">&#8230;</li>
+    <li><a data-part="link" href="#5">5</a></li>
+    <li><a data-part="link" href="#6" aria-current="page">6</a></li>
+    <li><a data-part="link" href="#7">7</a></li>
+    <li data-part="gap">&#8230;</li>
+    <li><a data-part="link" href="#20">20</a></li>
+  </ol>
+  <a data-part="next" href="#7" rel="next">Next</a>
+</nav>
+
+<h2>The last page</h2>
+<nav class="auk-pagination" id="last" aria-label="Archive pages">
+  <a data-part="previous" href="#2" rel="prev">Previous</a>
+  <ol data-part="list">
+    <li><a data-part="link" href="#1">1</a></li>
+    <li><a data-part="link" href="#2">2</a></li>
+    <li><a data-part="link" href="#3" aria-current="page">3</a></li>
+  </ol>
+</nav>
+</main>
+</body>
+</html>

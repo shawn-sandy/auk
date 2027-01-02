@@ -15,13 +15,16 @@ const EVALS = resolve(ROOT, 'evals');
 const SKILLS = [
   'ui-alert',
   'ui-box',
+  'ui-breadcrumbs',
   'ui-button',
   'ui-compose',
   'ui-dialog',
   'ui-disclosure',
+  'ui-pagination',
   'ui-popover',
   'ui-tabs',
   'ui-theme',
+  'ui-theme-toggle',
   'ui-video-feed',
 ];
 

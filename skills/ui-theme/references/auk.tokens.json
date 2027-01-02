@@ -36,7 +36,7 @@
           "alpha": 1,
           "hex": "#ffffff"
         },
-        "$description": "Text on primary",
+        "$description": "Text on primary, and the button's second focus ring",
         "$extensions": {
           "com.github.shawn-sandy.agent-ui-skills": {
             "css": "--auk-role-on-primary",
@@ -924,6 +924,192 @@
         }
       }
     },
+    "breadcrumbs": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.9375,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-breadcrumbs-font-size",
+            "component": "breadcrumbs",
+            "kind": "measured",
+            "fallback": "0.9375rem",
+            "floor": "none"
+          }
+        }
+      },
+      "color": {
+        "$type": "color",
+        "$value": "{auk.role.text}",
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-breadcrumbs-color",
+            "component": "breadcrumbs",
+            "kind": "brand",
+            "fallback": "inherit",
+            "raw": true,
+            "role": "text"
+          }
+        }
+      },
+      "separator-block-size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-breadcrumbs-separator-block-size",
+            "component": "breadcrumbs",
+            "kind": "measured",
+            "fallback": "0.75rem",
+            "floor": "none"
+          }
+        }
+      },
+      "separator-margin-inline": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.625,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-breadcrumbs-separator-margin-inline",
+            "component": "breadcrumbs",
+            "kind": "measured",
+            "fallback": "0.625rem",
+            "floor": "none"
+          }
+        }
+      },
+      "separator-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-breadcrumbs-separator-width",
+            "component": "breadcrumbs",
+            "kind": "measured",
+            "fallback": "2px",
+            "floor": "none"
+          }
+        }
+      },
+      "separator-color": {
+        "$type": "color",
+        "$value": "{auk.role.border}",
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-breadcrumbs-separator-color",
+            "component": "breadcrumbs",
+            "kind": "brand",
+            "fallback": "#6b7280",
+            "role": "border"
+          }
+        }
+      },
+      "link-padding-block": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.25,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-breadcrumbs-link-padding-block",
+            "component": "breadcrumbs",
+            "kind": "measured",
+            "fallback": "0.25rem",
+            "floor": "none"
+          }
+        }
+      },
+      "link-color": {
+        "$type": "color",
+        "$value": "{auk.role.text}",
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-breadcrumbs-link-color",
+            "component": "breadcrumbs",
+            "kind": "brand",
+            "fallback": "inherit",
+            "raw": true,
+            "role": "text"
+          }
+        }
+      },
+      "focus-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-breadcrumbs-focus-width",
+            "component": "breadcrumbs",
+            "kind": "measured",
+            "fallback": "4px",
+            "floor": {
+              "criterion": "2.4.7",
+              "bound": "above 0",
+              "spec": "tests/e2e/ui-breadcrumbs.spec.ts"
+            }
+          }
+        }
+      },
+      "focus-color": {
+        "$type": "color",
+        "$value": "{auk.role.focus}",
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-breadcrumbs-focus-color",
+            "component": "breadcrumbs",
+            "kind": "brand",
+            "fallback": "currentColor",
+            "raw": true,
+            "role": "focus"
+          }
+        }
+      },
+      "focus-offset": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-breadcrumbs-focus-offset",
+            "component": "breadcrumbs",
+            "kind": "measured",
+            "fallback": "2px",
+            "floor": "none"
+          }
+        }
+      },
+      "current-font-weight": {
+        "$type": "fontWeight",
+        "$value": 600,
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-breadcrumbs-current-font-weight",
+            "component": "breadcrumbs",
+            "kind": "measured",
+            "fallback": "600",
+            "floor": "none"
+          }
+        }
+      }
+    },
     "button": {
       "gap": {
         "$type": "dimension",
@@ -1212,7 +1398,7 @@
       "focus-width": {
         "$type": "dimension",
         "$value": {
-          "value": 3,
+          "value": 4,
           "unit": "px"
         },
         "$extensions": {
@@ -1220,7 +1406,7 @@
             "css": "--auk-button-focus-width",
             "component": "button",
             "kind": "measured",
-            "fallback": "3px",
+            "fallback": "4px",
             "floor": {
               "criterion": "2.4.7",
               "bound": "above 0",
@@ -1245,7 +1431,7 @@
       "focus-offset": {
         "$type": "dimension",
         "$value": {
-          "value": 2,
+          "value": 0,
           "unit": "px"
         },
         "$extensions": {
@@ -1253,8 +1439,21 @@
             "css": "--auk-button-focus-offset",
             "component": "button",
             "kind": "measured",
-            "fallback": "2px",
+            "fallback": "0px",
             "floor": "none"
+          }
+        }
+      },
+      "focus-shadow-color": {
+        "$type": "color",
+        "$value": "{auk.role.on-primary}",
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-button-focus-shadow-color",
+            "component": "button",
+            "kind": "brand",
+            "fallback": "#ffffff",
+            "role": "on-primary"
           }
         }
       },
@@ -1576,7 +1775,7 @@
       "focus-width": {
         "$type": "dimension",
         "$value": {
-          "value": 3,
+          "value": 4,
           "unit": "px"
         },
         "$extensions": {
@@ -1584,7 +1783,7 @@
             "css": "--auk-dialog-focus-width",
             "component": "dialog",
             "kind": "measured",
-            "fallback": "3px",
+            "fallback": "4px",
             "floor": {
               "criterion": "2.4.7",
               "bound": "above 0",
@@ -1685,7 +1884,7 @@
       "focus-width": {
         "$type": "dimension",
         "$value": {
-          "value": 3,
+          "value": 4,
           "unit": "px"
         },
         "$extensions": {
@@ -1693,7 +1892,7 @@
             "css": "--auk-disclosure-focus-width",
             "component": "disclosure",
             "kind": "measured",
-            "fallback": "3px",
+            "fallback": "4px",
             "floor": {
               "criterion": "2.4.7",
               "bound": "above 0",
@@ -1710,7 +1909,8 @@
             "css": "--auk-disclosure-focus-color",
             "component": "disclosure",
             "kind": "brand",
-            "fallback": "#111827",
+            "fallback": "currentColor",
+            "raw": true,
             "role": "focus"
           }
         }
@@ -1727,6 +1927,208 @@
             "component": "disclosure",
             "kind": "measured",
             "fallback": "2px",
+            "floor": "none"
+          }
+        }
+      }
+    },
+    "pagination": {
+      "gap": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.25,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-pagination-gap",
+            "component": "pagination",
+            "kind": "measured",
+            "fallback": "0.25rem",
+            "floor": "none"
+          }
+        }
+      },
+      "color": {
+        "$type": "color",
+        "$value": "{auk.role.text}",
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-pagination-color",
+            "component": "pagination",
+            "kind": "brand",
+            "fallback": "inherit",
+            "raw": true,
+            "role": "text"
+          }
+        }
+      },
+      "min-size": {
+        "$type": "dimension",
+        "$value": "max(44px, 2.75rem)",
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-pagination-min-size",
+            "component": "pagination",
+            "kind": "measured",
+            "fallback": "max(44px, 2.75rem)",
+            "raw": true,
+            "floor": {
+              "criterion": "2.5.8",
+              "bound": "24px by 24px",
+              "spec": "tests/e2e/ui-pagination.spec.ts"
+            }
+          }
+        }
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.5,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-pagination-padding-inline",
+            "component": "pagination",
+            "kind": "measured",
+            "fallback": "0.5rem",
+            "floor": "none"
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{auk.role.radius}",
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-pagination-radius",
+            "component": "pagination",
+            "kind": "brand",
+            "fallback": "0.375rem",
+            "role": "radius"
+          }
+        }
+      },
+      "link-color": {
+        "$type": "color",
+        "$value": "{auk.role.text}",
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-pagination-link-color",
+            "component": "pagination",
+            "kind": "brand",
+            "fallback": "inherit",
+            "raw": true,
+            "role": "text"
+          }
+        }
+      },
+      "current-border-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-pagination-current-border-width",
+            "component": "pagination",
+            "kind": "measured",
+            "fallback": "2px",
+            "floor": "none"
+          }
+        }
+      },
+      "current-border-color": {
+        "$type": "color",
+        "$value": "{auk.role.primary}",
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-pagination-current-border-color",
+            "component": "pagination",
+            "kind": "brand",
+            "fallback": "currentColor",
+            "raw": true,
+            "role": "primary"
+          }
+        }
+      },
+      "current-font-weight": {
+        "$type": "fontWeight",
+        "$value": 700,
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-pagination-current-font-weight",
+            "component": "pagination",
+            "kind": "measured",
+            "fallback": "700",
+            "floor": "none"
+          }
+        }
+      },
+      "focus-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-pagination-focus-width",
+            "component": "pagination",
+            "kind": "measured",
+            "fallback": "4px",
+            "floor": {
+              "criterion": "2.4.7",
+              "bound": "above 0",
+              "spec": "tests/e2e/ui-pagination.spec.ts"
+            }
+          }
+        }
+      },
+      "focus-color": {
+        "$type": "color",
+        "$value": "{auk.role.focus}",
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-pagination-focus-color",
+            "component": "pagination",
+            "kind": "brand",
+            "fallback": "currentColor",
+            "raw": true,
+            "role": "focus"
+          }
+        }
+      },
+      "focus-offset": {
+        "$type": "dimension",
+        "$value": {
+          "value": -2,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-pagination-focus-offset",
+            "component": "pagination",
+            "kind": "measured",
+            "fallback": "-2px",
+            "floor": "none"
+          }
+        }
+      },
+      "gap-padding-inline": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.25,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-pagination-gap-padding-inline",
+            "component": "pagination",
+            "kind": "measured",
+            "fallback": "0.25rem",
             "floor": "none"
           }
         }
@@ -2049,7 +2451,7 @@
       "focus-width": {
         "$type": "dimension",
         "$value": {
-          "value": 3,
+          "value": 4,
           "unit": "px"
         },
         "$extensions": {
@@ -2057,7 +2459,7 @@
             "css": "--auk-popover-focus-width",
             "component": "popover",
             "kind": "measured",
-            "fallback": "3px",
+            "fallback": "4px",
             "floor": {
               "criterion": "2.4.7",
               "bound": "above 0",
@@ -2317,7 +2719,7 @@
       "focus-width": {
         "$type": "dimension",
         "$value": {
-          "value": 3,
+          "value": 4,
           "unit": "px"
         },
         "$extensions": {
@@ -2325,7 +2727,7 @@
             "css": "--auk-tabs-focus-width",
             "component": "tabs",
             "kind": "measured",
-            "fallback": "3px",
+            "fallback": "4px",
             "floor": {
               "criterion": "2.4.7",
               "bound": "above 0",
@@ -2342,7 +2744,8 @@
             "css": "--auk-tabs-focus-color",
             "component": "tabs",
             "kind": "brand",
-            "fallback": "#111827",
+            "fallback": "currentColor",
+            "raw": true,
             "role": "focus"
           }
         }
@@ -2404,6 +2807,194 @@
             "component": "tabs",
             "kind": "measured",
             "fallback": "1.5",
+            "floor": "none"
+          }
+        }
+      }
+    },
+    "theme-toggle": {
+      "gap": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.5,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-theme-toggle-gap",
+            "component": "theme-toggle",
+            "kind": "measured",
+            "fallback": "0.5rem",
+            "floor": "none"
+          }
+        }
+      },
+      "min-size": {
+        "$type": "dimension",
+        "$value": "max(44px, 2.75rem)",
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-theme-toggle-min-size",
+            "component": "theme-toggle",
+            "kind": "measured",
+            "fallback": "max(44px, 2.75rem)",
+            "raw": true,
+            "floor": {
+              "criterion": "2.5.8",
+              "bound": "24px by 24px",
+              "spec": "tests/e2e/ui-theme-toggle.spec.ts"
+            }
+          }
+        }
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.625,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-theme-toggle-padding-inline",
+            "component": "theme-toggle",
+            "kind": "measured",
+            "fallback": "0.625rem",
+            "floor": "none"
+          }
+        }
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-theme-toggle-border-width",
+            "component": "theme-toggle",
+            "kind": "measured",
+            "fallback": "1px",
+            "floor": "none"
+          }
+        }
+      },
+      "border-color": {
+        "$type": "color",
+        "$value": "{auk.role.border}",
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-theme-toggle-border-color",
+            "component": "theme-toggle",
+            "kind": "brand",
+            "fallback": "currentColor",
+            "raw": true,
+            "role": "border"
+          }
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{auk.role.radius}",
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-theme-toggle-radius",
+            "component": "theme-toggle",
+            "kind": "brand",
+            "fallback": "0.375rem",
+            "role": "radius"
+          }
+        }
+      },
+      "color": {
+        "$type": "color",
+        "$value": "{auk.role.text}",
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-theme-toggle-color",
+            "component": "theme-toggle",
+            "kind": "brand",
+            "fallback": "inherit",
+            "raw": true,
+            "role": "text"
+          }
+        }
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{auk.role.surface}",
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-theme-toggle-bg",
+            "component": "theme-toggle",
+            "kind": "brand",
+            "fallback": "transparent",
+            "role": "surface"
+          }
+        }
+      },
+      "focus-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-theme-toggle-focus-width",
+            "component": "theme-toggle",
+            "kind": "measured",
+            "fallback": "4px",
+            "floor": {
+              "criterion": "2.4.7",
+              "bound": "above 0",
+              "spec": "tests/e2e/ui-theme-toggle.spec.ts"
+            }
+          }
+        }
+      },
+      "focus-color": {
+        "$type": "color",
+        "$value": "{auk.role.focus}",
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-theme-toggle-focus-color",
+            "component": "theme-toggle",
+            "kind": "brand",
+            "fallback": "currentColor",
+            "raw": true,
+            "role": "focus"
+          }
+        }
+      },
+      "focus-offset": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-theme-toggle-focus-offset",
+            "component": "theme-toggle",
+            "kind": "measured",
+            "fallback": "2px",
+            "floor": "none"
+          }
+        }
+      },
+      "icon-size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.375,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-theme-toggle-icon-size",
+            "component": "theme-toggle",
+            "kind": "measured",
+            "fallback": "1.375rem",
             "floor": "none"
           }
         }

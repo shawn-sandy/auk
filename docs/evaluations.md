@@ -22,6 +22,17 @@ reviewable record. Skill ids use the `ui-` prefix, while the DOM contract still 
 | --- | --- | --- |
 | `ui-disclosure` | 2026-12-29, by Shawn | No run and no recorded baseline. Its three scenarios are in `evals/ui-disclosure.json`. |
 
+## Not run yet
+
+Written and waiting for a decision on a sweep. No result is recorded for these.
+
+| Skill | Scenarios |
+| --- | --- |
+| `ui-breadcrumbs` | three, in `evals/ui-breadcrumbs.json` |
+| `ui-pagination` | three, in `evals/ui-pagination.json` |
+| `ui-theme-toggle` | three, in `evals/ui-theme-toggle.json` |
+| `ui-theme` | one more, `ui-theme-dark-button-adjacent`: a dark mode button must not fire it |
+
 ## What each run measures
 
 | Run | Question | How |

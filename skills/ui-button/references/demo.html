@@ -57,8 +57,10 @@ h2 { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; col
   }
 
   .auk-button:focus-visible {
-    outline: var(--auk-button-focus-width, 3px) solid var(--auk-button-focus-color, #111827);
-    outline-offset: var(--auk-button-focus-offset, 2px);
+    outline: var(--auk-button-focus-width, 4px) solid var(--auk-button-focus-color, #111827);
+    outline-offset: var(--auk-button-focus-offset, 0px);
+    box-shadow: 0 0 0 calc(var(--auk-button-focus-offset, 0px) + 2 * var(--auk-button-focus-width, 4px))
+      var(--auk-button-focus-shadow-color, #ffffff);
   }
 
   .auk-button[aria-disabled="true"] {

@@ -56,6 +56,10 @@ describe('anatomy', () => {
     expect(a.states.map((s) => s.figma)).toEqual(['State=Default']);
   });
 
+  it('the current page is addressed by aria-current, not data-state', () => {
+    expect(anatomy(reference('ui-pagination')).states).toContainEqual({ name: 'current', code: 'aria-current="page"', figma: 'State=Current' });
+  });
+
   it('a state the css never addresses falls back to data-state', () => {
     const md = 'Qualifiers: parts none; variants none; states `busy`.\n```html\n<div class="auk-x"></div>\n```\n```css\n.auk-x {}\n```\n';
     expect(anatomy(md).states.at(-1)).toEqual({ name: 'busy', code: 'data-state="busy"', figma: 'State=Busy' });
@@ -67,7 +71,7 @@ describe('render() opens every component section with its anatomy', () => {
 
   it('carries one Anatomy table per component, before the property table', () => {
     const sections = out.split(/^## /m).slice(1);
-    expect(sections.length).toBe(7);
+    expect(sections.length).toBe(10);
     for (const section of sections) {
       expect(section.indexOf('| Kind | Name | In code | Figma name |'), section.split('\n')[0]).toBeGreaterThan(0);
       expect(section.indexOf('| Kind | Name |')).toBeLessThan(section.indexOf('| Property | Fallback | Kind |'));

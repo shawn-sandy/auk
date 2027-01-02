@@ -15,8 +15,8 @@ emits no `--auk-*` binding - that is `ui-theme`.
 
 ## Scope
 
-The mapping table below covers the 32 Props entries across the 7 shipped contract
-tables: 11 choices, 1 fixed value, 8 booleans, 4 strings and 8 id references. Every
+The mapping table below covers the 45 Props entries across the 10 shipped contract
+tables: 12 choices, 4 fixed values, 10 booleans, 11 strings and 8 id references. Every
 entry matches exactly one of the five Props rules, decided by the entry's type,
 name and default and nothing else, so two authors map the same entry the same way.
 
@@ -24,7 +24,7 @@ name and default and nothing else, so two authors map the same entry the same wa
 every row it maps must be one of the seven contract rows or the qualifier line, each
 mapped row appears exactly once, every Props entry in every shipped contract must
 fall under exactly one rule, and the counts in the paragraph above are measured from
-the contracts rather than typed on trust. An eighth component, or a new Props entry
+the contracts rather than typed on trust. Another component, or a new Props entry
 in an existing one, fails that test until the table covers it.
 
 ## Guard
@@ -71,13 +71,13 @@ the surface.
 | --- | --- | --- |
 | `Element` | The component owns exactly one root, carrying the `auk-<slug>` class verbatim, plus the `role` attribute wherever the Role row writes one rather than inheriting it | `ui-button`: `<button>`; `ui-dialog`: `<dialog>`; `ui-popover`: `<div role="group">`; `ui-tabs`: a `<div>` wrapping the tablist and the panels |
 | `Props`, a choice - a quoted union of two or more values | A prop named without its `data-` or `aria-` prefix, typed as the union, with the contract's default | `data-variant` `"primary"` or `"secondary"` or `"destructive"` becomes `variant`; `popover` `"auto"` or `"manual"` becomes `mode` |
-| `Props`, a fixed value - one quoted value, marked required | Hard-coded on the element, never a prop | `ui-alert` `aria-atomic="true"` |
+| `Props`, a fixed value - one quoted value, marked required | Hard-coded on the element, never a prop | `ui-alert` `aria-atomic="true"`; `ui-breadcrumbs` `aria-current="page"` |
 | `Props`, a boolean - a boolean attribute, or one quoted value that is absent by default | A boolean prop named for the state it expresses | `aria-disabled="true"` becomes `unavailable`; `data-icon-only` becomes `iconOnly`; `ui-box` `data-variant="invert"` becomes `invert` |
 | `Props`, a string | A string prop, required when the contract marks it required, otherwise optional | `id` on the dialog, the popover and every tab and panel; `aria-label` on an icon-only button |
 | `Props`, an id reference - typed `id reference`, or written `attribute="<id>"` | Generated inside the component when the referent is one of its own parts; a prop when the referent lives outside it, required when the contract marks it required and otherwise optional | `aria-labelledby` on the dialog is generated from its heading; `aria-controls` on a tab is generated from its panel; `data-dialog-open="<id>"` on an opener is a required prop of the opener; `data-dialog-fallback` on the dialog is an optional `fallbackId` |
 | `Slots` | Children, or a named slot per `data-part`; the part attribute is emitted verbatim | `ui-dialog`: `header`, `body`, `footer`; `ui-button`: children are the label, and an icon child carries `data-part="icon"` |
 | `Variants` | The `variant` union - styling only, passed through to `data-variant`, never one boolean per variant. A one-member union is the boolean rule above | `ui-alert`: `info`, `success`, `warning`, `error`; `ui-box`: `invert` |
-| `Behaviour` | Call the module on mount and its teardown on unmount; re-implement only where the project's rendering owns the attribute the module writes | `initDialog(dialog)`, `initPopover(popover)`, `initTabs(root)`; `ui-alert`, `ui-box` and `ui-button` are `none` |
+| `Behaviour` | Call the module on mount and its teardown on unmount; re-implement only where the project's rendering owns the attribute the module writes | `initDialog(dialog)`, `initPopover(popover)`, `initTabs(root)`, `initThemeToggle(button)`; `ui-alert`, `ui-box`, `ui-breadcrumbs`, `ui-button`, `ui-disclosure` and `ui-pagination` are `none` |
 | Qualifier line `states` | The story list: one story per variant and one per prop-driven state | `ui-button`: `hover`, `focus`, `disabled` under three variants; `ui-popover`: `open`, `focus` |
 
 Three refinements apply across the Props rules, and each is decided by the contract:

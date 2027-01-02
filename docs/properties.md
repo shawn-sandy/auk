@@ -1,7 +1,7 @@
 # Custom properties
 
-Every `--auk-*` property the component references read - 132 across
-7 components - with the literal fallback the browser uses when nobody sets it.
+Every `--auk-*` property the component references read - 170 across
+10 components - with the literal fallback the browser uses when nobody sets it.
 Kind is `brand` for a colour, corner radius or type family, which `ui-theme` maps through
 the auk role layer, and `measured` for a size, spacing, duration or placement that
 `tests/e2e/` measures and a theme leaves alone. Where to set one is in
@@ -77,6 +77,35 @@ Reads roles: `var(--auk-role-text)`, `var(--auk-role-surface)`, `var(--auk-role-
 | `--auk-box-invert-bg` | `#1f2937` | brand |
 | `--auk-box-invert-border-color` | `transparent` | brand |
 
+## ui-breadcrumbs
+
+| Kind | Name | In code | Figma name |
+| --- | --- | --- | --- |
+| part | list | `data-part="list"` | `List` |
+| part | item | `data-part="item"` | `Item` |
+| part | link | `data-part="link"` | `Link` |
+| part | current | `data-part="current"` | `Current` |
+| part | separator | see Structure | `Separator` |
+| state | default | no attribute | `State=Default` |
+| state | focus | `:focus-visible` | `State=Focus` |
+
+Reads roles: `var(--auk-role-text)`, `var(--auk-role-border)`, `var(--auk-role-focus)`.
+
+| Property | Fallback | Kind |
+| --- | --- | --- |
+| `--auk-breadcrumbs-font-size` | `0.9375rem` | measured |
+| `--auk-breadcrumbs-color` | `inherit` | brand |
+| `--auk-breadcrumbs-separator-block-size` | `0.75rem` | measured |
+| `--auk-breadcrumbs-separator-margin-inline` | `0.625rem` | measured |
+| `--auk-breadcrumbs-separator-width` | `2px` | measured |
+| `--auk-breadcrumbs-separator-color` | `#6b7280` | brand |
+| `--auk-breadcrumbs-link-padding-block` | `0.25rem` | measured |
+| `--auk-breadcrumbs-link-color` | `inherit` | brand |
+| `--auk-breadcrumbs-focus-width` | `4px` | measured |
+| `--auk-breadcrumbs-focus-color` | `currentColor` | brand |
+| `--auk-breadcrumbs-focus-offset` | `2px` | measured |
+| `--auk-breadcrumbs-current-font-weight` | `600` | measured |
+
 ## ui-button
 
 | Kind | Name | In code | Figma name |
@@ -114,9 +143,10 @@ Reads roles: `var(--auk-role-primary)`, `var(--auk-role-on-primary)`, `var(--auk
 | `--auk-button-destructive-bg` | `#b91c1c` | brand |
 | `--auk-button-icon-padding-inline` | `0.625rem` | measured |
 | `--auk-button-hover-brightness` | `0.92` | measured |
-| `--auk-button-focus-width` | `3px` | measured |
+| `--auk-button-focus-width` | `4px` | measured |
 | `--auk-button-focus-color` | `#111827` | brand |
-| `--auk-button-focus-offset` | `2px` | measured |
+| `--auk-button-focus-offset` | `0px` | measured |
+| `--auk-button-focus-shadow-color` | `#ffffff` | brand |
 | `--auk-button-disabled-color` | `#ffffff` | brand |
 | `--auk-button-disabled-bg` | `#6b7280` | brand |
 | `--auk-button-disabled-border-color` | `transparent` | brand |
@@ -157,7 +187,7 @@ Reads roles: `var(--auk-role-text)`, `var(--auk-role-surface)`, `var(--auk-role-
 | `--auk-dialog-body-color` | `#374151` | brand |
 | `--auk-dialog-line-height` | `1.5` | measured |
 | `--auk-dialog-close-size` | `max(44px, 2.75rem)` | measured |
-| `--auk-dialog-focus-width` | `3px` | measured |
+| `--auk-dialog-focus-width` | `4px` | measured |
 | `--auk-dialog-focus-color` | `#111827` | brand |
 | `--auk-dialog-focus-offset` | `2px` | measured |
 
@@ -178,9 +208,40 @@ Reads roles: `var(--auk-role-divider)`, `var(--auk-role-focus)`.
 | `--auk-disclosure-divider-color` | `#e5e7eb` | brand |
 | `--auk-disclosure-padding` | `1rem` | measured |
 | `--auk-disclosure-summary-font-weight` | `600` | measured |
-| `--auk-disclosure-focus-width` | `3px` | measured |
-| `--auk-disclosure-focus-color` | `#111827` | brand |
+| `--auk-disclosure-focus-width` | `4px` | measured |
+| `--auk-disclosure-focus-color` | `currentColor` | brand |
 | `--auk-disclosure-focus-offset` | `2px` | measured |
+
+## ui-pagination
+
+| Kind | Name | In code | Figma name |
+| --- | --- | --- | --- |
+| part | previous | `data-part="previous"` | `Previous` |
+| part | list | `data-part="list"` | `List` |
+| part | link | `data-part="link"` | `Link` |
+| part | gap | `data-part="gap"` | `Gap` |
+| part | next | `data-part="next"` | `Next` |
+| state | default | no attribute | `State=Default` |
+| state | current | `aria-current="page"` | `State=Current` |
+| state | focus | `:focus-visible` | `State=Focus` |
+
+Reads roles: `var(--auk-role-primary)`, `var(--auk-role-text)`, `var(--auk-role-focus)`, `var(--auk-role-radius)`.
+
+| Property | Fallback | Kind |
+| --- | --- | --- |
+| `--auk-pagination-gap` | `0.25rem` | measured |
+| `--auk-pagination-color` | `inherit` | brand |
+| `--auk-pagination-min-size` | `max(44px, 2.75rem)` | measured |
+| `--auk-pagination-padding-inline` | `0.5rem` | measured |
+| `--auk-pagination-radius` | `0.375rem` | brand |
+| `--auk-pagination-link-color` | `inherit` | brand |
+| `--auk-pagination-current-border-width` | `2px` | measured |
+| `--auk-pagination-current-border-color` | `currentColor` | brand |
+| `--auk-pagination-current-font-weight` | `700` | measured |
+| `--auk-pagination-focus-width` | `4px` | measured |
+| `--auk-pagination-focus-color` | `currentColor` | brand |
+| `--auk-pagination-focus-offset` | `-2px` | measured |
+| `--auk-pagination-gap-padding-inline` | `0.25rem` | measured |
 
 ## ui-popover
 
@@ -220,7 +281,7 @@ Reads roles: `var(--auk-role-text)`, `var(--auk-role-surface)`, `var(--auk-role-
 | `--auk-popover-body-color` | `#374151` | brand |
 | `--auk-popover-line-height` | `1.5` | measured |
 | `--auk-popover-close-size` | `max(44px, 2.75rem)` | measured |
-| `--auk-popover-focus-width` | `3px` | measured |
+| `--auk-popover-focus-width` | `4px` | measured |
 | `--auk-popover-focus-color` | `#111827` | brand |
 | `--auk-popover-focus-offset` | `2px` | measured |
 
@@ -253,9 +314,37 @@ Reads roles: `var(--auk-role-primary)`, `var(--auk-role-text)`, `var(--auk-role-
 | `--auk-tabs-tab-bg` | `transparent` | brand |
 | `--auk-tabs-selected-tab-color` | `#1a56db` | brand |
 | `--auk-tabs-selected-tab-border-block-end-color` | `#1a56db` | brand |
-| `--auk-tabs-focus-width` | `3px` | measured |
-| `--auk-tabs-focus-color` | `#111827` | brand |
+| `--auk-tabs-focus-width` | `4px` | measured |
+| `--auk-tabs-focus-color` | `currentColor` | brand |
 | `--auk-tabs-focus-offset` | `-3px` | measured |
 | `--auk-tabs-panel-padding-block` | `1rem` | measured |
 | `--auk-tabs-panel-padding-inline` | `0.25rem` | measured |
 | `--auk-tabs-panel-line-height` | `1.5` | measured |
+
+## ui-theme-toggle
+
+| Kind | Name | In code | Figma name |
+| --- | --- | --- | --- |
+| part | sun | `data-part="sun"` | `Sun` |
+| part | moon | `data-part="moon"` | `Moon` |
+| part | icon | see Structure | `Icon` |
+| state | default | no attribute | `State=Default` |
+| state | pressed | `aria-pressed="true"` | `State=Pressed` |
+| state | focus | `:focus-visible` | `State=Focus` |
+
+Reads roles: `var(--auk-role-text)`, `var(--auk-role-surface)`, `var(--auk-role-border)`, `var(--auk-role-focus)`, `var(--auk-role-radius)`.
+
+| Property | Fallback | Kind |
+| --- | --- | --- |
+| `--auk-theme-toggle-gap` | `0.5rem` | measured |
+| `--auk-theme-toggle-min-size` | `max(44px, 2.75rem)` | measured |
+| `--auk-theme-toggle-padding-inline` | `0.625rem` | measured |
+| `--auk-theme-toggle-border-width` | `1px` | measured |
+| `--auk-theme-toggle-border-color` | `currentColor` | brand |
+| `--auk-theme-toggle-radius` | `0.375rem` | brand |
+| `--auk-theme-toggle-color` | `inherit` | brand |
+| `--auk-theme-toggle-bg` | `transparent` | brand |
+| `--auk-theme-toggle-focus-width` | `4px` | measured |
+| `--auk-theme-toggle-focus-color` | `currentColor` | brand |
+| `--auk-theme-toggle-focus-offset` | `2px` | measured |
+| `--auk-theme-toggle-icon-size` | `1.375rem` | measured |

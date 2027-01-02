@@ -92,7 +92,7 @@ on an ancestor for one region, or on the element itself for one instance.
   }
 
   .auk-tab:focus-visible {
-    outline: var(--auk-tabs-focus-width, 3px) solid var(--auk-tabs-focus-color, #111827);
+    outline: var(--auk-tabs-focus-width, 4px) solid var(--auk-tabs-focus-color, currentColor);
     outline-offset: var(--auk-tabs-focus-offset, -3px);
   }
 
@@ -103,7 +103,7 @@ on an ancestor for one region, or on the element itself for one instance.
   }
 
   .auk-tabpanel:focus-visible {
-    outline: var(--auk-tabs-focus-width, 3px) solid var(--auk-tabs-focus-color, #111827);
+    outline: var(--auk-tabs-focus-width, 4px) solid var(--auk-tabs-focus-color, currentColor);
     outline-offset: var(--auk-tabs-focus-offset, -3px);
   }
 
@@ -258,7 +258,9 @@ export function initTabs(root) {
 - **2.1.1 Keyboard** — every tab and panel is reachable and operable by keyboard.
 - **2.4.3 Focus Order** — roving tabindex gives the row exactly one stop, and the next
   Tab press moves into the page rather than to the next tab.
-- **2.4.7 Focus Visible** — a non-zero focus outline on tabs and on panels.
+- **2.4.7 Focus Visible** — a non-zero focus outline on tabs and on panels. It takes
+  the text colour, so it stands out on any page where the text does, and it sits mostly
+  inside the edge, where the next tab and a scrolling container leave it whole.
 - **4.1.2 Name, Role, Value** — the tab/panel pairing through `aria-controls` and
   `aria-labelledby`, plus `aria-selected` reflecting the current state.
 

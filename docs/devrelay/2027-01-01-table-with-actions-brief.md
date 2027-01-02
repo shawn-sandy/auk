@@ -6,7 +6,7 @@ repo: shawn-sandy/auk
 priority: Medium
 difficulty: Medium
 artifact: bd780a6b-7569-4c42-8cae-557dcf0aabdb
-published: 931ad6c1114e
+published: 5072443dbb27
 ---
 
 # Implementation brief: Table with row actions
@@ -48,7 +48,7 @@ Before merging:
 **Acceptance criteria:** Each is a browser test unless it says otherwise, and covers that part's full test list below.
 
 - [ ] `ui-badge` passes its test list: words present, readable contrast, no live region (1.4.1, 1.4.3).
-- [ ] `ui-table` is exposed as a named table with column and row headers when filled, empty, loading and failed, and every table element keeps its native `display` at 1280 and 320 pixels (1.3.1).
+- [ ] `ui-table` is exposed as a named table with column headers when filled, empty, loading and failed, and with a row header on every data row. Every table element keeps its native `display` at 1280 and 320 pixels (1.3.1).
 - [ ] At 320 pixels the page does not scroll sideways, the arrow keys scroll the table, and Tab reaches every action with its focus ring in view (1.4.10, 2.1.1, 2.4.7, 2.4.11).
 - [ ] Every action, including those inside "More", works by keyboard and has a unique name that starts with its visible text and includes its row, even when two rows share a name (2.1.1, 2.5.3, 2.5.8, 4.1.2).
 - [ ] Delete passes its test list: the dialog names the chosen row, only that row goes, and focus and the announcement are right after success, failure, cancel and a slow reply (2.4.3, 4.1.3).
@@ -129,7 +129,7 @@ Two hand-built tables in Foundations, a public project, show the need: people wi
 **Delete confirmation.** One `ui-dialog` serves the whole table. The wiring belongs to the project; the demo shows a working copy and the reference explains it.
 
 1. Pressing Delete remembers that row by its id and puts its name in the title: "Delete Sam Lee?" Focus starts on "Keep".
-2. Confirming marks the button `aria-disabled="true"`, so a second press does nothing, and the dialog stays open until the reply.
+2. Confirming marks the button `aria-disabled="true"`, and the dialog stays open until the reply. The attribute alone blocks nothing: as `ui-button` requires, the click handler calls `event.preventDefault()` and returns while it is set, so only one request is sent. Clear it when the reply arrives, because the next delete uses the same button.
 3. **Success:** remove the row, then close. Focus goes to the wrapper through `data-dialog-fallback`. The other order lost focus in the same test.
 4. **Failure:** close and keep the row. Focus returns to its Delete button.
 5. **Cancelled or closed:** focus returns to the Delete button. If the reply still removes the row later, move focus to the wrapper only if it was in that row.

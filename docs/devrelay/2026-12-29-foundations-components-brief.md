@@ -1,5 +1,5 @@
 ---
-status: in-progress
+status: built
 created: 2026-12-29
 updated: 2027-01-01
 repo: shawn-sandy/auk
@@ -8,7 +8,7 @@ difficulty: Medium
 branch: feat/foundations-parts
 issue: https://github.com/shawn-sandy/auk/issues/81
 artifact: 26260db4-e268-4ede-a844-a9afd3ea8a7a
-published: cf0b2025097b
+published: d9f0c718d4b5
 ---
 
 # Implementation brief: Components Foundations had to build by hand

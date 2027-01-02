@@ -8,7 +8,7 @@ issue: https://github.com/shawn-sandy/auk/issues/93
 priority: Medium
 difficulty: Medium
 artifact: bd780a6b-7569-4c42-8cae-557dcf0aabdb
-published: 19cebd921d88
+published: 32cd6460e31c
 ---
 
 # Implementation brief: Table with row actions
@@ -99,7 +99,7 @@ Two hand-built tables in Foundations, a public project, show the need: people wi
 - **Element:** `<div class="auk-table">` around a native `table`, `caption`, `thead` and `tbody`, with `th scope="col"` and `th scope="row"`.
 - **Options:** On the wrapper: `id`, `role="region"`, `aria-labelledby` pointing at the caption, and `tabindex="0"`. Used together, or not at all.
 - **Parts:** `data-part`: `actions`, `empty`, `loading`, `failed`.
-- **Custom properties:** `--auk-table-` with `color`, `bg`, `border-color`, `border-width`, `cell-padding-block`, `cell-padding-inline`, `header-color`, `header-bg`, `header-font-weight`, `caption-font-size`, `caption-font-weight`, `actions-gap`, `focus-color`, `focus-width`, `focus-offset`.
+- **Custom properties:** `--auk-table-` with `color`, `bg`, `border-color`, `border-width`, `cell-padding-block`, `cell-padding-inline`, `header-color`, `header-bg`, `header-font-weight`, `caption-font-size`, `caption-font-weight`, `actions-gap`, `focus-color`, `focus-width`, `focus-offset`, `focus-shadow-color`.
 - **Script:** None.
 
 **Simple facts table,** such as opening hours: caption, headers and text. If it always fits at 320 pixels, leave out the four wrapper attributes, so there is no needless Tab stop. When a heading introduces the table, put that heading inside the caption rather than saying it twice.
@@ -108,12 +108,14 @@ Two hand-built tables in Foundations, a public project, show the need: people wi
 
 **Narrow screens:** text wraps first, then the wrapper scrolls sideways. The page never does. Rows are not turned into cards. Never change the CSS `display` of a table element; lay out buttons in a `div` inside the cell. Some browsers have dropped a table's meaning when its `display` changes. Chromium, tested on January 1, 2027, keeps it, so an accessibility-tree test in Chromium cannot catch the mistake. The test reads the styles instead.
 
-**Focus ring:** the same 4px ring as the rest of Auk.
+**Focus ring:** the same one `ui-button` has on `main`, a dark 4px ring inside a white 4px one. One of the two always shows, whatever the page color.
 
-- **Wrapper:** a 4px outline in the text color (`currentColor`), as `ui-pagination` and `ui-tabs` draw it, so it follows a dark page.
-- **Row actions:** the ring comes from `ui-button`: a dark 4px ring inside a white 4px one, so one of the two always shows. `ui-table` adds no ring rule for them. A plain link gets the wrapper's ring.
+- **Wrapper:** draws both rings itself. One ring in the text color is not enough: the table can have its own background, so a white table with black text on a black page would get a black ring on black.
+- **Buttons in a row:** the rings come from `ui-button`, and `ui-table` adds no ring rule for them.
+- **Links in a row:** `ui-button` does not style links, so `ui-table` draws the same two rings on a link in the actions cell.
+- **Inside "More" and the dialog:** `ui-popover` and `ui-dialog` already draw the 4px ring on their own background.
 - **Room:** the wrapper scrolls, so it cuts off anything past its edge. Leave at least 8px around each button for both rings.
-- **Test:** add the wrapper, a row button, "More", an action inside "More" and the dialog's buttons to `tests/e2e/focus-rings.spec.ts`. It measures 3:1 on every side on a light page, on a dark page and in forced colors.
+- **Test:** add the wrapper, a row button, a row link, "More", an action inside "More" and the dialog's buttons to `tests/e2e/focus-rings.spec.ts`. It measures 3:1 on every side on a light page, on a dark page and in forced colors. Add one case: a white table on a dark page.
 
 **Empty, loading and failed states**
 

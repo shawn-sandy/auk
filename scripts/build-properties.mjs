@@ -55,7 +55,7 @@ export function anatomy(markdown) {
     return tag ? `<${tag}>` : 'see Structure';
   };
   const stateCode = (name) => {
-    const forms = [`[aria-${name}="true"]`, `:${name}-visible`, `:popover-${name}`, `:${name}`, `[${name}]`, `[data-state="${name}"]`];
+    const forms = [`[aria-${name}="true"]`, `[aria-${name}="page"]`, `:${name}-visible`, `:popover-${name}`, `:${name}`, `[${name}]`, `[data-state="${name}"]`];
     const hit = forms.find((form) => css.includes(form));
     return hit ? hit.replace(/^\[(.*)\]$/, '$1') : `data-state="${name}"`;
   };

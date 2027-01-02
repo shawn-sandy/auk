@@ -221,7 +221,7 @@ Reads roles: `var(--auk-role-divider)`, `var(--auk-role-focus)`.
 | part | gap | `data-part="gap"` | `Gap` |
 | part | next | `data-part="next"` | `Next` |
 | state | default | no attribute | `State=Default` |
-| state | current | `data-state="current"` | `State=Current` |
+| state | current | `aria-current="page"` | `State=Current` |
 | state | focus | `:focus-visible` | `State=Focus` |
 
 Reads roles: `var(--auk-role-primary)`, `var(--auk-role-text)`, `var(--auk-role-focus)`, `var(--auk-role-radius)`.

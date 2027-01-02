@@ -24,6 +24,14 @@ test('the dialog is open and the popover is shown', async ({ page }) => {
   await expect(page.locator('.auk-popover').first()).toBeVisible();
 });
 
+test('a theme toggle on the sheet changes its own specimen, not the sheet', async ({ page }) => {
+  const toggle = page.locator('.auk-theme-toggle').first();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => document.documentElement.hasAttribute('data-theme'))).toBe(false);
+  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+});
+
 test('the Foundations section shows the 23 role chips', async ({ page }) => {
   await expect(page.locator('[data-role-chip]')).toHaveCount(23);
 });

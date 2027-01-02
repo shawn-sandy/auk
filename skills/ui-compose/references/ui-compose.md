@@ -15,8 +15,8 @@ emits no `--auk-*` binding - that is `ui-theme`.
 
 ## Scope
 
-The mapping table below covers the 42 Props entries across the 9 shipped contract
-tables: 11 choices, 4 fixed values, 9 booleans, 10 strings and 8 id references. Every
+The mapping table below covers the 45 Props entries across the 10 shipped contract
+tables: 12 choices, 4 fixed values, 10 booleans, 11 strings and 8 id references. Every
 entry matches exactly one of the five Props rules, decided by the entry's type,
 name and default and nothing else, so two authors map the same entry the same way.
 
@@ -77,7 +77,7 @@ the surface.
 | `Props`, an id reference - typed `id reference`, or written `attribute="<id>"` | Generated inside the component when the referent is one of its own parts; a prop when the referent lives outside it, required when the contract marks it required and otherwise optional | `aria-labelledby` on the dialog is generated from its heading; `aria-controls` on a tab is generated from its panel; `data-dialog-open="<id>"` on an opener is a required prop of the opener; `data-dialog-fallback` on the dialog is an optional `fallbackId` |
 | `Slots` | Children, or a named slot per `data-part`; the part attribute is emitted verbatim | `ui-dialog`: `header`, `body`, `footer`; `ui-button`: children are the label, and an icon child carries `data-part="icon"` |
 | `Variants` | The `variant` union - styling only, passed through to `data-variant`, never one boolean per variant. A one-member union is the boolean rule above | `ui-alert`: `info`, `success`, `warning`, `error`; `ui-box`: `invert` |
-| `Behaviour` | Call the module on mount and its teardown on unmount; re-implement only where the project's rendering owns the attribute the module writes | `initDialog(dialog)`, `initPopover(popover)`, `initTabs(root)`; `ui-alert`, `ui-box`, `ui-breadcrumbs`, `ui-button`, `ui-disclosure` and `ui-pagination` are `none` |
+| `Behaviour` | Call the module on mount and its teardown on unmount; re-implement only where the project's rendering owns the attribute the module writes | `initDialog(dialog)`, `initPopover(popover)`, `initTabs(root)`, `initThemeToggle(button)`; `ui-alert`, `ui-box`, `ui-breadcrumbs`, `ui-button`, `ui-disclosure` and `ui-pagination` are `none` |
 | Qualifier line `states` | The story list: one story per variant and one per prop-driven state | `ui-button`: `hover`, `focus`, `disabled` under three variants; `ui-popover`: `open`, `focus` |
 
 Three refinements apply across the Props rules, and each is decided by the contract:

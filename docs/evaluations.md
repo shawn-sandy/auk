@@ -30,6 +30,8 @@ Written and waiting for a decision on a sweep. No result is recorded for these.
 | --- | --- |
 | `ui-breadcrumbs` | three, in `evals/ui-breadcrumbs.json` |
 | `ui-pagination` | three, in `evals/ui-pagination.json` |
+| `ui-theme-toggle` | three, in `evals/ui-theme-toggle.json` |
+| `ui-theme` | one more, `ui-theme-dark-button-adjacent`: a dark mode button must not fire it |
 
 ## What each run measures
 

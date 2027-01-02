@@ -16,6 +16,8 @@ minor release may still change the public surface.
   a named landmark, with separators that are never read aloud and no script.
 - `ui-pagination`, a component skill for page numbers with previous and next, as plain
   links with no script.
+- `ui-theme-toggle`, a component skill for a light and dark button that follows the
+  device until pressed, then remembers the choice.
 
 ### Changed
 

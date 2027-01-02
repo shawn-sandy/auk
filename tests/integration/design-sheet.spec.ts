@@ -37,7 +37,7 @@ describe('docs/designs/components/index.html is the generator output', () => {
 
   it('renders every component root class', () => {
     const html = existsSync(SHEET) ? readFileSync(SHEET, 'utf8') : '';
-    expect(components.length).toBe(9);
+    expect(components.length).toBe(10);
     for (const c of components) expect(html, `${c} missing`).toContain(`class="auk-${c.replace(/^ui-/, '')}`);
   });
 

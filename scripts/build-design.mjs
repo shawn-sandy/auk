@@ -73,6 +73,8 @@ function component(name, properties, roles) {
   let html = fenced(md, 'html').trim();
   if (slug === 'dialog') html = html.replace('<dialog class=', '<dialog open class=');
   if (slug === 'alert') html = fillAlerts(html);
+  // Shown without its module, which the canvas projection never runs.
+  if (slug === 'theme-toggle') html = html.replace(/ hidden>/g, '>');
   const own = properties.filter((p) => p.component === name);
   const roleOf = new Map(roles.flatMap((r) => r.properties.map((p) => [p, r.name])));
   const init = fenced(md, 'js').match(/export function (init\w+)/)?.[1];
@@ -163,7 +165,9 @@ export function render({ roles = '' } = {}) {
     '// Wiring: every root is initialised, the dialog is already open, and the first popover',
     '// is shown with its trigger as the source, so the reference css anchors it under the',
     '// trigger the way a click would. A browser without the source option still shows it.',
-    ...m.parts.filter((c) => c.init).map((c) => `document.querySelectorAll('.auk-${c.slug}').forEach((el) => ${c.init}(el));`),
+    // A theme toggle sets data-theme on the whole document by default. Here it is a
+    // specimen, so each one is given its own section and saves nothing.
+    ...m.parts.filter((c) => c.init).map((c) => `document.querySelectorAll('.auk-${c.slug}').forEach((el) => ${c.init}(el${c.slug === 'theme-toggle' ? ", { target: el.closest('.specimen'), storageKey: null }" : ''}));`),
     "document.getElementById('filters-popover').showPopover({ source: document.getElementById('filters-trigger') });",
   ].join('\n');
   return [

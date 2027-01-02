@@ -4,15 +4,18 @@ created: 2027-01-01
 updated: 2027-01-02
 repo: shawn-sandy/auk
 due: 2027-02-15
+issue: https://github.com/shawn-sandy/auk/issues/93
 priority: Medium
 difficulty: Medium
 artifact: bd780a6b-7569-4c42-8cae-557dcf0aabdb
-published: 5072443dbb27
+published: 19cebd921d88
 ---
 
 # Implementation brief: Table with row actions
 
 **View:** [published page](https://claude.ai/artifact/QPzaz2VGMTKcy7zZUD2Cv6)
+
+**Issue:** [#93](https://github.com/shawn-sandy/auk/issues/93)
 
 **Goal:** Give agents an accessible table whose rows can be acted on, built from Auk's small components, so projects stop writing one by hand.
 

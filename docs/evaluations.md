@@ -29,6 +29,7 @@ Written and waiting for a decision on a sweep. No result is recorded for these.
 | Skill | Scenarios |
 | --- | --- |
 | `ui-breadcrumbs` | three, in `evals/ui-breadcrumbs.json` |
+| `ui-pagination` | three, in `evals/ui-pagination.json` |
 
 ## What each run measures
 

@@ -20,6 +20,7 @@ const SKILLS = [
   'ui-compose',
   'ui-dialog',
   'ui-disclosure',
+  'ui-pagination',
   'ui-popover',
   'ui-tabs',
   'ui-theme',

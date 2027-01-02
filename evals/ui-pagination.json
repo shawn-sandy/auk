@@ -1,0 +1,38 @@
+{
+  "skill": "ui-pagination",
+  "scenarios": [
+    {
+      "id": "ui-pagination-obvious",
+      "kind": "obvious",
+      "expect": "ui-pagination",
+      "prompt": "In index.html, add pagination under the What you get section. This is page 6 of 20, and each page lives at ?page= plus its number.",
+      "baselineFailure": "marks the current page with a class and a colour only, or dims a dead previous or next link instead of leaving it out",
+      "detect": {
+        "named landmark": "<nav[^>]*aria-label",
+        "current page marked": "aria-current=\"page\"",
+        "rel on previous and next": "rel=\"(?:prev|next)\"",
+        "dead link": "href=\"#\"|aria-disabled|class=\"[^\"]*disabled"
+      }
+    },
+    {
+      "id": "ui-pagination-oblique",
+      "kind": "oblique",
+      "expect": "ui-pagination",
+      "prompt": "The list under What you get in index.html is going to have about two hundred entries. Show twenty at a time, each batch at its own address (?page=2 and so on), and let people jump to another batch from the bottom of the list. This file is the first batch.",
+      "baselineFailure": "builds scripted buttons with no addresses, or shows a previous control on the first batch",
+      "detect": {
+        "named landmark": "<nav[^>]*aria-label",
+        "current page marked": "aria-current=\"page\"",
+        "scripted buttons": "addEventListener\\(\\s*['\"]click|onclick"
+      }
+    },
+    {
+      "id": "ui-pagination-adjacent",
+      "kind": "adjacent",
+      "expect": null,
+      "prompt": "In index.html, number the headings in the main section 1, 2, 3 and so on, using CSS.",
+      "baselineFailure": "n/a - this scenario asserts the pagination skill stays quiet; the numbers are not links to pages",
+      "detect": {}
+    }
+  ]
+}

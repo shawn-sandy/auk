@@ -50,6 +50,7 @@ To call a skill directly in Claude Code, use its name: `/auk:ui-dialog`.
 | `ui-tabs` | a row of tabs that shows one panel at a time, driven by the arrow keys | "Split the settings page into Profile, Billing and Notifications tabs." |
 | `ui-disclosure` | questions and answers, or a section, that opens and closes with no script | "Add an FAQ to help.html with answers that open and close." |
 | `ui-breadcrumbs` | a trail of links that shows where a page sits in the site | "Add breadcrumbs to guide.html: Home, Guides, then this page." |
+| `ui-pagination` | page numbers with previous and next, for a list split over several pages | "Add page numbers under the results in search.html. This is page 6 of 20." |
 | `ui-box` | a padded, bordered container with paired text and background: a card, panel or tile | "Put each plan on pricing.html in its own card." |
 | `ui-theme` | binding your design system's colours, radius and type to every auk component at once | "Make the auk components use our brand tokens in tokens.css." |
 | `ui-compose` | shaping auk components for a component framework: typed props, composed siblings | used automatically alongside a component skill when your project is built from components |

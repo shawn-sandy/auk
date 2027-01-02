@@ -17,6 +17,7 @@ const COMPONENTS: [skill: string, property: 'background-color' | 'border-bottom-
   ['ui-button', 'background-color'],
   ['ui-dialog', 'background-color'],
   ['ui-disclosure', 'border-bottom-color'],
+  ['ui-pagination', 'color'],
   ['ui-popover', 'background-color'],
   ['ui-tabs', 'color'],
 ];

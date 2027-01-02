@@ -275,6 +275,10 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
   .auk-dialog [data-part="close"]:focus-visible,
   .auk-dialog [data-part="footer"] .auk-button:focus-visible {
     outline: var(--auk-dialog-focus-width, 4px) solid var(--auk-dialog-focus-color, #111827);
+  }
+
+  /* An auk button keeps its own offset, which its second ring is sized from. */
+  .auk-dialog [data-part="close"]:not(.auk-button):focus-visible {
     outline-offset: var(--auk-dialog-focus-offset, 2px);
   }
 }
@@ -440,6 +444,11 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
   .auk-popover [data-part="close"]:focus-visible,
   .auk-popover [data-part="body"] :focus-visible {
     outline: var(--auk-popover-focus-width, 4px) solid var(--auk-popover-focus-color, #111827);
+  }
+
+  /* An auk button keeps its own offset, which its second ring is sized from. */
+  .auk-popover [data-part="close"]:not(.auk-button):focus-visible,
+  .auk-popover [data-part="body"] :not(.auk-button):focus-visible {
     outline-offset: var(--auk-popover-focus-offset, 2px);
   }
 }

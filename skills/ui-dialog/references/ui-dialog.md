@@ -147,6 +147,10 @@ script involved.
   .auk-dialog [data-part="close"]:focus-visible,
   .auk-dialog [data-part="footer"] .auk-button:focus-visible {
     outline: var(--auk-dialog-focus-width, 4px) solid var(--auk-dialog-focus-color, #111827);
+  }
+
+  /* An auk button keeps its own offset, which its second ring is sized from. */
+  .auk-dialog [data-part="close"]:not(.auk-button):focus-visible {
     outline-offset: var(--auk-dialog-focus-offset, 2px);
   }
 }

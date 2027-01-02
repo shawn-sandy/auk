@@ -29,6 +29,8 @@ minor release may still change the public surface.
   - Every ring is 4px wide instead of 3px (`--auk-<component>-focus-width`).
   - `--auk-disclosure-focus-color` and `--auk-tabs-focus-color` are `currentColor`
     instead of `#111827`, so the ring follows the text.
+  - `--auk-dialog-focus-offset` and `--auk-popover-focus-offset` no longer move the ring
+    of an auk button, which keeps its own offset.
   - `--auk-pagination-focus-offset` is `-2px` instead of `2px`, so the wider ring stays
     off the next page number.
   - `--auk-button-focus-offset` is `0px` instead of `2px`, which leaves room for a

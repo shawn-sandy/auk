@@ -145,3 +145,18 @@ test('1.4.11 Non-text Contrast: a dark theme that binds no focus colour still sh
     expect(ratio, `${side}: best contrast ${ratio}:1`).toBeGreaterThanOrEqual(3);
   }
 });
+
+for (const [skill, opener, id] of [['ui-dialog', 'open-top', 'keep'], ['ui-popover', 'filters-trigger', 'filters-apply']]) {
+  test(`1.4.11 Non-text Contrast: a button in a dark ${skill} keeps its two rings together, 4 pixels each`, async ({ page }) => {
+    await page.goto(demoUrl(skill));
+    await page.addStyleTag({ content: `:root { --${skill.replace('ui-', 'auk-')}-bg: #121212; }` });
+    expect(await tabTo(page, opener)).toBeGreaterThan(0);
+    await page.keyboard.press('Enter');
+    await expect(page.locator(`#${id}`)).toBeFocused();
+    await expect(page.locator(`#${id}`)).toHaveCSS('outline-offset', '0px');
+    await expect(page.locator(`#${id}`)).toHaveCSS('box-shadow', 'rgb(255, 255, 255) 0px 0px 0px 8px');
+    for (const [side, { pixels }] of Object.entries(await measureRing(page))) {
+      expect(pixels, `${side}: ${pixels}px at 3:1`).toBeGreaterThanOrEqual(4);
+    }
+  });
+}

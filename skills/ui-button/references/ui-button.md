@@ -96,8 +96,10 @@ on an ancestor for one region, or on the element itself for one instance.
   }
 
   .auk-button:focus-visible {
-    outline: var(--auk-button-focus-width, 3px) solid var(--auk-button-focus-color, #111827);
-    outline-offset: var(--auk-button-focus-offset, 2px);
+    outline: var(--auk-button-focus-width, 4px) solid var(--auk-button-focus-color, #111827);
+    outline-offset: var(--auk-button-focus-offset, 0px);
+    box-shadow: 0 0 0 calc(var(--auk-button-focus-offset, 0px) + 2 * var(--auk-button-focus-width, 4px))
+      var(--auk-button-focus-shadow-color, #ffffff);
   }
 
   .auk-button[aria-disabled="true"] {
@@ -159,10 +161,17 @@ content, and its own pressed/focus state. Nothing is added except:
 
 **Focus**
 
-`:focus-visible` draws a 3px solid ring in a dark neutral with a 2px offset. It is a
-fixed colour rather than `currentColor` so the ring stays visible against the page
-behind a filled button, and the offset keeps it clear of the button's own border. The
-ring is drawn for the unavailable state too, since that state is still focusable.
+`:focus-visible` draws two rings, each 4px wide: a dark one against the button and a
+white one around it. The button cannot know what page it sits on, so one of the two
+always stands out: the dark ring on a light page, the white one on a dark page.
+`currentColor` would not do, because a filled button's white text says nothing about
+the page behind it. The rings are drawn for the unavailable state too, since that state
+is still focusable.
+
+The white ring is a shadow sized from the dark ring's width and offset, so it follows
+when either changes. Its colour is `--auk-button-focus-shadow-color`; `transparent`
+leaves the single dark ring. In forced colours the browser drops the shadow and paints
+the outline in a system colour.
 
 **WCAG 2.2 AA criteria claimed**
 
@@ -172,7 +181,8 @@ ring is drawn for the unavailable state too, since that state is still focusable
 - **2.1.1 Keyboard** — every variant and state is reachable and operable by keyboard.
   The unavailable state is deliberately reachable and deliberately inert.
 - **2.4.7 Focus Visible** — a non-zero `:focus-visible` outline, asserted from
-  computed styles rather than from the stylesheet text.
+  computed styles rather than from the stylesheet text. Its contrast is measured on a
+  light page, on a dark page and in forced colours in `tests/e2e/focus-rings.spec.ts`.
 - **2.5.8 Target Size (Minimum)** — the default size measures at least 44 by 44 CSS
   pixels, well above the 24 by 24 the criterion requires, and keeps that floor when
   the root font size is below 16px. Measured from the bounding box in the browser

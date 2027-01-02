@@ -17,7 +17,7 @@ h2.section { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.0
   .auk-button[data-variant="secondary"] { color: #1f2937; background: #ffffff; border-color: #6b7280; }
   .auk-button[data-variant="destructive"] { background: #b91c1c; }
   .auk-button[data-icon-only] { padding-inline: 0.625rem; min-width: max(44px, 2.75rem); }
-  .auk-button:focus-visible { outline: 3px solid #111827; outline-offset: 2px; }
+  .auk-button:focus-visible { outline: 4px solid #111827; outline-offset: 0; box-shadow: 0 0 0 8px #ffffff; }
 }
 
 /* Generated from ui-dialog.md by scripts/build-demos.mjs. Edit the reference, not this. */
@@ -88,7 +88,7 @@ h2.section { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.0
 
   .auk-dialog [data-part="close"]:focus-visible,
   .auk-dialog [data-part="footer"] .auk-button:focus-visible {
-    outline: var(--auk-dialog-focus-width, 3px) solid var(--auk-dialog-focus-color, #111827);
+    outline: var(--auk-dialog-focus-width, 4px) solid var(--auk-dialog-focus-color, #111827);
     outline-offset: var(--auk-dialog-focus-offset, 2px);
   }
 }

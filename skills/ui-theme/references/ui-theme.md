@@ -17,14 +17,14 @@ falls all the way back to the literal by design.
 
 ## Scope
 
-The mapping covers the 77 brand-bearing properties: 65 colours, 7 corner radii and 5
+The mapping covers the 78 brand-bearing properties: 66 colours, 7 corner radii and 5
 font families. The other 92 properties - every width, size, gap, padding, offset,
 duration, weight, line height, font size, brightness and placement - keep their
 shipped literals. They are what `tests/e2e/` measures: minimum target sizes, focus
 offsets and reduced-motion timing. A theme that moved them would move the
 measurements too, so the emitted block never names one.
 
-The 77 properties are grouped into the 23 roles of the mapping table below, and the
+The 78 properties are grouped into the 23 roles of the mapping table below, and the
 skill binds roles, never properties. `auk-roles.css` is generated from the same
 table and the component references by the repository's `scripts/build-tokens.mjs`,
 beside `auk.tokens.json`, a Design Tokens Community Group (DTCG) file in which each
@@ -119,19 +119,19 @@ Source 3, the stylesheet sources:
 
 ## Mapping table
 
-Twenty-three roles onto 77 properties. The fallback column is the literal each
+Twenty-three roles onto 78 properties. The fallback column is the literal each
 component reference ships, so a role the project never binds looks exactly as it did
 before the theme.
 
 | Role | Meaning | Properties | Shipped fallback |
 | --- | --- | --- | --- |
 | primary | Brand action colour | `--auk-button-bg`, `--auk-button-border-color`, `--auk-tabs-selected-tab-color`, `--auk-tabs-selected-tab-border-block-end-color`, `--auk-pagination-current-border-color` | `#1a56db`; button border `transparent`; pagination `currentColor` |
-| on-primary | Text on primary | `--auk-button-color`, `--auk-button-destructive-color` | `#ffffff` |
+| on-primary | Text on primary, and the button's second focus ring | `--auk-button-color`, `--auk-button-destructive-color`, `--auk-button-focus-shadow-color` | `#ffffff` |
 | text | Body text | `--auk-box-color`, `--auk-breadcrumbs-color`, `--auk-breadcrumbs-link-color`, `--auk-button-secondary-color`, `--auk-dialog-color`, `--auk-dialog-body-color`, `--auk-pagination-color`, `--auk-pagination-link-color`, `--auk-popover-color`, `--auk-popover-body-color`, `--auk-tabs-color`, `--auk-tabs-tab-color`, `--auk-theme-toggle-color` | `#111827` (dialog, popover, tabs); `#1f2937` (box, secondary button); `#374151` (dialog and popover body, unselected tab); `inherit` (breadcrumbs, pagination, theme toggle) |
 | surface | Card and page background | `--auk-box-bg`, `--auk-button-secondary-bg`, `--auk-dialog-bg`, `--auk-popover-bg`, `--auk-tabs-tab-bg`, `--auk-theme-toggle-bg` | `#ffffff`; tab and theme toggle `transparent` |
 | border | Default border | `--auk-box-border-color`, `--auk-breadcrumbs-separator-color`, `--auk-button-secondary-border-color`, `--auk-dialog-border-color`, `--auk-popover-border-color`, `--auk-tabs-border-color`, `--auk-theme-toggle-border-color` | `#d1d5db` (dialog, popover, tabs); `#6b7280` (secondary button, breadcrumbs separator); `transparent` (box); `currentColor` (theme toggle) |
 | divider | Hairline inside a surface | `--auk-dialog-divider-color`, `--auk-disclosure-divider-color`, `--auk-popover-divider-color` | `#e5e7eb` |
-| focus | Focus ring | `--auk-button-focus-color`, `--auk-breadcrumbs-focus-color`, `--auk-dialog-focus-color`, `--auk-disclosure-focus-color`, `--auk-pagination-focus-color`, `--auk-popover-focus-color`, `--auk-tabs-focus-color`, `--auk-theme-toggle-focus-color` | `#111827`; breadcrumbs, pagination and theme toggle `currentColor` |
+| focus | Focus ring | `--auk-button-focus-color`, `--auk-breadcrumbs-focus-color`, `--auk-dialog-focus-color`, `--auk-disclosure-focus-color`, `--auk-pagination-focus-color`, `--auk-popover-focus-color`, `--auk-tabs-focus-color`, `--auk-theme-toggle-focus-color` | `#111827` (button, dialog, popover); `currentColor` (the rest) |
 | info | Default alert text and border | `--auk-alert-color`, `--auk-alert-border-color` | `#1e3a8a` |
 | info-surface | Default alert background | `--auk-alert-bg` | `#dbeafe` |
 | danger | Error text and border, destructive action | `--auk-alert-error-color`, `--auk-alert-error-border-color`, `--auk-button-destructive-bg` | `#b91c1c` |

@@ -20,7 +20,7 @@ h2 { font-size: 1rem; margin-block-start: 2rem; }
 .preview { padding: 1rem; border: 1px solid var(--line); color: var(--ink); background: var(--page); }
 @layer auk {
   .auk-button { display: inline-flex; align-items: center; justify-content: center; min-height: max(44px, 2.75rem); min-width: max(44px, 2.75rem); padding: 0.625rem; border: 1px solid var(--line); border-radius: 0.375rem; color: var(--ink); background: var(--page); cursor: pointer; }
-  .auk-button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .auk-button:focus-visible { outline: 4px solid #111827; outline-offset: 0; box-shadow: 0 0 0 8px #ffffff; }
 }
 
 /* Generated from ui-theme-toggle.md by scripts/build-demos.mjs. Edit the reference, not this. */
@@ -46,7 +46,7 @@ h2 { font-size: 1rem; margin-block-start: 2rem; }
   }
 
   .auk-theme-toggle:not(.auk-button):focus-visible {
-    outline: var(--auk-theme-toggle-focus-width, 3px) solid var(--auk-theme-toggle-focus-color, currentColor);
+    outline: var(--auk-theme-toggle-focus-width, 4px) solid var(--auk-theme-toggle-focus-color, currentColor);
     outline-offset: var(--auk-theme-toggle-focus-offset, 2px);
   }
 

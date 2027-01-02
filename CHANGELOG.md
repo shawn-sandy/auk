@@ -24,6 +24,18 @@ minor release may still change the public surface.
 
 ### Changed
 
+- Focus rings are easier to see, above all on dark pages, where the button, disclosure
+  and tabs rings all but vanished. These shipped defaults changed:
+  - Every ring is 4px wide instead of 3px (`--auk-<component>-focus-width`).
+  - `--auk-disclosure-focus-color` and `--auk-tabs-focus-color` are `currentColor`
+    instead of `#111827`, so the ring follows the text.
+  - `--auk-pagination-focus-offset` is `-2px` instead of `2px`, so the wider ring stays
+    off the next page number.
+  - `--auk-button-focus-offset` is `0px` instead of `2px`, which leaves room for a
+    second ring without reaching a neighbouring button.
+- The button has a second, white focus ring around its dark one, so one of the two
+  stands out on any page. Its colour is the new property
+  `--auk-button-focus-shadow-color`, bound to `--auk-role-on-primary`.
 - Components build with the auk components the project already has. A skill that
   contains another auk component names it and reuses it; without it, the build writes
   plain HTML and says so, and it flags any existing component it left out. This

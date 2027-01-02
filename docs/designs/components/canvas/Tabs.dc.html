@@ -61,7 +61,7 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
   }
 
   .auk-tab:focus-visible {
-    outline: var(--auk-tabs-focus-width, 3px) solid var(--auk-tabs-focus-color, #111827);
+    outline: var(--auk-tabs-focus-width, 4px) solid var(--auk-tabs-focus-color, currentColor);
     outline-offset: var(--auk-tabs-focus-offset, -3px);
   }
 
@@ -72,7 +72,7 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
   }
 
   .auk-tabpanel:focus-visible {
-    outline: var(--auk-tabs-focus-width, 3px) solid var(--auk-tabs-focus-color, #111827);
+    outline: var(--auk-tabs-focus-width, 4px) solid var(--auk-tabs-focus-color, currentColor);
     outline-offset: var(--auk-tabs-focus-offset, -3px);
   }
 
@@ -90,6 +90,7 @@ th, td { text-align: left; padding: 0.375rem 0.5rem; border-block-end: 1px solid
     --auk-pagination-current-border-color: var(--auk-role-primary);
     --auk-button-color: var(--auk-role-on-primary);
     --auk-button-destructive-color: var(--auk-role-on-primary);
+    --auk-button-focus-shadow-color: var(--auk-role-on-primary);
     --auk-box-color: var(--auk-role-text);
     --auk-breadcrumbs-color: var(--auk-role-text);
     --auk-breadcrumbs-link-color: var(--auk-role-text);

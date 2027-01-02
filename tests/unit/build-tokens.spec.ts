@@ -64,6 +64,8 @@ describe('tokenFor types a shipped fallback', () => {
     ['--auk-dialog-font-family', 'inherit', 'fontFamily'],
     ['--auk-popover-font-family', 'inherit', 'fontFamily'],
     ['--auk-tabs-font-family', 'inherit', 'fontFamily'],
+    ['--auk-disclosure-focus-color', 'currentColor', 'color'],
+    ['--auk-tabs-focus-color', 'currentColor', 'color'],
     ['--auk-breadcrumbs-color', 'inherit', 'color'],
     ['--auk-breadcrumbs-link-color', 'inherit', 'color'],
     ['--auk-breadcrumbs-focus-color', 'currentColor', 'color'],

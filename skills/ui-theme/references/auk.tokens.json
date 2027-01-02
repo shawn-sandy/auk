@@ -36,7 +36,7 @@
           "alpha": 1,
           "hex": "#ffffff"
         },
-        "$description": "Text on primary",
+        "$description": "Text on primary, and the button's second focus ring",
         "$extensions": {
           "com.github.shawn-sandy.agent-ui-skills": {
             "css": "--auk-role-on-primary",
@@ -1049,7 +1049,7 @@
       "focus-width": {
         "$type": "dimension",
         "$value": {
-          "value": 3,
+          "value": 4,
           "unit": "px"
         },
         "$extensions": {
@@ -1057,7 +1057,7 @@
             "css": "--auk-breadcrumbs-focus-width",
             "component": "breadcrumbs",
             "kind": "measured",
-            "fallback": "3px",
+            "fallback": "4px",
             "floor": {
               "criterion": "2.4.7",
               "bound": "above 0",
@@ -1398,7 +1398,7 @@
       "focus-width": {
         "$type": "dimension",
         "$value": {
-          "value": 3,
+          "value": 4,
           "unit": "px"
         },
         "$extensions": {
@@ -1406,7 +1406,7 @@
             "css": "--auk-button-focus-width",
             "component": "button",
             "kind": "measured",
-            "fallback": "3px",
+            "fallback": "4px",
             "floor": {
               "criterion": "2.4.7",
               "bound": "above 0",
@@ -1431,7 +1431,7 @@
       "focus-offset": {
         "$type": "dimension",
         "$value": {
-          "value": 2,
+          "value": 0,
           "unit": "px"
         },
         "$extensions": {
@@ -1439,8 +1439,21 @@
             "css": "--auk-button-focus-offset",
             "component": "button",
             "kind": "measured",
-            "fallback": "2px",
+            "fallback": "0px",
             "floor": "none"
+          }
+        }
+      },
+      "focus-shadow-color": {
+        "$type": "color",
+        "$value": "{auk.role.on-primary}",
+        "$extensions": {
+          "com.github.shawn-sandy.agent-ui-skills": {
+            "css": "--auk-button-focus-shadow-color",
+            "component": "button",
+            "kind": "brand",
+            "fallback": "#ffffff",
+            "role": "on-primary"
           }
         }
       },
@@ -1762,7 +1775,7 @@
       "focus-width": {
         "$type": "dimension",
         "$value": {
-          "value": 3,
+          "value": 4,
           "unit": "px"
         },
         "$extensions": {
@@ -1770,7 +1783,7 @@
             "css": "--auk-dialog-focus-width",
             "component": "dialog",
             "kind": "measured",
-            "fallback": "3px",
+            "fallback": "4px",
             "floor": {
               "criterion": "2.4.7",
               "bound": "above 0",
@@ -1871,7 +1884,7 @@
       "focus-width": {
         "$type": "dimension",
         "$value": {
-          "value": 3,
+          "value": 4,
           "unit": "px"
         },
         "$extensions": {
@@ -1879,7 +1892,7 @@
             "css": "--auk-disclosure-focus-width",
             "component": "disclosure",
             "kind": "measured",
-            "fallback": "3px",
+            "fallback": "4px",
             "floor": {
               "criterion": "2.4.7",
               "bound": "above 0",
@@ -1896,7 +1909,8 @@
             "css": "--auk-disclosure-focus-color",
             "component": "disclosure",
             "kind": "brand",
-            "fallback": "#111827",
+            "fallback": "currentColor",
+            "raw": true,
             "role": "focus"
           }
         }
@@ -2056,7 +2070,7 @@
       "focus-width": {
         "$type": "dimension",
         "$value": {
-          "value": 3,
+          "value": 4,
           "unit": "px"
         },
         "$extensions": {
@@ -2064,7 +2078,7 @@
             "css": "--auk-pagination-focus-width",
             "component": "pagination",
             "kind": "measured",
-            "fallback": "3px",
+            "fallback": "4px",
             "floor": {
               "criterion": "2.4.7",
               "bound": "above 0",
@@ -2090,7 +2104,7 @@
       "focus-offset": {
         "$type": "dimension",
         "$value": {
-          "value": 2,
+          "value": -2,
           "unit": "px"
         },
         "$extensions": {
@@ -2098,7 +2112,7 @@
             "css": "--auk-pagination-focus-offset",
             "component": "pagination",
             "kind": "measured",
-            "fallback": "2px",
+            "fallback": "-2px",
             "floor": "none"
           }
         }
@@ -2437,7 +2451,7 @@
       "focus-width": {
         "$type": "dimension",
         "$value": {
-          "value": 3,
+          "value": 4,
           "unit": "px"
         },
         "$extensions": {
@@ -2445,7 +2459,7 @@
             "css": "--auk-popover-focus-width",
             "component": "popover",
             "kind": "measured",
-            "fallback": "3px",
+            "fallback": "4px",
             "floor": {
               "criterion": "2.4.7",
               "bound": "above 0",
@@ -2705,7 +2719,7 @@
       "focus-width": {
         "$type": "dimension",
         "$value": {
-          "value": 3,
+          "value": 4,
           "unit": "px"
         },
         "$extensions": {
@@ -2713,7 +2727,7 @@
             "css": "--auk-tabs-focus-width",
             "component": "tabs",
             "kind": "measured",
-            "fallback": "3px",
+            "fallback": "4px",
             "floor": {
               "criterion": "2.4.7",
               "bound": "above 0",
@@ -2730,7 +2744,8 @@
             "css": "--auk-tabs-focus-color",
             "component": "tabs",
             "kind": "brand",
-            "fallback": "#111827",
+            "fallback": "currentColor",
+            "raw": true,
             "role": "focus"
           }
         }
@@ -2921,7 +2936,7 @@
       "focus-width": {
         "$type": "dimension",
         "$value": {
-          "value": 3,
+          "value": 4,
           "unit": "px"
         },
         "$extensions": {
@@ -2929,7 +2944,7 @@
             "css": "--auk-theme-toggle-focus-width",
             "component": "theme-toggle",
             "kind": "measured",
-            "fallback": "3px",
+            "fallback": "4px",
             "floor": {
               "criterion": "2.4.7",
               "bound": "above 0",

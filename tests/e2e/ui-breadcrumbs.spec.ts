@@ -51,7 +51,7 @@ test('1.4.10 Reflow: no sideways scroll at 320 pixels, even with a name that has
 test('2.4.7 Focus Visible: a focused link draws the component ring', async ({ page }) => {
   expect(await tabTo(page, 'short-home')).toBeGreaterThan(0);
   await expect(page.locator('#short-home')).toHaveCSS('outline-style', 'solid');
-  await expect(page.locator('#short-home')).toHaveCSS('outline-width', '3px');
+  await expect(page.locator('#short-home')).toHaveCSS('outline-width', '4px');
 });
 
 test('4.1.2 Name, Role, Value: a named landmark with exactly one current page, the last item', async ({ page }) => {

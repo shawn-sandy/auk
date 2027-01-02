@@ -111,7 +111,7 @@ instance, on an ancestor for one region, or on the element itself for one instan
   }
 
   .auk-theme-toggle:not(.auk-button):focus-visible {
-    outline: var(--auk-theme-toggle-focus-width, 3px) solid var(--auk-theme-toggle-focus-color, currentColor);
+    outline: var(--auk-theme-toggle-focus-width, 4px) solid var(--auk-theme-toggle-focus-color, currentColor);
     outline-offset: var(--auk-theme-toggle-focus-offset, 2px);
   }
 

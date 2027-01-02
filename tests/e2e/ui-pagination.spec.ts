@@ -27,7 +27,7 @@ test('1.4.1 Use of Color: the current page differs by border, weight and underli
 test('2.4.7 Focus Visible: a focused link draws the component ring', async ({ page }) => {
   expect(await tabTo(page, 'first-two')).toBeGreaterThan(0);
   await expect(page.locator('#first-two')).toHaveCSS('outline-style', 'solid');
-  await expect(page.locator('#first-two')).toHaveCSS('outline-width', '3px');
+  await expect(page.locator('#first-two')).toHaveCSS('outline-width', '4px');
 });
 
 test('2.5.3 Label in Name: every link is named by exactly what it shows', async ({ page }) => {

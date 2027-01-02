@@ -97,7 +97,7 @@ instance, on an ancestor for one region, or on the element itself for one instan
   }
 
   .auk-breadcrumbs [data-part="link"]:focus-visible {
-    outline: var(--auk-breadcrumbs-focus-width, 3px) solid var(--auk-breadcrumbs-focus-color, currentColor);
+    outline: var(--auk-breadcrumbs-focus-width, 4px) solid var(--auk-breadcrumbs-focus-color, currentColor);
     outline-offset: var(--auk-breadcrumbs-focus-offset, 2px);
   }
 

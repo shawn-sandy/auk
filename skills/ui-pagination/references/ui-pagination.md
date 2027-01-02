@@ -115,8 +115,8 @@ instance, on an ancestor for one region, or on the element itself for one instan
   }
 
   .auk-pagination a:focus-visible {
-    outline: var(--auk-pagination-focus-width, 3px) solid var(--auk-pagination-focus-color, currentColor);
-    outline-offset: var(--auk-pagination-focus-offset, 2px);
+    outline: var(--auk-pagination-focus-width, 4px) solid var(--auk-pagination-focus-color, currentColor);
+    outline-offset: var(--auk-pagination-focus-offset, -2px);
   }
 
   .auk-pagination [data-part="gap"] {

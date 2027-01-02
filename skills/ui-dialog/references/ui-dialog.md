@@ -146,7 +146,7 @@ script involved.
 
   .auk-dialog [data-part="close"]:focus-visible,
   .auk-dialog [data-part="footer"] .auk-button:focus-visible {
-    outline: var(--auk-dialog-focus-width, 3px) solid var(--auk-dialog-focus-color, #111827);
+    outline: var(--auk-dialog-focus-width, 4px) solid var(--auk-dialog-focus-color, #111827);
     outline-offset: var(--auk-dialog-focus-offset, 2px);
   }
 }

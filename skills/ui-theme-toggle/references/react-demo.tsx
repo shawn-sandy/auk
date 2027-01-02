@@ -60,8 +60,14 @@ function useTheme(storageKey: string | null, targetRef?: React.RefObject<HTMLEle
   }, [storageKey, targetRef]);
 
   const toggle = () => {
-    const theme: Theme = dark ? 'light' : 'dark';
-    (targetRef?.current ?? document.documentElement).setAttribute('data-theme', theme);
+    // Read now rather than from the last render, which a fast second press can outrun.
+    const target = targetRef?.current ?? document.documentElement;
+    const current = target.getAttribute('data-theme');
+    const isDark = valid(current)
+      ? current === 'dark'
+      : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const theme: Theme = isDark ? 'light' : 'dark';
+    target.setAttribute('data-theme', theme);
     if (storageKey === null) return;
     try {
       window.localStorage.setItem(storageKey, theme);

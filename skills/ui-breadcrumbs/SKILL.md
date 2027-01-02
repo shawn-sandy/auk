@@ -51,4 +51,5 @@ request maps cleanly onto the contract, proceed and state any assumptions.
   markup, where a screen reader reads it out.
 - The links stay underlined, or differ from the current page by something other than
   color.
-- No script. Every step is a real link with an `href`.
+- No script. Every step above the current page is a real link with an `href`. The
+  current page is text, not a link.

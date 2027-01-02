@@ -67,7 +67,7 @@ describe('render() opens every component section with its anatomy', () => {
 
   it('carries one Anatomy table per component, before the property table', () => {
     const sections = out.split(/^## /m).slice(1);
-    expect(sections.length).toBe(7);
+    expect(sections.length).toBe(8);
     for (const section of sections) {
       expect(section.indexOf('| Kind | Name | In code | Figma name |'), section.split('\n')[0]).toBeGreaterThan(0);
       expect(section.indexOf('| Kind | Name |')).toBeLessThan(section.indexOf('| Property | Fallback | Kind |'));

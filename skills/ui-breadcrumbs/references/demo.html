@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breadcrumbs - auk demo</title>
+<style>
+/* Page chrome for the demo only. Not part of the component. */
+body { font-family: system-ui, sans-serif; margin: 0; padding: 1rem; color: #111827; background: #ffffff; }
+h1 { font-size: 1.25rem; }
+h2 { font-size: 1rem; margin-block-start: 2rem; }
+
+/* Generated from ui-breadcrumbs.md by scripts/build-demos.mjs. Edit the reference, not this. */
+@layer auk {
+  .auk-breadcrumbs {
+    font-size: var(--auk-breadcrumbs-font-size, 0.9375rem);
+    color: var(--auk-breadcrumbs-color, inherit);
+  }
+
+  .auk-breadcrumbs > [data-part="list"] {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .auk-breadcrumbs [data-part="item"] {
+    display: flex;
+    align-items: center;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .auk-breadcrumbs [data-part="item"] + [data-part="item"]::before {
+    content: "";
+    flex: none;
+    block-size: var(--auk-breadcrumbs-separator-block-size, 0.75rem);
+    margin-inline: var(--auk-breadcrumbs-separator-margin-inline, 0.625rem);
+    border-inline-end: var(--auk-breadcrumbs-separator-width, 2px) solid var(--auk-breadcrumbs-separator-color, #6b7280);
+    transform: rotate(15deg);
+  }
+
+  .auk-breadcrumbs [data-part="link"] {
+    padding-block: var(--auk-breadcrumbs-link-padding-block, 0.25rem);
+    color: var(--auk-breadcrumbs-link-color, inherit);
+    text-decoration-line: underline;
+  }
+
+  .auk-breadcrumbs [data-part="link"]:focus-visible {
+    outline: var(--auk-breadcrumbs-focus-width, 3px) solid var(--auk-breadcrumbs-focus-color, currentColor);
+    outline-offset: var(--auk-breadcrumbs-focus-offset, 2px);
+  }
+
+  .auk-breadcrumbs [data-part="current"] {
+    font-weight: var(--auk-breadcrumbs-current-font-weight, 600);
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Breadcrumbs</h1>
+
+<h2>A short trail</h2>
+<nav class="auk-breadcrumbs" id="short" aria-label="Breadcrumb">
+  <ol data-part="list">
+    <li data-part="item"><a data-part="link" id="short-home" href="#home">Home</a></li>
+    <li data-part="item"><a data-part="link" href="#guides">Guides</a></li>
+    <li data-part="item"><span data-part="current" aria-current="page">Planting a hedge</span></li>
+  </ol>
+</nav>
+
+<h2>A long trail</h2>
+<nav class="auk-breadcrumbs" id="long" aria-label="Breadcrumb, long example">
+  <ol data-part="list">
+    <li data-part="item"><a data-part="link" href="#home">Home</a></li>
+    <li data-part="item"><a data-part="link" href="#products">Products and services</a></li>
+    <li data-part="item"><a data-part="link" href="#garden">Garden machinery and hand tools</a></li>
+    <li data-part="item"><a data-part="link" href="#parts">Replacement parts</a></li>
+    <li data-part="item"><span data-part="current" aria-current="page">Heckenscherenmesserschutzabdeckungsbefestigungsschraube</span></li>
+  </ol>
+</nav>
+</main>
+</body>
+</html>

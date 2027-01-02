@@ -1,8 +1,8 @@
 /**
  * The type mapping behind skills/ui-theme/references/auk.tokens.json. The byte-equality
  * pin in tests/integration/tokens-file.spec.ts would happily freeze a wrong shape, so
- * each fallback category states the DTCG shape it must become here - and the fifteen
- * literals the format cannot type are listed by name, so that count cannot drift.
+ * each fallback category states the DTCG shape it must become here - and the
+ * literals the format cannot type are listed by name, so that list cannot drift.
  */
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
@@ -64,6 +64,9 @@ describe('tokenFor types a shipped fallback', () => {
     ['--auk-dialog-font-family', 'inherit', 'fontFamily'],
     ['--auk-popover-font-family', 'inherit', 'fontFamily'],
     ['--auk-tabs-font-family', 'inherit', 'fontFamily'],
+    ['--auk-breadcrumbs-color', 'inherit', 'color'],
+    ['--auk-breadcrumbs-link-color', 'inherit', 'color'],
+    ['--auk-breadcrumbs-focus-color', 'currentColor', 'color'],
     ['--auk-box-min-block-size', 'auto', 'dimension'],
     ['--auk-dialog-inline-size', 'min(32rem, calc(100vw - 2rem))', 'dimension'],
     ['--auk-popover-inline-size', 'min(22rem, calc(100vw - 2rem))', 'dimension'],
@@ -80,7 +83,7 @@ describe('tokenFor types a shipped fallback', () => {
     expect(tokenFor(property, fallback)).toEqual({ $type: type, $value: fallback, raw: true });
   });
 
-  it('exactly those fifteen properties are raw across the shipped references', () => {
+  it('exactly those properties are raw across the shipped references', () => {
     const raw = readProperties(resolve(ROOT, 'skills'))
       .filter((p) => tokenFor(p.property, p.fallback).raw)
       .map((p) => p.property)

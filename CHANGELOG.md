@@ -12,6 +12,8 @@ minor release may still change the public surface.
 
 - `ui-disclosure`, a component skill for questions and answers that open and close, on
   native `<details>` and `<summary>` with no script.
+- `ui-breadcrumbs`, a component skill for a trail of links down to the current page, in
+  a named landmark, with separators that are never read aloud and no script.
 
 ### Changed
 

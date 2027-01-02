@@ -1,7 +1,7 @@
 # Custom properties
 
-Every `--auk-*` property the component references read - 132 across
-7 components - with the literal fallback the browser uses when nobody sets it.
+Every `--auk-*` property the component references read - 144 across
+8 components - with the literal fallback the browser uses when nobody sets it.
 Kind is `brand` for a colour, corner radius or type family, which `ui-theme` maps through
 the auk role layer, and `measured` for a size, spacing, duration or placement that
 `tests/e2e/` measures and a theme leaves alone. Where to set one is in
@@ -76,6 +76,35 @@ Reads roles: `var(--auk-role-text)`, `var(--auk-role-surface)`, `var(--auk-role-
 | `--auk-box-invert-color` | `#f9fafb` | brand |
 | `--auk-box-invert-bg` | `#1f2937` | brand |
 | `--auk-box-invert-border-color` | `transparent` | brand |
+
+## ui-breadcrumbs
+
+| Kind | Name | In code | Figma name |
+| --- | --- | --- | --- |
+| part | list | `data-part="list"` | `List` |
+| part | item | `data-part="item"` | `Item` |
+| part | link | `data-part="link"` | `Link` |
+| part | current | `data-part="current"` | `Current` |
+| part | separator | see Structure | `Separator` |
+| state | default | no attribute | `State=Default` |
+| state | focus | `:focus-visible` | `State=Focus` |
+
+Reads roles: `var(--auk-role-text)`, `var(--auk-role-border)`, `var(--auk-role-focus)`.
+
+| Property | Fallback | Kind |
+| --- | --- | --- |
+| `--auk-breadcrumbs-font-size` | `0.9375rem` | measured |
+| `--auk-breadcrumbs-color` | `inherit` | brand |
+| `--auk-breadcrumbs-separator-block-size` | `0.75rem` | measured |
+| `--auk-breadcrumbs-separator-margin-inline` | `0.625rem` | measured |
+| `--auk-breadcrumbs-separator-width` | `2px` | measured |
+| `--auk-breadcrumbs-separator-color` | `#6b7280` | brand |
+| `--auk-breadcrumbs-link-padding-block` | `0.25rem` | measured |
+| `--auk-breadcrumbs-link-color` | `inherit` | brand |
+| `--auk-breadcrumbs-focus-width` | `3px` | measured |
+| `--auk-breadcrumbs-focus-color` | `currentColor` | brand |
+| `--auk-breadcrumbs-focus-offset` | `2px` | measured |
+| `--auk-breadcrumbs-current-font-weight` | `600` | measured |
 
 ## ui-button
 

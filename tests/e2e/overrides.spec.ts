@@ -13,6 +13,7 @@ const OVERRIDE = 'rgb(1, 2, 3)';
 const COMPONENTS: [skill: string, property: 'background-color' | 'border-bottom-color' | 'color'][] = [
   ['ui-alert', 'background-color'],
   ['ui-box', 'background-color'],
+  ['ui-breadcrumbs', 'color'],
   ['ui-button', 'background-color'],
   ['ui-dialog', 'background-color'],
   ['ui-disclosure', 'border-bottom-color'],

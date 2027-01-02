@@ -15,6 +15,7 @@ const EVALS = resolve(ROOT, 'evals');
 const SKILLS = [
   'ui-alert',
   'ui-box',
+  'ui-breadcrumbs',
   'ui-button',
   'ui-compose',
   'ui-dialog',

@@ -1,0 +1,39 @@
+{
+  "skill": "ui-breadcrumbs",
+  "scenarios": [
+    {
+      "id": "ui-breadcrumbs-obvious",
+      "kind": "obvious",
+      "expect": "ui-breadcrumbs",
+      "prompt": "In index.html, add breadcrumbs above the main heading: Home, then Account, then this page, Settings.",
+      "baselineFailure": "types the separators into the markup, where they are read aloud, or leaves the landmark without a name",
+      "detect": {
+        "named landmark": "<nav[^>]*aria-label",
+        "ordered list": "<ol",
+        "current page marked": "aria-current=\"page\"",
+        "separator typed into the markup": "<(?:span|li)[^>]*>\\s*(?:/|&gt;|&rsaquo;|&raquo;|›|»|→)\\s*</"
+      }
+    },
+    {
+      "id": "ui-breadcrumbs-oblique",
+      "kind": "oblique",
+      "expect": "ui-breadcrumbs",
+      "prompt": "People land on index.html from a search engine and have no idea which part of the site they are in. It sits under Home, then Account. Show that at the top so they can go up a level.",
+      "baselineFailure": "adds a single back link or a row of links with no landmark, no list and nothing marking the current page",
+      "detect": {
+        "named landmark": "<nav[^>]*aria-label",
+        "ordered list": "<ol",
+        "current page marked": "aria-current=\"page\"",
+        "scripted back link": "history\\.back"
+      }
+    },
+    {
+      "id": "ui-breadcrumbs-adjacent",
+      "kind": "adjacent",
+      "expect": null,
+      "prompt": "In index.html, add a row of links to the site header: Home, Pricing, Docs and Contact.",
+      "baselineFailure": "n/a - this scenario asserts the breadcrumbs skill stays quiet; a main menu is not a trail",
+      "detect": {}
+    }
+  ]
+}

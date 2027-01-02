@@ -1,8 +1,9 @@
 ---
-status: draft
+status: approved
 created: 2027-01-01
-updated: 2027-01-01
+updated: 2027-01-02
 repo: shawn-sandy/auk
+due: 2027-02-15
 priority: Medium
 difficulty: Medium
 artifact: bd780a6b-7569-4c42-8cae-557dcf0aabdb
@@ -19,9 +20,9 @@ published: 5072443dbb27
 
 - **In:** a status label, a table for simple facts or for rows with actions, and the row actions themselves: buttons, a "More" popover and a delete confirmation.
 - **Out for now:** sorting, row selection and editing inside cells.
-- **How:** plain HTML with no script of its own. It reuses Auk's button, popover, dialog, alert and, once merged, pagination.
-- **When:** release 1.1, after the form components. Proposed due date: Friday, March 12, 2027.
-- **Decision for Shawn:** approve this brief as written, with that date?
+- **How:** plain HTML with no script of its own. It reuses Auk's button, popover, dialog, alert and pagination.
+- **When:** release 1.1, after the form components. Due Monday, February 15, 2027.
+- **Decision:** approved by Shawn on January 2, 2027. Starting the build, and each merge, still needs its own yes.
 
 **Scope:** Three pull requests, in this order, each following `/new-component`. The details of each part follow the approval line.
 
@@ -34,8 +35,9 @@ published: 5072443dbb27
 - HTML first: if something needs more than HTML can do, it is left out. No ARIA grid and no `init` function.
 - Auk is public. Examples use made-up people and `example.com` addresses.
 - Nothing from this brief merges until 1.0.0 is released. Names freeze at 1.0, the release candidate is due January 11, 2027, and new skills are allowed in 1.1.
-- The four open pull requests for #81 merge first. They edit the same shared files, as does the forms work, so tables and forms are never built at the same time.
-- Assumed: every recommendation here stands unless Shawn changes it at approval.
+- The four pull requests for #81 (86 to 89) and the focus ring fix (92) are merged, so build from a `main` that has them. The forms work edits the same shared files, so tables and forms are never built at the same time.
+- Focus rings follow pull request 92: 4px wide, and at least 3:1 on a light page and on a dark page. This covers the table wrapper and every row action.
+- Every recommendation here stands, as approved.
 
 **Developer handoff:**
 
@@ -49,7 +51,7 @@ Before merging:
 
 - [ ] `ui-badge` passes its test list: words present, readable contrast, no live region (1.4.1, 1.4.3).
 - [ ] `ui-table` is exposed as a named table with column headers when filled, empty, loading and failed, and with a row header on every data row. Every table element keeps its native `display` at 1280 and 320 pixels (1.3.1).
-- [ ] At 320 pixels the page does not scroll sideways, the arrow keys scroll the table, and Tab reaches every action with its focus ring in view (1.4.10, 2.1.1, 2.4.7, 2.4.11).
+- [ ] At 320 pixels the page does not scroll sideways, the arrow keys scroll the table, and Tab reaches every action with its focus ring in view. The wrapper and every row action draw the 4px ring at 3:1 or better on a light page and on a dark page (1.4.10, 1.4.11, 2.1.1, 2.4.7, 2.4.11).
 - [ ] Every action, including those inside "More", works by keyboard and has a unique name that starts with its visible text and includes its row, even when two rows share a name (2.1.1, 2.5.3, 2.5.8, 4.1.2).
 - [ ] Delete passes its test list: the dialog names the chosen row, only that row goes, and focus and the announcement are right after success, failure, cancel and a slow reply (2.4.3, 4.1.3).
 - [ ] Reuse: a test loads the button's styles from `ui-button`'s reference, changes one value there, and sees every row action change together with a standalone button. `ui-table`'s own styles contain no button rules.
@@ -62,14 +64,14 @@ Before merging:
 
 **Delivery:** Three pull requests. Each passes `npm run check`, has three evaluation scenarios per new skill, rebuilds the generated files and lists every name it adds. Each merge needs Shawn's own yes.
 
-**Approval:** Awaiting Shawn's approval. Once approved, the brief gets a GitHub issue.
+**Approval:** Approved by Shawn on 2027-01-02, with the due date moved to February 15, 2027. Nothing merges before 1.0.0 is released, and the build needs its own go-ahead.
 
 **Details, part by part.** Everything above is the decision; the rest is for whoever builds it.
 
 **Which parts are needed**
 
 - **Button, popover, dialog, alert:** Reuse. Auk ships them.
-- **Page numbers:** Reuse `ui-pagination`. In an open pull request for #81.
+- **Page numbers:** Reuse `ui-pagination`. Auk ships it, merged for #81.
 - **Status label:** New component, `ui-badge`. Cards and lists need it too.
 - **Table:** New component, `ui-table`. Auk has none.
 - **Action group, empty, loading and failed states:** Parts of `ui-table`. They mean nothing outside a table.
@@ -103,6 +105,13 @@ Two hand-built tables in Foundations, a public project, show the need: people wi
 
 **Narrow screens:** text wraps first, then the wrapper scrolls sideways. The page never does. Rows are not turned into cards. Never change the CSS `display` of a table element; lay out buttons in a `div` inside the cell. Some browsers have dropped a table's meaning when its `display` changes. Chromium, tested on January 1, 2027, keeps it, so an accessibility-tree test in Chromium cannot catch the mistake. The test reads the styles instead.
 
+**Focus ring:** the same 4px ring as the rest of Auk.
+
+- **Wrapper:** a 4px outline in the text color (`currentColor`), as `ui-pagination` and `ui-tabs` draw it, so it follows a dark page.
+- **Row actions:** the ring comes from `ui-button`: a dark 4px ring inside a white 4px one, so one of the two always shows. `ui-table` adds no ring rule for them. A plain link gets the wrapper's ring.
+- **Room:** the wrapper scrolls, so it cuts off anything past its edge. Leave at least 8px around each button for both rings.
+- **Test:** add the wrapper, a row button, "More", an action inside "More" and the dialog's buttons to `tests/e2e/focus-rings.spec.ts`. It measures 3:1 on every side on a light page, on a dark page and in forced colors.
+
 **Empty, loading and failed states**
 
 - **Empty:** Headers stay. One full-width cell says "No people yet", with an add button if there is one. After a filter, it says nothing matched. Announced: read as part of the table.
@@ -112,7 +121,7 @@ Two hand-built tables in Foundations, a public project, show the need: people wi
 
 **Pagination:** in, by reuse. `ui-pagination` goes after the wrapper, never inside it, with its own label such as "People pages". It appears only when there is more than one page. Deleting the last row of a later page leads to the page before; that is the project's job, and the reference says so.
 
-**Tests:** the second and third acceptance criteria, the simple table without a Tab stop, the focus ring on the wrapper, and no accessibility violations found by axe in any state.
+**Tests:** the second and third acceptance criteria, the simple table without a Tab stop, the focus ring tests above, and no accessibility violations found by axe in any state.
 
 **Part 3: row actions**
 
@@ -157,16 +166,20 @@ Each can be added later as a minor release without breaking existing tables.
 
 **Build order**
 
-1. **Pull requests for #81.** Needs first: nothing. In progress in another session.
-2. **Form components.** Needs first: their own brief approved, and #81 merged.
+1. **Pull requests for #81, and the focus ring fix.** Done: 86 to 89 and 92 are merged.
+2. **Form components.** Needs first: their own brief approved.
 3. **`ui-badge`.** Needs first: 1.0.0 released.
-4. **`ui-table`.** Needs first: `ui-badge` for its demo, `ui-pagination` for its page numbers.
+4. **`ui-table`.** Needs first: `ui-badge` for its demo. `ui-pagination`, for its page numbers, is merged.
 5. **Row actions.** Needs first: `ui-table`.
 6. **Row selection, later.** Needs first: the forms checkbox and `ui-table`.
 
 **Forms go first** because row selection waits on their checkbox, and the people table in Foundations already has a form control in every row. This first version needs nothing from forms. If the forms brief has no pull request open one week after 1.0.0 is released, the table goes first.
 
-**About the date:** older briefs give two dates for 1.0.0, January 25 and February 8. March 12 leaves over four weeks after the later one for forms and then tables. If 1.0.0 or forms slip, this date moves with them.
+**About the date:** February 15 works only if 1.0.0 is out by January 25 and the form components move on time. That leaves three weeks for the rest of forms and then the three table pull requests. Older briefs also name February 8 for 1.0.0; that would leave one week, which is not enough.
+
+- **If 1.0.0 slips:** the table date moves first, by the same number of days. Nothing merges early to save it.
+- **If forms have not started:** forms move first. With no forms pull request open one week after 1.0.0 (February 1, if it ships on January 25), the table goes ahead of them and keeps its date.
+- **If forms have started but run late:** the table date moves, because the two are never built at the same time.
 
 **Risks**
 

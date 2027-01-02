@@ -42,7 +42,7 @@ test('2.4.7 Focus Visible: the button draws a ring that stands out in both theme
   expect(await tabTo(page, 'plain')).toBeGreaterThan(0);
   for (const [ring, press] of [['rgb(17, 24, 39)', true], ['rgb(249, 250, 251)', false]] as const) {
     await expect(page.locator('#plain')).toHaveCSS('outline-style', 'solid');
-    await expect(page.locator('#plain')).toHaveCSS('outline-width', '3px');
+    await expect(page.locator('#plain')).toHaveCSS('outline-width', '4px');
     await expect(page.locator('#plain')).toHaveCSS('outline-color', ring);
     if (press) await page.keyboard.press('Enter');
   }

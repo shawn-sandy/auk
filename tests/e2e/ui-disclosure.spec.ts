@@ -39,7 +39,7 @@ test('2.4.7 Focus Visible: a focused summary draws an outline', async ({ page })
   expect(await tabTo(page, 'order-summary')).toBeGreaterThan(0);
   // The component's own ring, not the browser's default one, which would also pass a width check.
   await expect(page.locator('#order-summary')).toHaveCSS('outline-style', 'solid');
-  await expect(page.locator('#order-summary')).toHaveCSS('outline-width', '3px');
+  await expect(page.locator('#order-summary')).toHaveCSS('outline-width', '4px');
 });
 
 test('4.1.2 Name, Role, Value: the question names the control and its state is exposed', async ({ page }) => {

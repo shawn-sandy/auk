@@ -78,7 +78,7 @@ instance, on an ancestor for one region, or on the element itself for one instan
   }
 
   .auk-disclosure > [data-part="summary"]:focus-visible {
-    outline: var(--auk-disclosure-focus-width, 3px) solid var(--auk-disclosure-focus-color, #111827);
+    outline: var(--auk-disclosure-focus-width, 4px) solid var(--auk-disclosure-focus-color, currentColor);
     outline-offset: var(--auk-disclosure-focus-offset, 2px);
   }
 
@@ -119,7 +119,8 @@ The component never moves focus. Opening and closing leave it on the summary.
 - **2.1.1 Keyboard** — the summary is in the tab order and `Enter` and `Space` both
   open and close it, asserted with JavaScript switched off.
 - **2.4.7 Focus Visible** — the summary draws an outline on keyboard focus, asserted
-  by tabbing to it and reading the computed outline style and width.
+  by tabbing to it and reading the computed outline style and width. It takes the text
+  colour, so it stands out on a dark page as well as a light one.
 - **4.1.2 Name, Role, Value** — the question is the summary's accessible name and the
   browser exposes whether it is expanded, asserted against the accessibility tree.
 

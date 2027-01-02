@@ -218,9 +218,10 @@ export function renderCanvas() {
   const m = model();
   const artboard = (title, css, body, w, h) => [
     '<!doctype html>',
-    '<html>',
+    '<html lang="en">',
     '<head>',
     '  <meta charset="utf-8">',
+    `  <title>${title}</title>`,
     '  <script src="./support.js"></script>',
     '</head>',
     '<body>',

@@ -181,6 +181,8 @@ demo that drifts from its reference fails the build.
 
 - [docs/usage.md](docs/usage.md) - how to use the skills in a project: asking for a
   component, what each skill is for, and the common workflows.
+- [docs/recipes.md](docs/recipes.md) - seven website parts, such as a header, a footer
+  and a post list, built from the components and plain HTML.
 - [docs/development.md](docs/development.md) - the tools and versions needed to work on
   auk, and how to release.
 - [docs/sandbox.md](docs/sandbox.md) - setting up and running the cross-framework

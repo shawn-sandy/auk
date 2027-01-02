@@ -224,7 +224,8 @@ export function renderCanvas() {
     '<helmet>',
     '  <style>',
     CHROME,
-    'a { color: #1a56db; } a:hover { color: #1e429f; }',
+    // In a layer that comes before auk's, so a component's own link color still wins.
+    '@layer canvas { a { color: #1a56db; } a:hover { color: #1e429f; } }',
     '.specimen [popover] { display: flex; flex-direction: column; position: static; inset: auto; margin: 0; }',
     css,
     m.rolesCss,
